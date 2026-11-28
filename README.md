@@ -50,3 +50,10 @@ H2 模式会自动建表并写入三个演示账号（`stu01` / `teacher01` / `s
 ## 部署
 
 同源反向代理把 `/api/auth/` 转发到认证服务，`/modules/m01/` 与 `/api/m01/` 转发到各组服务。正式环境启用 HTTPS，并设置 `COOKIE_SECURE=true`。
+
+## 分组接入
+
+- [分组接入手册](docs/分组接入手册.md)：接入套路、高发问题、验收标准
+- 已接入模块仓库：
+  - [module4](https://github.com/xiao-ma24/module4)：04 组师资管理
+  - [module8](https://github.com/xiao-ma24/module8)：08 组物资管理

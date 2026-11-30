@@ -41,7 +41,7 @@ H2 模式会自动建表并写入三个演示账号（`stu01` / `teacher01` / `s
 
 账号统一存放在 `account` 库的 `account` 表：登录名、BCrypt 密码哈希、身份、业务编号。一个身份一个账号，登录时不需要选择身份。
 
-学生账号已从 `student_status_mgmt.student` 导入，脚本见 `backend/seed-student-accounts.sql`，初始密码 `Campus@123`。
+学生账号已从 `student_status_mgmt.student` 导入，脚本见 `backend/seed-student-accounts.sql`，初始密码 `123456`。
 
 ## 接入方式
 

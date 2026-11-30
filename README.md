@@ -54,6 +54,7 @@ H2 模式会自动建表并写入三个演示账号（`stu01` / `teacher01` / `s
 ## 分组接入
 
 - [分组接入手册](docs/分组接入手册.md)：接入套路、高发问题、验收标准
+- [身份验证接入设计](docs/身份验证接入设计.md)：认证/授权/数据范围怎么分、三种接入模式、故障排查
 - 已接入模块仓库：
   - [module3](https://github.com/xiao-ma24/module3)：03 组选课及成绩
   - [module4](https://github.com/xiao-ma24/module4)：04 组师资管理

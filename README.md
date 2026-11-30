@@ -58,3 +58,4 @@ H2 模式会自动建表并写入三个演示账号（`stu01` / `teacher01` / `s
   - [module3](https://github.com/xiao-ma24/module3)：03 组选课及成绩
   - [module4](https://github.com/xiao-ma24/module4)：04 组师资管理
   - [module8](https://github.com/xiao-ma24/module8)：08 组物资管理
+- [14 组后勤管理](module14/README.md) 随本仓库构建，通过门户的 `/m14/` 入口进入。

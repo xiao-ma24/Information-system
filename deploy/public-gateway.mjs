@@ -10,6 +10,10 @@ const ROUTES = [
   { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false }
 ];
 
+if (process.env.ENABLE_MODULE07 === 'true') {
+  ROUTES.push({ prefix: '/m07', target: { host: '127.0.0.1', port: 18007 }, spa: true });
+}
+
 function json(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json;charset=UTF-8' });
   res.end(JSON.stringify(body));
@@ -61,10 +65,18 @@ function proxy(req, res, target, upstreamPath, retrySpa = false) {
 
 http.createServer((req, res) => {
   const url = req.url || '/';
+  if (url.split('?')[0] === '/m07/api/auth/health' && process.env.ENABLE_MODULE07 !== 'true') {
+    return json(res, 404, { error: 'module_not_enabled' });
+  }
   for (const route of ROUTES) {
     if (url === route.prefix || url.startsWith(route.prefix + '/')) {
       const rest = url.slice(route.prefix.length) || '/';
-      return proxy(req, res, route.target, rest, route.spa);
+      const pathname = rest.split('?')[0];
+      if (route.prefix === '/m07' && (req.method === 'GET' || req.method === 'HEAD')
+          && pathname !== '/api' && !pathname.startsWith('/api/') && !pathname.includes('.')) {
+        return proxy(req, res, route.target, '/index.html');
+      }
+      return proxy(req, res, route.target, rest, route.spa && !rest.startsWith('/api/'));
     }
   }
   return proxy(req, res, AUTH, url);

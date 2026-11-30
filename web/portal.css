@@ -8,6 +8,8 @@ body{margin:0;background:#f6f7f3;color:#182d35;font-family:"Microsoft YaHei",san
 
 .account{display:flex;align-items:center;gap:12px;font-size:13px;color:#cfe0dd}
 .account .name{font-weight:600;color:#fff}
+.account .home-link{color:#cfe0dd;text-decoration:none;font-size:13px}
+.account .home-link:hover{color:#d8b976}
 .account .role{border:1px solid #6f9c93;border-radius:3px;padding:2px 8px;font-size:11px;letter-spacing:1px;color:#d8b976}
 .account .uid{color:#8fb0ac;font-size:12px}
 .account button{background:transparent;border:1px solid #5d8680;color:#dfeeeb;padding:7px 16px;border-radius:3px;font:inherit;font-size:12px;cursor:pointer}

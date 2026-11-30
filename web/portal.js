@@ -30,7 +30,7 @@ async function init() {
   try {
     const response = await fetch('/api/auth/me', { credentials: 'same-origin' });
     if (response.status === 401) {
-      location.assign('/');
+      location.assign('/login.html');
       return;
     }
     if (!response.ok) {

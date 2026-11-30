@@ -1,0 +1,104 @@
+:root {
+  --ink: #172f3e;
+  --dark: #102d40;
+  --accent: #23566f;
+  --muted: #526674;
+  --gold: #e0b875;
+  --paper: #f5f4ef;
+  --line: #dce4e6;
+  --tint: #edf3f5;
+  --surface: #fff;
+  --shadow: 0 12px 32px #142e3c0d;
+  --page-width: 1200px;
+  --gutter: clamp(15px, 3.5vw, 46px);
+  --radius: 12px;
+  --sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button, input { font: inherit; }
+
+:where(a, button, input, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(var(--page-width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.campus-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.campus-header-inner {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 10px;
+}
+
+.campus-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--dark);
+  text-decoration: none;
+}
+
+.campus-brand img { width: 49px; height: auto; flex: 0 0 auto; }
+
+.campus-brand-name {
+  display: block;
+  font: 700 25px/1.2 var(--serif);
+  letter-spacing: .05em;
+}
+
+.campus-brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 11px/1.35 var(--sans);
+  letter-spacing: .02em;
+}
+
+.campus-header-links { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 28px); }
+.campus-header-links a { color: var(--dark); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.campus-header-links a:hover { text-decoration: underline; text-underline-offset: .23em; }
+
+.campus-header-links .campus-header-action {
+  padding: 8px 13px;
+  border-radius: 5px;
+  background: var(--dark);
+  color: #fff;
+}
+
+.campus-header-links .campus-header-action:hover { background: var(--accent); text-decoration: none; }
+
+@media (max-width: 540px) {
+  .campus-header-inner { min-height: 68px; gap: 8px 12px; }
+  .campus-brand { gap: 7px; }
+  .campus-brand img { width: 39px; }
+  .campus-brand-name { font-size: 19px; }
+  .campus-brand small { font-size: 10px; }
+  .campus-header-links { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+  .campus-header-links a { font-size: 12px; }
+  .campus-header-links .campus-header-action { padding: 5px 8px; }
+}

@@ -1,3 +1,49 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>校园信息系统 · 统一登录</title><link rel="stylesheet" href="./style.css"></head>
-<body><main class="layout"><section class="intro"><div class="brand"><span class="mark">U</span><span>校园信息系统<small>CAMPUS INFORMATION SYSTEM</small></span></div><div class="hero"><p class="eyebrow">信息系统开发实践 II</p><h1>一处登录，<br>连接校园<span>。</span></h1><p>教学、管理与校园服务，从这里开始。</p></div><p class="note">校园信息系统统一入口</p></section><section class="panel"><div class="form-wrap"><p class="eyebrow green">欢迎使用</p><h2>登录校园系统</h2><p class="sub">输入学号或工号与密码。</p><form id="login"><label class="field">账号<input name="login_name" autocomplete="username" required placeholder="请输入学号或工号"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required placeholder="请输入密码"></label><p id="error" role="alert" aria-live="polite"></p><button type="submit">登录 <span>→</span></button></form><p class="foot">账号由系统管理员分配</p></div></section></main><script type="module" src="./main.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园信息系统 · 统一登录</title>
+  <link rel="stylesheet" href="./campus-theme.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="campus-header">
+    <div class="container campus-header-inner">
+      <a class="campus-brand" href="./index.html">
+        <img src="./assets/school-overview/campus-seal.webp" width="95" height="95" alt="">
+        <span><strong class="campus-brand-name">北京科技大学</strong><small>校园信息系统</small></span>
+      </a>
+      <nav class="campus-header-links" aria-label="学校信息">
+        <a class="campus-header-action" href="./school-overview.html">学校概况</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container login-layout">
+    <figure class="login-photo">
+      <img src="./assets/school-overview/main-building.webp" width="1280" height="853" alt="北京科技大学主楼和楼前的毛主席像" fetchpriority="high">
+      <figcaption><strong>求实鼎新</strong><span>北京科技大学主楼</span></figcaption>
+    </figure>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="form-wrap">
+        <h1 id="login-title">登录校园系统</h1>
+        <p class="form-help">请输入学号或工号与密码。</p>
+        <form id="login">
+          <label class="field">账号
+            <input name="login_name" autocomplete="username" required placeholder="学号或工号">
+          </label>
+          <label class="field">密码
+            <input name="password" type="password" autocomplete="current-password" required placeholder="请输入密码">
+          </label>
+          <p id="error" role="alert" aria-live="polite"></p>
+          <button class="submit" type="submit">登录</button>
+        </form>
+        <p class="form-foot">账号由系统管理员分配</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

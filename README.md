@@ -7,7 +7,7 @@ DBA 侧代码仓库：统一认证服务、登录页与模块门户、各组接�
 | 路径 | 内容 |
 | --- | --- |
 | `backend/` | 统一认证服务（Spring Boot 3.4 + MySQL，Java 17） |
-| `web/` | 登录页与模块门户，构建时打包进认证服务的静态目录 |
+| `web/` | 登录页、模块门户和学校概况，构建时打包进认证服务的静态目录 |
 | `client/` | 提供给各业务组的接入组件（`edu.campus.authclient`） |
 | `接口规范_v1.md` | 认证服务对外接口、Cookie、核验接口与状态码约定 |
 | `给各组的接入通知.md` | 发给 15 个组的接入建议与交付要求 |
@@ -28,6 +28,11 @@ cd backend && mvn spring-boot:run
 ```
 
 启动后访问 `http://127.0.0.1:18080/` 是登录页，登录成功进入 `/portal.html`。
+
+学校概况是公开栏目。可点击登录首页或模块门户右上角的「学校概况」，也可访问 `/school-overview.html`。
+直接打开 [web/school-overview.html](web/school-overview.html) 即可预览页面和本地校园图片。
+
+主席像照片来自 Ccyber5 拍摄的 [USTB west gate.jpg](https://commons.wikimedia.org/wiki/File:USTB_west_gate.jpg)（[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)）。项目内的 `chairman-statue-banner.webp` 和 `chairman-statue.webp` 分别用于横幅和图集，由原图裁切后转为 WebP，沿用同一许可。
 
 本地没有 MySQL 时可用内存库跑通流程：
 

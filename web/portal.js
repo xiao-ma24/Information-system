@@ -59,6 +59,14 @@ async function init() {
   } catch {
     // 07 未启用时仍可使用其他模块。
   }
+  try {
+    const response = await fetch('/m09/api/auth/me', { credentials: 'same-origin' });
+    if (response.ok && (await response.json())?.data?.role) {
+      MODULES.find(module => module.no === '09').url = '/m09/';
+    }
+  } catch {
+    // 09 尚未启动时继续显示门户。
+  }
   render();
 }
 

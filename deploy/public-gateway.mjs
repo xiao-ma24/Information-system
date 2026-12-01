@@ -1,9 +1,16 @@
 import http from 'node:http';
 import zlib from 'node:zlib';
+import { createReadStream } from 'node:fs';
+import { stat } from 'node:fs/promises';
+import path from 'node:path';
 
 const PORT = Number(process.env.PORT || 8090);
 
 const AUTH = { host: '127.0.0.1', port: 18080 };
+const LAB = { host: '127.0.0.1', port: 18009 };
+const labSite = process.env.MODULE09_SITE && path.resolve(process.env.MODULE09_SITE);
+const labTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const ROUTES = [
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
@@ -35,7 +42,8 @@ function proxy(req, res, target, upstreamPath, retrySpa = false) {
     }
     const type = String(response.headers['content-type'] || '');
     const accepts = String(req.headers['accept-encoding'] || '').includes('gzip');
-    if (!accepts || !/text|javascript|json|css|html|svg/.test(type) || response.statusCode >= 300) {
+    if (!accepts || type.startsWith('text/event-stream') || response.headers['content-encoding']
+        || !/text|javascript|json|css|html|svg/.test(type) || response.statusCode >= 300) {
       res.writeHead(response.statusCode, response.headers);
       response.pipe(res);
       return;
@@ -57,14 +65,42 @@ function proxy(req, res, target, upstreamPath, retrySpa = false) {
       });
     });
   });
+  res.on('close', () => upstream.destroy());
   upstream.on('error', () => {
     if (!res.headersSent) json(res, 502, { error: 'bad_gateway' });
   });
   req.pipe(upstream);
 }
 
-http.createServer((req, res) => {
+async function serveLab(req, res, pathname) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return json(res, 405, { error: 'method_not_allowed' });
+  try {
+    const relative = decodeURIComponent(pathname.slice('/m09/'.length));
+    const filename = path.resolve(labSite, relative.startsWith('assets/') ? relative : 'index.html');
+    if (!filename.startsWith(labSite + path.sep)) return json(res, 404, { error: 'not_found' });
+    const info = await stat(filename);
+    if (!info.isFile()) return json(res, 404, { error: 'not_found' });
+    res.writeHead(200, { 'Content-Type': labTypes[path.extname(filename)] || 'application/octet-stream',
+      'Content-Length': info.size });
+    if (req.method === 'HEAD') return res.end();
+    createReadStream(filename).on('error', () => res.destroy()).pipe(res);
+  } catch {
+    return json(res, 404, { error: 'not_found' });
+  }
+}
+
+const server = http.createServer((req, res) => {
   const url = req.url || '/';
+  const pathname = url.split('?')[0];
+  if (labSite && pathname === '/m09') {
+    res.writeHead(308, { Location: '/m09/' });
+    return res.end();
+  }
+  if (labSite && pathname.startsWith('/m09/')) {
+    if (pathname.startsWith('/m09/api/')) return proxy(req, res, LAB, url.slice('/m09'.length));
+    if (pathname.startsWith('/m09/uploads/')) return proxy(req, res, LAB, '/api' + url.slice('/m09'.length));
+    return serveLab(req, res, pathname);
+  }
   if (url.split('?')[0] === '/m07/api/auth/health' && process.env.ENABLE_MODULE07 !== 'true') {
     return json(res, 404, { error: 'module_not_enabled' });
   }
@@ -80,6 +116,33 @@ http.createServer((req, res) => {
     }
   }
   return proxy(req, res, AUTH, url);
-}).listen(PORT, '127.0.0.1', () => {
+});
+
+server.on('upgrade', (req, socket, head) => {
+  if (!labSite || req.url?.split('?')[0] !== '/m09/api/notifications/ws') {
+    return socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+  }
+  const upstream = http.request({ hostname: LAB.host, port: LAB.port, path: req.url.slice('/m09'.length),
+    headers: { ...req.headers, host: `${LAB.host}:${LAB.port}` } });
+  upstream.on('response', (response) => {
+    response.resume();
+    socket.end(`HTTP/1.1 ${response.statusCode} ${response.statusMessage}\r\nConnection: close\r\n\r\n`);
+  });
+  upstream.on('upgrade', (response, peer, responseHead) => {
+    socket.write('HTTP/1.1 101 Switching Protocols\r\n' +
+      Object.entries(response.headers).map(([name, value]) => `${name}: ${value}\r\n`).join('') + '\r\n');
+    if (head.length) peer.write(head);
+    if (responseHead.length) socket.write(responseHead);
+    socket.on('close', () => peer.destroy());
+    peer.on('error', () => socket.destroy());
+    peer.on('close', () => socket.destroy());
+    peer.pipe(socket).pipe(peer);
+  });
+  socket.on('error', () => upstream.destroy());
+  upstream.on('error', () => socket.destroy());
+  upstream.end();
+});
+
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`public gateway http://127.0.0.1:${PORT}`);
 });

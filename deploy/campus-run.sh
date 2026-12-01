@@ -11,6 +11,10 @@ case "$module" in
   gateway) exec "$node" "$base/deploy/public-gateway.mjs" ;;
   m08-gateway) exec "$node" "$base/module8/deploy/gateway.mjs" ;;
   auth) target="$base/backend/target" ;;
+  m02)
+    target="$base/module02/source/backend/target"
+    args+=(--spring.web.resources.static-locations="file:$base/module02/source/frontend/dist/")
+    ;;
   m03)
     target="$base/module3/backend/target"
     args+=(--spring.web.resources.static-locations="file:$base/module3/frontend/dist/")

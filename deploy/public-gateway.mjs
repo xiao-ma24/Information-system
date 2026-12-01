@@ -18,6 +18,8 @@ const labTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript'
 const m15Types = { ...labTypes, '.json': 'application/json', '.webp': 'image/webp',
   '.woff': 'font/woff', '.woff2': 'font/woff2' };
 const ROUTES = [
+  { prefix: '/m02', target: { host: '127.0.0.1', port: Number(process.env.M02_PORT || 18002) }, spa: true },
+  { prefix: '/m01', target: { host: '127.0.0.1', port: 18001 }, spa: false },
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
   { prefix: '/m06', target: { host: '127.0.0.1', port: 18006 }, spa: false },

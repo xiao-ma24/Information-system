@@ -1,6 +1,6 @@
 const MODULES = [
   { no: '01', name: '学籍管理', desc: '学生学籍、行政班与学籍异动' },
-  { no: '02', name: '专业设置及排课', desc: '专业、课程目录与教学班安排' },
+  { no: '02', name: '专业设置及排课', desc: '专业、课程目录与教学班安排', url: '/m02/' },
   { no: '03', name: '选课及成绩管理', desc: '选课、退选与成绩发布', url: '/m03/' },
   { no: '04', name: '师资管理', desc: '教职工信息与岗位变动', url: '/m04/' },
   { no: '05', name: '财务管理', desc: '应收款、缴费与经费收支' },
@@ -69,7 +69,25 @@ async function init() {
     // 09 尚未启动时继续显示门户。
   }
   render();
+  if (user.role === 'STUDENT') void enableStudentRecords();
   void checkResearchService();
+}
+
+async function enableStudentRecords() {
+  try {
+    const response = await fetch('/m01/api/auth/me', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok || (await response.json())?.role !== 'student') return;
+    MODULES.find(module => module.no === '01').url = '/m01/';
+    const card = document.querySelector('[data-module="01"]');
+    card.classList.add('ready');
+    card.querySelector('.state').textContent = '可用';
+  } catch {
+    // The portal remains available when the student records service is unavailable.
+  }
 }
 
 async function checkResearchService() {

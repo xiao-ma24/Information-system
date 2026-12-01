@@ -1,0 +1,80 @@
+{
+  "snapshot_date": "2026-11-26",
+  "homepage": "https://www.ustb.edu.cn/",
+  "feeds": {
+    "headlines": "https://www.ustb.edu.cn/_mediafile/bttzd/json/1791272759_1154.json",
+    "news": "https://www.ustb.edu.cn/_mediafile/bttzd/json/1791272759_1087.json"
+  },
+  "headlines": [
+    {
+      "title": "学校科技法学院成立大会在雄安新区举行",
+      "date": "2026-11-09",
+      "url": "https://news.ustb.edu.cn/info/1154/78043.htm",
+      "local_image": "web/assets/ustb/headline-law.jpg",
+      "image_source": "https://news.ustb.edu.cn/__local/B/6B/61/99C980FD60BEBACF770495ECB09_6312D3A6_16BD6.jpg"
+    },
+    {
+      "title": "第四届高效轧制与智能制造新技术论坛在雄安新区举办",
+      "date": "2026-11-07",
+      "url": "https://news.ustb.edu.cn/info/1154/78025.htm",
+      "local_image": "web/assets/ustb/headline-rolling.jpg",
+      "image_source": "https://news.ustb.edu.cn/__local/0/D2/EA/3A496789DB98F3BA831AE6C22A3_11374E78_1B4FC.jpg"
+    },
+    {
+      "title": "中国工程院工程科技国际学术研讨会暨第六届中国膏体充填采矿国际学术研讨会举办",
+      "date": "2026-11-02",
+      "url": "https://news.ustb.edu.cn/info/1154/77955.htm",
+      "local_image": "web/assets/ustb/headline-mining.jpg",
+      "image_source": "https://news.ustb.edu.cn/__local/E/FF/DF/02B89A9D083B8B0728750FF2AE3_51E9A796_20BC5.jpg"
+    },
+    {
+      "title": "学校举办“一带一路”科技人文交流与高质量发展论坛（2026）",
+      "date": "2026-10-26",
+      "url": "https://news.ustb.edu.cn/info/1154/77805.htm",
+      "local_image": "web/assets/ustb/headline-forum.jpg",
+      "image_source": "https://news.ustb.edu.cn/__local/6/A4/12/95C4E00105F6C21FDEED6003B07_225DBEAC_2A924.jpg"
+    }
+  ],
+  "news": [
+    {
+      "title": "学校举办党的二十届五中全会精神专题辅导报告会暨党委理论学习中心组（扩大）学习会",
+      "date": "2026-11-26",
+      "url": "https://news.ustb.edu.cn/info/1087/78303.htm"
+    },
+    {
+      "title": "央视《新闻联播》报道我校国家材料腐蚀防护科学数据中心研究成果",
+      "date": "2026-11-26",
+      "url": "https://news.ustb.edu.cn/info/1087/78302.htm"
+    },
+    {
+      "title": "学校党委常委会召开扩大会议 深入学习贯彻党的二十届五中全会精神",
+      "date": "2026-11-04",
+      "url": "https://news.ustb.edu.cn/info/1087/77976.htm"
+    },
+    {
+      "title": "英国利兹大学代表团来访座谈",
+      "date": "2026-11-25",
+      "url": "https://news.ustb.edu.cn/info/1087/78288.htm"
+    },
+    {
+      "title": "我校学生社团获评2026年首都高校“学生最喜爱的社团”",
+      "date": "2026-11-24",
+      "url": "https://news.ustb.edu.cn/info/1087/78281.htm"
+    },
+    {
+      "title": "我校4人次入选科睿唯安“2026年度全球高被引科学家”名单",
+      "date": "2026-11-23",
+      "url": "https://news.ustb.edu.cn/info/1087/78258.htm"
+    },
+    {
+      "title": "学校举办2026年北京高校骨干辅导员意识形态工作能力提升培训班",
+      "date": "2026-11-22",
+      "url": "https://news.ustb.edu.cn/info/1087/78283.htm"
+    },
+    {
+      "title": "学校召开2026年秋季学期学生、辅导员座谈会",
+      "date": "2026-11-20",
+      "url": "https://news.ustb.edu.cn/info/1087/78234.htm"
+    }
+  ]
+}

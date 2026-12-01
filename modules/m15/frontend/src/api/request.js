@@ -1,14 +1,14 @@
 // 统一请求封装（按《给各组的接入通知》第 2 节：凭证走 Cookie，401 跳登录）
-const BASE = import.meta.env.VITE_API_BASE || ''
+const BASE = import.meta.env.VITE_API_BASE || '/api/m15'
 
 export async function request(path, options = {}) {
-  const response = await fetch(BASE + path, {
+  const response = await fetch(BASE + path.replace(/^\/api/, ''), {
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
     ...options,
   })
   if (response.status === 401) {
-    location.assign('/login')
+    location.assign('/')
     throw new Error('未登录')
   }
   if (response.status === 403) throw new Error('无操作权限')

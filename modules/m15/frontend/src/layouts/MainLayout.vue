@@ -31,9 +31,9 @@ const roleLabel = computed(() => {
   return role.value?.name || ''
 })
 
-function doLogout() {
-  logout()
-  router.push('/login')
+async function doLogout() {
+  await logout()
+  location.assign('/')
 }
 </script>
 
@@ -76,7 +76,7 @@ function doLogout() {
         <div style="display: flex; align-items: center; gap: 12px">
           <span v-if="user" class="account">{{ user.account }}</span>
           <el-button v-if="user" size="small" @click="doLogout">退出登录</el-button>
-          <el-button v-else size="small" @click="router.push('/login')">退出</el-button>
+          <el-button v-else size="small" @click="location.assign('/')">退出</el-button>
         </div>
       </el-header>
       <el-main class="main">

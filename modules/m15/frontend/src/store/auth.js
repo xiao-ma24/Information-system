@@ -1,54 +1,38 @@
-// 登录账号规则（开发期）：
-//   U + 学号 → 本校学生（student, type=local）
-//   I + 学号 → 留学生（student, type=intl，仅 HSK）
-//   E + 工号 → 教职工（E + 4位入职年份 + 4位入职顺序）
-// 密码开发期统一 admin。
+// The campus authentication service is the only source of login state.
+let user = null
 
-const KEY = 'd15_user'
-
-// 教职工：工号 → 角色（工号形式相同，角色由岗位分配，开发期用映射表模拟）
-const STAFF = {
-  E20180301: { role: 'jiaowu', name: '张老师' },
-  E20170215: { role: 'approver', name: '赵老师' },
-  E20190601: { role: 'archivist', name: '陈老师' },
-  E20200301: { role: 'intl', name: '刘老师' },
-  E20190512: { role: 'teacher', name: '李老师' },
+const STAFF_ROLES = {
+  M15_JIAOWU: 'jiaowu',
+  M15_APPROVER: 'approver',
+  M15_ARCHIVIST: 'archivist',
+  M15_INTL: 'intl',
 }
 
-export const DEMO_ACCOUNTS = [
-  { account: 'U202441119', role: '本校学生' },
-  { account: 'I202600001', role: '留学生（仅 HSK）' },
-  { account: 'E20190512', role: '教师' },
-  { account: 'E20180301', role: '教务处' },
-  { account: 'E20170215', role: '审批人员' },
-  { account: 'E20190601', role: '归档人员' },
-  { account: 'E20200301', role: '留学生管理人员' },
-]
-
-export function detectRole(account) {
-  const a = String(account || '').trim().toUpperCase()
-  if (a.startsWith('U')) return { role: 'student', type: 'local', name: '本校学生' }
-  if (a.startsWith('I')) return { role: 'student', type: 'intl', name: '留学生' }
-  if (a.startsWith('E')) {
-    const s = STAFF[a]
-    return s ? { role: s.role, type: 'staff', name: s.name } : { role: 'teacher', type: 'staff', name: '教师' }
+function mapCampusUser(campus) {
+  const account = campus.business_id || campus.user_id
+  const roleCode = String(campus.role || '').toUpperCase()
+  let role = STAFF_ROLES[roleCode]
+  if (roleCode === 'STUDENT') role = 'student'
+  if (roleCode === 'TEACHER') role = 'teacher'
+  if (!role) return null
+  return {
+    account,
+    name: campus.name,
+    role,
+    type: role === 'student' ? (String(account).startsWith('I') ? 'intl' : 'local') : 'staff',
   }
-  return null
 }
 
-export function login(account, password) {
-  if (password !== 'admin') return { ok: false, msg: '密码错误（开发期统一为 admin）' }
-  const info = detectRole(account)
-  if (!info) return { ok: false, msg: '账号不存在：学号 U/I 开头、工号 E 开头' }
-  const user = { account: String(account).trim(), ...info }
-  localStorage.setItem(KEY, JSON.stringify(user))
-  return { ok: true, user }
+export function currentUser() { return user }
+
+export async function loadUser() {
+  const response = await fetch('/api/auth/me', { credentials: 'same-origin' })
+  if (!response.ok) { user = null; return null }
+  user = mapCampusUser(await response.json())
+  return user
 }
 
-export function currentUser() {
-  try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return null }
-}
-
-export function logout() {
-  localStorage.removeItem(KEY)
+export async function logout() {
+  await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' })
+  user = null
 }

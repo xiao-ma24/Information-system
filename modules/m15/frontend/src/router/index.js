@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { roles, menus } from '../config/roles'
-import { currentUser } from '../store/auth'
+import { loadUser } from '../store/auth'
 
 const Login = () => import('../views/Login.vue')
 const MainLayout = () => import('../layouts/MainLayout.vue')
@@ -49,17 +49,17 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
 
 // 导航守卫：角色界面需登录，且只能进本人角色；访客公开
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   const role = to.meta.role
-  if (!role) return true
   if (role === 'visitor') return true
-  const user = currentUser()
-  if (!user) return '/login'
+  const user = await loadUser()
+  if (!user) { location.assign('/'); return false }
+  if (!role) return to.path === '/login' ? `/${user.role}` : true
   if (user.role !== role) return `/${user.role}`
   return true
 })

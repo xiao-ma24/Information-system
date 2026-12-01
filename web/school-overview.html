@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览北京科技大学学校简介、学校领导、学科建设、统计资料和校园影像。">
+  <title>学校概况 | 北京科技大学</title>
+  <link rel="stylesheet" href="./campus-theme.css">
+  <link rel="stylesheet" href="./school-overview.css">
+  <script src="./school-overview.js" defer></script>
+</head>
+<body class="school-overview-page">
+  <a class="skip-link" href="#overview-content">跳到正文</a>
+  <header class="campus-header">
+    <div class="container campus-header-inner">
+      <a class="campus-brand" href="./index.html">
+        <img src="./assets/school-overview/campus-seal.webp" width="95" height="95" alt="">
+        <span class="campus-brand-copy">
+          <strong class="campus-brand-name">北京科技大学</strong>
+          <small>校园信息系统<span class="campus-brand-english" lang="en"> · University of Science and Technology Beijing</span><span class="campus-brand-short" lang="en"> · USTB</span></small>
+        </span>
+      </a>
+      <nav class="campus-header-links" aria-label="校园导航">
+        <a href="./campus-news.html">北科新闻</a>
+        <a href="./campus-news.html#campus-topics">专题栏目</a>
+        <a href="./school-overview.html" aria-current="page">学校概况</a>
+        <a class="campus-header-action" href="./index.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8" r="3.25"/>
+            <path d="M5 20v-1.5A4.5 4.5 0 0 1 9.5 14h5a4.5 4.5 0 0 1 4.5 4.5V20"/>
+          </svg>
+          统一登录
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="container hero-frame">
+      <div class="hero-inner">
+        <div class="hero-heading">
+          <p class="hero-motto">求实鼎新</p>
+          <h1 id="page-title">学校概况</h1>
+        </div>
+        <div class="hero-links">
+          <a class="hero-primary" href="#introduction">学校简介</a>
+          <a class="hero-secondary" href="#campus-media">北科影像</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="./assets/school-overview/chairman-statue-banner.webp" width="1506" height="700" alt="北京科技大学西门求实广场的毛主席像与学校主楼" fetchpriority="high">
+        <figcaption>
+          <span>校西门 · 毛主席像</span>
+          <a href="https://commons.wikimedia.org/wiki/File:USTB_west_gate.jpg" target="_blank" rel="noopener" aria-label="主席像照片来源，摄影 Ccyber5">图片来源</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <main class="container overview-main" id="overview-content" tabindex="-1">
+    <div class="overview-layout">
+      <aside class="overview-sidebar">
+        <button class="section-menu-toggle" type="button" aria-controls="overview-menu" aria-expanded="false" hidden>
+          <svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span id="section-menu-label">学校概况</span><span class="visually-hidden">栏目导航</span>
+          <svg class="section-menu-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="overview-menu">
+          <nav class="section-nav" aria-label="学校概况栏目">
+            <a class="section-nav-home" href="#overview" aria-current="page">学校概况</a>
+            <ul>
+              <li><a href="#introduction">学校简介</a></li>
+              <li><a href="#leadership">学校领导</a></li>
+              <li><a href="#charter">大学章程</a></li>
+              <li><a href="#academic-committee">校学术委员会</a></li>
+              <li><a href="#disciplines">学科建设</a></li>
+              <li><a href="#identity">学校标识</a></li>
+              <li><a href="#statistics">统计资料</a></li>
+              <li><a href="#campus-media">北科影像</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="overview-content">
+        <nav aria-label="当前位置">
+          <ol class="breadcrumb">
+            <li><a href="./index.html">首页</a></li>
+            <li>
+              <span id="overview-crumb-label" aria-current="page">学校概况</span>
+              <a id="overview-crumb-link" href="#overview" hidden>学校概况</a>
+            </li>
+            <li id="detail-crumb" hidden><span></span></li>
+          </ol>
+        </nav>
+
+        <section class="overview-panel" id="overview" aria-label="学校概况">
+          <section class="overview-summary" aria-labelledby="overview-title">
+            <div class="panel-heading">
+              <h2 id="overview-title" tabindex="-1">学校简介</h2>
+              <a class="read-link" href="#introduction">查看学校简介</a>
+            </div>
+            <p class="lead">北京科技大学前身为 1952 年组建的北京钢铁工业学院，由天津大学、清华大学等六所高校的矿冶系科合建。学校的学科渊源可追溯到 1895 年北洋西学学堂设立的矿冶学科。</p>
+            <p>学校现为教育部直属全国重点大学，入选首批国家“双一流”建设高校。以工学为主，理、管、文、经、法、农和交叉学科协调发展。</p>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-leadership-title">
+            <div class="panel-heading">
+              <h2 id="summary-leadership-title">学校领导</h2>
+              <a class="read-link" href="#leadership">查看现任与历任领导</a>
+            </div>
+            <dl class="leadership-preview">
+              <div><dt>党委书记</dt><dd>徐晓萍</dd></div>
+              <div><dt>校长</dt><dd>吕昭平</dd></div>
+              <div><dt>党委副书记</dt><dd>吕昭平、孙景宏、张大林、郑安阳</dd></div>
+              <div><dt>纪委书记</dt><dd>张大林</dd></div>
+            </dl>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-charter-title">
+            <div class="panel-heading">
+              <h2 id="summary-charter-title">大学章程</h2>
+              <a class="read-link" href="#charter">查看大学章程</a>
+            </div>
+            <p>《北京科技大学章程》规定了学校的办学方式、治理制度及师生的权利与义务。</p>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-committee-title">
+            <div class="panel-heading">
+              <h2 id="summary-committee-title">校学术委员会</h2>
+              <a class="read-link" href="#academic-committee">查看委员会组成</a>
+            </div>
+            <p>委员会由教授和专家代表组成，负责学校学术事务的决策、审议、评定和咨询。</p>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-disciplines-title">
+            <div class="panel-heading">
+              <h2 id="summary-disciplines-title">学科建设</h2>
+              <a class="read-link" href="#disciplines">查看学科建设</a>
+            </div>
+            <p>科学技术史、材料科学与工程、冶金工程和矿业工程连续两轮入选国家一流学科建设名单。</p>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-identity-title">
+            <div class="panel-heading">
+              <h2 id="summary-identity-title">学校标识</h2>
+              <a class="read-link" href="#identity">查看学校标识</a>
+            </div>
+            <div class="identity-preview">
+              <img src="./assets/school-overview/campus-seal.webp" width="95" height="95" alt="北京科技大学校徽" loading="lazy">
+              <p>校徽以鼎为主体，内环用篆书呈现校训“求实鼎新”，外环标示学校中英文名称与建校年份。</p>
+            </div>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="summary-statistics-title">
+            <div class="panel-heading">
+              <h2 id="summary-statistics-title">统计资料</h2>
+              <a class="read-link" href="#statistics">查看统计资料</a>
+            </div>
+            <p>以下办学数据截至 2025 年 12 月。</p>
+            <dl class="key-facts">
+              <div><dt>学院</dt><dd>26<span>个</span></dd></div>
+              <div><dt>本科专业</dt><dd>68<span>个</span></dd></div>
+              <div><dt>国家一流学科</dt><dd>4<span>个</span></dd></div>
+            </dl>
+          </section>
+
+          <section class="overview-summary" aria-labelledby="campus-preview-title">
+            <div class="panel-heading">
+              <h2 id="campus-preview-title">北科影像</h2>
+              <a class="read-link" href="#campus-media">浏览校园图集</a>
+            </div>
+            <div class="campus-preview-photos">
+              <figure><img src="./assets/school-overview/ginkgo-avenue.webp" width="1282" height="800" alt="两旁银杏叶金黄的校园步道" loading="lazy"><figcaption>银杏大道</figcaption></figure>
+              <figure><img src="./assets/school-overview/qiushi-square.webp" width="1280" height="854" alt="蓝天下的北京科技大学求实广场" loading="lazy"><figcaption>求实广场</figcaption></figure>
+            </div>
+          </section>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/" target="_blank" rel="noopener">北京科技大学官网 · 学校概况</a></p>
+        </section>
+
+        <section class="overview-panel" id="introduction" aria-labelledby="introduction-title">
+          <div class="panel-heading"><h2 id="introduction-title" tabindex="-1">学校简介</h2></div>
+          <p class="lead">北京科技大学是教育部直属全国重点大学，最早的学科渊源可追溯至 1895 年北洋西学学堂的矿冶学科。1952 年建立的北京钢铁工业学院是新中国第一所钢铁工业高等学府。</p>
+
+          <h3>发展沿革</h3>
+          <dl class="timeline">
+            <div><dt>1895</dt><dd>北洋西学学堂设立矿冶学科。</dd></div>
+            <div><dt>1952</dt><dd>天津大学、清华大学等六所高校的矿冶系科共同组建北京钢铁工业学院。</dd></div>
+            <div><dt>1960</dt><dd>更名为北京钢铁学院，成为全国重点高等学校。</dd></div>
+            <div><dt>1984</dt><dd>成为国内首批正式设立研究生院的高校之一。</dd></div>
+            <div><dt>1988</dt><dd>更名为北京科技大学。</dd></div>
+            <div><dt>1997</dt><dd>进入首批国家“211 工程”建设高校行列。</dd></div>
+            <div><dt>1998</dt><dd>划归教育部直属，北京冶金管理干部学院并入学校。</dd></div>
+            <div><dt>2006</dt><dd>进入首批“985 工程”优势学科创新平台建设高校行列。</dd></div>
+            <div><dt>2014</dt><dd>学校牵头的钢铁共性技术协同创新中心入选国家“2011 计划”。</dd></div>
+            <div><dt>2017</dt><dd>入选首批国家“双一流”建设高校。</dd></div>
+            <div><dt>2018</dt><dd>成为国防科工局与教育部共建高校。</dd></div>
+            <div><dt>2022</dt><dd>四个学科继续入选第二轮国家一流学科建设名单。</dd></div>
+          </dl>
+
+          <h3>办学与人才培养</h3>
+          <p>学校以工学为主，多学科协同发展，面向本科生、研究生、国际学生和继续教育学生开展培养。建校以来已培养各类人才 33 万余人，50 名校友当选两院院士。学校还与德国亚琛工业大学、英国剑桥大学等海外高校和科研机构开展交流合作。</p>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xxjj/index.htm" target="_blank" rel="noopener">查看官网学校简介</a></p>
+        </section>
+
+        <section class="overview-panel" id="leadership" aria-labelledby="leadership-title">
+          <div class="panel-heading"><h2 id="leadership-title" tabindex="-1">学校领导</h2></div>
+          <h3>现任领导</h3>
+          <dl class="record-list">
+            <div><dt>党委书记</dt><dd>徐晓萍</dd></div>
+            <div><dt>校长</dt><dd>吕昭平</dd></div>
+            <div><dt>党委副书记</dt><dd>吕昭平、孙景宏、张大林、郑安阳</dd></div>
+            <div><dt>纪委书记</dt><dd>张大林</dd></div>
+            <div><dt>副校长</dt><dd>张卫冬、王鲁宁、焦树强、彭庆红、盛佳伟、曹光远</dd></div>
+            <div><dt>党委常委</dt><dd>徐晓萍、吕昭平、孙景宏、张大林、郑安阳、张卫冬、焦树强、彭庆红、盛佳伟、曹光远、董春阳、史立伟、张海君</dd></div>
+          </dl>
+
+          <details class="history">
+            <summary>
+              查看历任领导
+              <svg class="history-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="table-wrap" role="region" aria-label="历任领导" tabindex="0">
+              <table class="data-table history-table">
+                <thead><tr><th scope="col">姓名</th><th scope="col">职务</th><th scope="col">任职时间</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">林楠</th><td>党总支书记</td><td>1953.10–1954.11</td></tr>
+                  <tr><th scope="row">魏景昌</th><td>党支部书记<br>副院长</td><td>1952.12–1953.10<br>1952.12–1956.6</td></tr>
+                  <tr><th scope="row">杜若牧</th><td>党总支书记</td><td>1954.11–1956.4</td></tr>
+                  <tr><th scope="row">高芸生</th><td>党委书记<br>院长</td><td>1956.9–1966.7<br>1956.6–1966.7</td></tr>
+                  <tr><th scope="row">金昭典</th><td>党委书记</td><td>1973.8–1975</td></tr>
+                  <tr><th scope="row">成克</th><td>党委书记</td><td>1975–1979.2</td></tr>
+                  <tr><th scope="row">叶志强</th><td>党委书记</td><td>1979.2–1980.8</td></tr>
+                  <tr><th scope="row">刘少华</th><td>党委书记</td><td>1980.8–1983.5</td></tr>
+                  <tr><th scope="row">张文奇</th><td>院长</td><td>1979.2–1983.10</td></tr>
+                  <tr><th scope="row">符荣</th><td>党委书记</td><td>1983.5–1992.4</td></tr>
+                  <tr><th scope="row">王润</th><td>院长</td><td>1983.10–1990.10</td></tr>
+                  <tr><th scope="row">李静波</th><td>党委书记<br>校长</td><td>1992.4–1995.4<br>1990.10–1993.3</td></tr>
+                  <tr><th scope="row">杨天钧</th><td>代党委书记<br>校长</td><td>1995.4–1997.12<br>1993.3–2004.6</td></tr>
+                  <tr><th scope="row">刘建平</th><td>党委书记</td><td>1997.12–2003.1</td></tr>
+                  <tr><th scope="row">徐金梧</th><td>校长</td><td>2004.6–2013.1</td></tr>
+                  <tr><th scope="row">罗维东</th><td>党委书记</td><td>2003.1–2016.5</td></tr>
+                  <tr><th scope="row">张欣欣</th><td>校长</td><td>2013.1–2018.7</td></tr>
+                  <tr><th scope="row">武贵龙</th><td>党委书记</td><td>2016.5–2025.12</td></tr>
+                  <tr><th scope="row">杨仁树</th><td>校长</td><td>2018.7–2025.12</td></tr>
+                  <tr><th scope="row">徐晓萍</th><td>党委书记</td><td>2025 年 12 月至今</td></tr>
+                  <tr><th scope="row">吕昭平</th><td>校长</td><td>2025 年 12 月至今</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xxld/index.htm" target="_blank" rel="noopener">查看官网学校领导名单</a></p>
+        </section>
+
+        <section class="overview-panel" id="charter" aria-labelledby="charter-title">
+          <div class="panel-heading"><h2 id="charter-title" tabindex="-1">大学章程</h2></div>
+          <p class="lead">《北京科技大学章程》确立了学校的法律地位、办学方式和治理制度，规定了学生、教职工的权利与义务。章程依据《中华人民共和国教育法》《中华人民共和国高等教育法》等制定。</p>
+          <dl class="record-list">
+            <div><dt>办学定位</dt><dd>由国家举办的全日制普通高等学校，以本科和研究生学历教育为主。</dd></div>
+            <div><dt>学校治理</dt><dd>实行党委领导下的校长负责制，校长担任学校法定代表人。</dd></div>
+            <div><dt>章程范围</dt><dd>涉及组织机构、学生和教职工的权利义务、财务资产管理、学校与社会及学校标识。</dd></div>
+            <div><dt>学校住所</dt><dd>北京市海淀区学院路 30 号。</dd></div>
+          </dl>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/dxzc/index.htm" target="_blank" rel="noopener">阅读《北京科技大学章程》全文</a></p>
+        </section>
+
+        <section class="overview-panel" id="academic-committee" aria-labelledby="committee-title">
+          <div class="panel-heading"><h2 id="committee-title" tabindex="-1">校学术委员会</h2></div>
+          <p class="lead">由教授和专家代表组成的校学术委员会，是学校的最高学术机构，对校内学术事务承担决策、审议、评定和咨询职责。</p>
+          <h3>第八届学术委员会</h3>
+          <dl class="record-list">
+            <div><dt>委员人数</dt><dd>35 人</dd></div>
+            <div><dt>主任委员</dt><dd>谢建新</dd></div>
+            <div><dt>副主任委员</dt><dd>王鲁宁、吴爱祥、彭庆红</dd></div>
+            <div><dt>专门委员会</dt><dd>学科建设、科学研究、学术道德</dd></div>
+          </dl>
+          <p>各学术分委员会承担相关领域的学术事务。委员会的日常工作由设在发展规划处的办公室（秘书处）负责。</p>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xxzwyk/index.htm" target="_blank" rel="noopener">查看官网校学术委员会介绍</a></p>
+        </section>
+
+        <section class="overview-panel" id="disciplines" aria-labelledby="disciplines-title">
+          <div class="panel-heading"><h2 id="disciplines-title" tabindex="-1">学科建设</h2></div>
+          <p class="lead">学校以一流学科带动相关学科发展，并布局新兴交叉学科，服务国家战略需求。</p>
+          <div class="discipline-groups">
+            <div>
+              <h3>国家一流学科</h3>
+              <p>以下四个学科连续两轮入选国家一流学科建设名单。</p>
+              <ul>
+                <li>科学技术史</li>
+                <li>材料科学与工程</li>
+                <li>冶金工程</li>
+                <li>矿业工程</li>
+              </ul>
+            </div>
+            <div>
+              <h3>北京高校高精尖学科</h3>
+              <ul>
+                <li>人工智能科学与工程</li>
+                <li>安全科学与工程</li>
+              </ul>
+            </div>
+          </div>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xkjs/index.htm" target="_blank" rel="noopener">查看官网学科建设资料</a></p>
+        </section>
+
+        <section class="overview-panel" id="identity" aria-labelledby="identity-title">
+          <div class="panel-heading"><h2 id="identity-title" tabindex="-1">学校标识</h2></div>
+          <div class="emblem-block">
+            <figure>
+              <img src="./assets/school-overview/school-emblem.webp" width="147" height="128" alt="北京科技大学校徽和中英文校名" loading="lazy">
+            </figure>
+            <div>
+              <h3>校徽</h3>
+              <p>蓝色的双环图案以鼎为主体。内环以篆书呈现校训“求实鼎新”，外环标示学校中英文名称和建校年份 1952。鼎将中华青铜文明与学校的冶金学科传统联系起来。</p>
+            </div>
+          </div>
+          <dl class="record-list">
+            <div><dt>校训</dt><dd><strong>求实鼎新</strong>。从实际出发探索规律，并在继承传统的基础上开拓创新。</dd></div>
+            <div><dt>校旗</dt><dd>长宽比为 3∶2 的长方形旗帜，中央印有校标和规定字体的校名。</dd></div>
+            <div><dt>校歌</dt><dd>《北科华章》与《摇篮颂歌》。</dd></div>
+            <div><dt>校庆日</dt><dd>每年 4 月 22 日。</dd></div>
+          </dl>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xxbs/index.htm" target="_blank" rel="noopener">官网学校标识</a><a class="source-link" href="https://www.ustb.edu.cn/xxgk/dxzc/index.htm" target="_blank" rel="noopener">大学章程</a></p>
+        </section>
+
+        <section class="overview-panel" id="statistics" aria-labelledby="statistics-title">
+          <div class="panel-heading"><h2 id="statistics-title" tabindex="-1">统计资料</h2></div>
+          <p class="lead">截至 2025 年 12 月，北京科技大学部分办学数据如下。</p>
+          <div class="table-wrap" role="region" aria-label="统计资料表格" tabindex="0">
+            <table class="data-table statistics-table">
+              <thead><tr><th scope="col">统计项目</th><th scope="col">数量</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">学院</th><td>26 个</td></tr>
+                <tr><th scope="row">本科专业</th><td>68 个</td></tr>
+                <tr><th scope="row">有权授予博士学位的一级学科</th><td>21 个</td></tr>
+                <tr><th scope="row">有权授予硕士学位的一级学科</th><td>32 个</td></tr>
+                <tr><th scope="row">国家一流学科</th><td>4 个</td></tr>
+                <tr><th scope="row">博士后科研流动站</th><td>19 个</td></tr>
+                <tr><th scope="row">全国（国家）重点实验室（含共建）</th><td>7 个</td></tr>
+                <tr><th scope="row">省部级科研基地</th><td>121 个</td></tr>
+                <tr><th scope="row">全日制学生</th><td>26,741 人</td></tr>
+                <tr><th scope="row">教职工</th><td>3,762 人</td></tr>
+                <tr><th scope="row">学校藏书</th><td>262.4 万册</td></tr>
+                <tr><th scope="row">校园面积</th><td>803,855 平方米</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-note">资料来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/tjzl/index.htm" target="_blank" rel="noopener">查看官网完整统计表</a></p>
+        </section>
+
+        <section class="overview-panel" id="campus-media" aria-labelledby="media-title">
+          <div class="panel-heading"><h2 id="media-title" tabindex="-1">北科影像</h2></div>
+          <h3>校园风光</h3>
+          <ul class="gallery">
+            <li class="gallery-feature">
+              <a href="./assets/school-overview/chairman-statue.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/chairman-statue.webp" width="1096" height="700" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">校西门毛主席像</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/main-building.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/main-building.webp" width="1280" height="853" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">学校主楼</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/campus-aerial.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/campus-aerial.webp" width="1280" height="853" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">远眺北科大</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/ginkgo-avenue.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/ginkgo-avenue.webp" width="1282" height="800" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">银杏大道</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/qiushi-square.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/qiushi-square.webp" width="1280" height="854" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">求实广场</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/gymnasium.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/gymnasium.webp" width="1280" height="853" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">体育馆 · 2008 年奥运场馆</span>
+              </a>
+            </li>
+            <li>
+              <a href="./assets/school-overview/campus-morning.webp">
+                <span class="gallery-image"><img src="./assets/school-overview/campus-morning.webp" width="1280" height="779" alt="" loading="lazy"><svg class="gallery-zoom" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="5.5"/><path d="m14 14 5 5M10 7.5v5m-2.5-2.5h5"/></svg></span>
+                <span class="gallery-caption">贝壳晨景</span>
+              </a>
+            </li>
+          </ul>
+
+          <h3>校园视频</h3>
+          <a class="video-link" href="https://www.ustb.edu.cn/docs/2020-06/20200623153125980334.mp4" target="_blank" rel="noopener">
+            <img src="./assets/school-overview/gallery-video.webp" width="258" height="172" alt="" loading="lazy">
+            <span>毕业季原创沙画 MV《银杏路》<small>在官网播放视频 <span aria-hidden="true">↗</span></small></span>
+          </a>
+          <p class="source-note">校园影像来源 <a class="source-link" href="https://www.ustb.edu.cn/xxgk/xyfg/index.htm" target="_blank" rel="noopener">北京科技大学官网 · 北科影像</a></p>
+          <p class="photo-credit">毛主席像照片由 Ccyber5 拍摄，已裁切并转为 WebP。<a href="https://commons.wikimedia.org/wiki/File:USTB_west_gate.jpg" target="_blank" rel="noopener">查看原图</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">校园信息系统 · 信息系统开发实践 II</p>
+        <p>北京市海淀区学院路 30 号 · 邮编 100083</p>
+      </div>
+      <a href="https://www.ustb.edu.cn/xxgk/" target="_blank" rel="noopener">学校概况官网原文 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-label="校园照片预览">
+    <div class="photo-dialog-inner">
+      <form method="dialog" class="photo-close"><button type="submit" autofocus aria-label="关闭照片预览">×</button></form>
+      <figure>
+        <img id="photo-preview" src="./assets/school-overview/chairman-statue.webp" alt="校西门毛主席像" loading="lazy">
+        <figcaption id="photo-caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="photo-controls">
+        <button id="previous-photo" type="button">上一张</button>
+        <span id="photo-count"></span>
+        <button id="next-photo" type="button">下一张</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

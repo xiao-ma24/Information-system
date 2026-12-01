@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览北科头条、要闻和校园专题服务。">
+  <title>北科新闻 · 北京科技大学校园信息系统</title>
+  <link rel="stylesheet" href="./campus-theme.css">
+  <link rel="stylesheet" href="./campus-news.css">
+  <script type="module" src="./campus-news.js"></script>
+</head>
+<body class="campus-news-page" id="news-top">
+  <a class="news-skip-link" href="#news-content">跳到新闻内容</a>
+  <header class="campus-header">
+    <div class="container campus-header-inner">
+      <a class="campus-brand" href="./index.html">
+        <img src="./assets/school-overview/campus-seal.webp" width="95" height="95" alt="">
+        <span class="campus-brand-copy">
+          <strong class="campus-brand-name">北京科技大学</strong>
+          <small>校园信息系统<span class="campus-brand-english" lang="en"> · University of Science and Technology Beijing</span><span class="campus-brand-short" lang="en"> · USTB</span></small>
+        </span>
+      </a>
+      <nav class="campus-header-links" aria-label="校园导航">
+        <a href="./campus-news.html" aria-current="page">北科新闻</a>
+        <a href="#campus-topics">专题栏目</a>
+        <a href="./school-overview.html">学校概况</a>
+        <a class="campus-header-action" href="./index.html">统一登录</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container campus-news-main" id="news-content" tabindex="-1">
+    <div class="news-hero">
+      <div>
+        <h1>北科新闻</h1>
+        <p>新闻选编 · <time datetime="2026-11-26">2026 年 11 月 26 日</time></p>
+      </div>
+      <form class="news-search" id="campus-search" role="search" action="https://aisearch.ustb.edu.cn/" method="get" target="_blank" rel="noopener noreferrer">
+        <label for="campus-search-query">校园智搜</label>
+        <div class="news-search-controls">
+          <input id="campus-search-query" name="searchWord" type="search" placeholder="输入搜索关键词" required>
+          <button type="submit" aria-label="搜索校园信息">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <circle cx="10.5" cy="10.5" r="6"/>
+              <path d="m15 15 4.5 4.5"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <section class="news-section" aria-labelledby="headlines-title">
+      <div class="news-section-heading">
+        <h2 id="headlines-title">北科头条</h2>
+        <a class="news-more" href="https://news.ustb.edu.cn/ttxw.htm" target="_blank" rel="noopener noreferrer">更多头条 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+      <a class="news-feature" href="https://news.ustb.edu.cn/info/1154/78043.htm" target="_blank" rel="noopener noreferrer">
+        <div class="news-feature-copy">
+          <time datetime="2026-11-09">2026-11-09</time>
+          <h3>学校科技法学院成立大会在雄安新区举行</h3>
+          <span class="news-feature-link">阅读原文 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+        </div>
+        <img src="./assets/campus-news/headline-law.jpg" width="1024" height="575" alt="" fetchpriority="high">
+      </a>
+      <ul class="headline-grid">
+        <li>
+          <a class="headline-card" href="https://news.ustb.edu.cn/info/1154/78025.htm" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-news/headline-rolling.jpg" width="1022" height="576" alt="" loading="lazy">
+            <div class="headline-card-copy">
+              <time datetime="2026-11-07">2026-11-07</time>
+              <h3>第四届高效轧制与智能制造新技术论坛在雄安新区举办</h3>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="headline-card" href="https://news.ustb.edu.cn/info/1154/77955.htm" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-news/headline-mining.jpg" width="1024" height="575" alt="" loading="lazy">
+            <div class="headline-card-copy">
+              <time datetime="2026-11-02">2026-11-02</time>
+              <h3>中国工程院工程科技国际学术研讨会暨第六届中国膏体充填采矿国际学术研讨会举办</h3>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="headline-card" href="https://news.ustb.edu.cn/info/1154/77805.htm" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-news/headline-forum.jpg" width="1022" height="576" alt="" loading="lazy">
+            <div class="headline-card-copy">
+              <time datetime="2026-10-26">2026-10-26</time>
+              <h3>学校举办“一带一路”科技人文交流与高质量发展论坛（2026）</h3>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="news-section" aria-labelledby="news-list-title">
+      <div class="news-section-heading">
+        <h2 id="news-list-title">北科要闻</h2>
+        <a class="news-more" href="https://news.ustb.edu.cn/bkzx/zhxw.htm" target="_blank" rel="noopener noreferrer">更多要闻 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+      <ul class="news-list">
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78303.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-26">2026-11-26</time>
+            <span>学校举办党的二十届五中全会精神专题辅导报告会暨党委理论学习中心组（扩大）学习会</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78302.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-26">2026-11-26</time>
+            <span>央视《新闻联播》报道我校国家材料腐蚀防护科学数据中心研究成果</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/77976.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-04">2026-11-04</time>
+            <span>学校党委常委会召开扩大会议 深入学习贯彻党的二十届五中全会精神</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78288.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-25">2026-11-25</time>
+            <span>英国利兹大学代表团来访座谈</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78281.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-24">2026-11-24</time>
+            <span>我校学生社团获评2026年首都高校“学生最喜爱的社团”</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78258.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-23">2026-11-23</time>
+            <span>我校4人次入选科睿唯安“2026年度全球高被引科学家”名单</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78283.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-22">2026-11-22</time>
+            <span>学校举办2026年北京高校骨干辅导员意识形态工作能力提升培训班</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://news.ustb.edu.cn/info/1087/78234.htm" target="_blank" rel="noopener noreferrer">
+            <time datetime="2026-11-20">2026-11-20</time>
+            <span>学校召开2026年秋季学期学生、辅导员座谈会</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="news-section campus-topics" id="campus-topics" aria-labelledby="topics-title">
+      <header class="topics-heading">
+        <div class="topics-title">
+          <h2 id="topics-title">专题栏目</h2>
+          <p lang="en">Features</p>
+        </div>
+        <a class="topics-more" href="https://www.ustb.edu.cn/bksj/index.htm" target="_blank" rel="noopener noreferrer">
+          查看更多
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </header>
+      <ul class="topic-grid">
+        <li>
+          <a class="topic-card" href="https://zhaosheng.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-topics/topic1.jpg" width="332" height="450" alt="" loading="lazy">
+            <h3 class="topic-card-label">本科招生网</h3>
+            <span class="topic-card-arrow" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="topic-card" href="https://job.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-topics/topic2.jpg" width="332" height="450" alt="" loading="lazy">
+            <h3 class="topic-card-label">就业信息网</h3>
+            <span class="topic-card-arrow" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="topic-card" href="https://i.ustb.edu.cn/home" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-topics/topic3.jpg" width="332" height="450" alt="" loading="lazy">
+            <h3 class="topic-card-label">融合门户</h3>
+            <span class="topic-card-arrow" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="topic-card" href="https://e.ustb.edu.cn/newservice/fe/site/home" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/campus-topics/topic4.jpg" width="332" height="450" alt="" loading="lazy">
+            <h3 class="topic-card-label">办事大厅</h3>
+            <span class="topic-card-arrow" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="news-section" aria-labelledby="services-title">
+      <div class="news-section-heading">
+        <h2 id="services-title">校园服务</h2>
+        <a class="news-more" href="#news-top">返回顶部 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 18V6m-5 5 5-5 5 5"/></svg></a>
+      </div>
+      <nav aria-label="常用服务">
+        <ul class="news-service-links">
+          <li><a href="http://mail.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">教师邮箱 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+          <li><a href="https://memory.ustb.edu.cn/index.jsp" target="_blank" rel="noopener noreferrer">北科记忆 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+          <li><a href="https://ustb.ihwrm.com/" target="_blank" rel="noopener noreferrer">北科校报 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+          <li><a href="https://elib.ustb.edu.cn/" target="_blank" rel="noopener noreferrer">图书馆 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+        </ul>
+      </nav>
+      <details class="news-directory">
+        <summary>更多校园栏目 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <nav aria-label="官网栏目">
+          <ul class="news-service-links">
+            <li><a href="https://www.ustb.edu.cn/rcpy/index.htm" target="_blank" rel="noopener noreferrer">人才培养 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/kxyj/index.htm" target="_blank" rel="noopener noreferrer">科学研究 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/hzjl/index.htm" target="_blank" rel="noopener noreferrer">国际合作 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/zsjy/index.htm" target="_blank" rel="noopener noreferrer">招生就业 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/xywh/index.htm" target="_blank" rel="noopener noreferrer">校园文化 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/yxbm/index.htm" target="_blank" rel="noopener noreferrer">院系部门 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+            <li><a href="https://www.ustb.edu.cn/yhtd/jzg/index.htm" target="_blank" rel="noopener noreferrer">公共服务 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li>
+          </ul>
+        </nav>
+      </details>
+    </section>
+  </main>
+
+  <footer class="news-footer">
+    <p class="container">北京市海淀区学院路 30 号 · 北京科技大学校园信息系统</p>
+  </footer>
+</body>
+</html>

@@ -10,7 +10,7 @@ const MODULES = [
   { no: '09', name: '实验室管理', desc: '实验室状态、容量与预约' },
   { no: '10', name: '科研管理', desc: '项目申报、立项与经费', url: '/m10/' },
   { no: '11', name: '图书馆管理', desc: '借阅、逾期与罚款' },
-  { no: '12', name: '校医院管理', desc: '挂号、就诊与收费' },
+  { no: '12', name: '校医院管理', desc: '挂号、就诊与收费', url: '/m12/', status: '检测中' },
   { no: '13', name: '研究生管理', desc: '培养、学位、奖助与招生', url: '/m13/', status: '检测中' },
   { no: '14', name: '后勤管理', desc: '报修、住宿、通勤与后勤业务', url: '/m14/' },
   { no: '15', name: '对外交流管理', desc: '交流项目与学生派出', url: '/modules/m15/' }
@@ -70,6 +70,7 @@ async function init() {
   }
   render();
   void checkModuleService('05', health => health?.status === 'UP');
+  void checkModuleService('12', health => health?.status === 'UP');
   void checkModuleService('13', health => health?.code === 'OK' && health?.data?.status === 'UP');
 }
 

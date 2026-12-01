@@ -28,6 +28,10 @@ case "$module" in
     ;;
   m09) target="$base/module9/backend/target" ;;
   m10) target="$base/module10/source/backend/target" ;;
+  m12)
+    target="$base/module12/source/backend/target"
+    args+=(--spring.profiles.active=campus)
+    ;;
   m13)
     target="$base/module13/source/backend/target"
     java_bin=${M13_JAVA_BIN:-$java_bin}

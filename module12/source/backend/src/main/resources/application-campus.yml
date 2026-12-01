@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:18012}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+
+spring:
+  sql:
+    init:
+      mode: never
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+clinic:
+  spa-index: classpath:/static/index.html
+  prescription-backfill: false
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /api/health
+      - /error

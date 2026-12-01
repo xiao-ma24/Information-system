@@ -1,0 +1,24 @@
+/* One size and one asset across the student portal, including embedded pages. */
+.shm-brand { --clinic-seal-size: 34px; }
+.shm-brand .shm-brand-icon {
+  width: var(--clinic-seal-size);
+  height: var(--clinic-seal-size);
+  min-width: var(--clinic-seal-size);
+  flex: 0 0 var(--clinic-seal-size);
+  padding: 3px;
+  border-radius: 50%;
+  background: white;
+  box-sizing: border-box;
+}
+.shm-brand-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shm-brand, body.shm-subpage .portal-brand { gap: 9px; font-size: clamp(17px, 1.35vw, 23px); }
+.shm-brand .shm-ustb-brand-text { font-size: inherit; }
+@media (min-width: 681px) {
+  body.shm-subpage .portal-top { grid-template-columns: minmax(280px, 1fr) auto; }
+}
+@media (max-width: 680px) {
+  .shm-brand, body.shm-subpage .portal-brand { font-size: 16px; }
+}
+.portal-details + .portal-details { margin-top: 16px; }
+.portal-vaccination-list { margin-top: 20px; }
+.shm-modal-text { white-space: pre-line; }

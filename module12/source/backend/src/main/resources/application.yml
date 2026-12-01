@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: campus-clinic
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 15000
+      idle-timeout: 60000
+  web:
+    resources:
+      static-locations: file:./dist/,classpath:/static/
+      cache:
+        cachecontrol:
+          no-cache: true
+
+server:
+  port: ${PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+logging:
+  level:
+    root: INFO
+    com.campus.clinic: INFO

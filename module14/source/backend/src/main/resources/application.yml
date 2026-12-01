@@ -1,0 +1,51 @@
+server:
+  port: ${PORT:18014}
+  address: ${M14_BIND_ADDRESS:127.0.0.1}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: logistics-backend
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+  config:
+    import: optional:file:./db.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 10000
+      idle-timeout: 600000
+      max-lifetime: 1200000
+      initialization-fail-timeout: -1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    protected-prefixes:
+      - /api/
+      - /uploads/
+      - /files/
+    exclude-prefixes:
+      - /error
+
+app:
+  upload-dir: ${M14_UPLOAD_DIR:uploads}
+
+parking:
+  demo-payment-enabled: ${PARKING_DEMO_PAYMENT:false}

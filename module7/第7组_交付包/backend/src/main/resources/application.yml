@@ -1,0 +1,66 @@
+server:
+  # 端口从环境变量读取，集成时由 DBA 指定；本地不设则默认 8080
+  port: ${PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: asset-system
+
+  profiles:
+    active: local
+
+  # 数据库连接：
+  #   地址、库名、账号、密码全部支持环境变量覆盖，集成时按需传入。
+  #   本地开发时 application-local.yml 会覆盖成真实值。
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      # 云端实例连接数有限，各组共用，限制为 3 个连接
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 20000
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# MyBatis-Plus
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.ustb.asset.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /api/auth/health
+
+# 日志
+logging:
+  level:
+    com.ustb.asset: debug
+    org.springframework.web: info
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+    import: optional:classpath:application-local.yml

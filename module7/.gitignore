@@ -1,0 +1,13 @@
+/*
+!/.gitignore
+!/README.md
+!/第7组_交付包/
+/第7组_交付包/*
+!/第7组_交付包/backend/
+!/第7组_交付包/frontend/
+**/target/
+**/dist/
+**/node_modules/
+**/application-local.yml
+**/.env*
+**/application-example.yml

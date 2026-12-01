@@ -1,0 +1,16 @@
+# Shared class database: initialize only after the DBA has reviewed the schema.
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:${FACULTY_PORT:18080}}
+spring:
+  datasource:
+    url: ${DB_URL:${FACULTY_DB_URL:}}
+    username: ${DB_USER:${FACULTY_DB_USER:}}
+    password: ${DB_PASSWORD:${FACULTY_DB_PASSWORD:}}
+  flyway:
+    enabled: ${FACULTY_MIGRATE:false}
+    clean-disabled: true
+faculty:
+  seed-enabled: ${FACULTY_SEED_ENABLED:false}
+  verify-schema: true
+  jobs-enabled: ${FACULTY_JOBS_ENABLED:false}

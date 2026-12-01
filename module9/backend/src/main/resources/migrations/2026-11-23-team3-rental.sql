@@ -1,0 +1,31 @@
+-- 组员3 校外租借业务表。在共享 schema.sql 与 2026-11-21 迁移之后执行。
+-- 仅登记租借合同、费用与交接单号；占用事实仍由 reservation 表维护。
+CREATE TABLE IF NOT EXISTS external_rental (
+    id              BIGINT        AUTO_INCREMENT PRIMARY KEY,
+    reservation_id  BIGINT        NOT NULL COMMENT '关联共享预约ID',
+    external_org    VARCHAR(100)  NOT NULL COMMENT '校外机构',
+    contact_name    VARCHAR(50)   NOT NULL COMMENT '联系人',
+    contact_phone   VARCHAR(20)   NOT NULL COMMENT '联系电话',
+    contract_no     VARCHAR(50)   NOT NULL COMMENT '合同号',
+    amount          DECIMAL(12,2) NOT NULL COMMENT '合同金额',
+    payment_status  VARCHAR(20)   NOT NULL DEFAULT 'unpaid' COMMENT 'unpaid/paid/refunded',
+    payment_remark  VARCHAR(500)  NULL COMMENT '费用登记备注',
+    handover_no     VARCHAR(50)   NULL COMMENT '交接单号',
+    return_no       VARCHAR(50)   NULL COMMENT '归还单号',
+    issue_no        VARCHAR(50)   NULL COMMENT '问题单号',
+    status          VARCHAR(20)   NOT NULL DEFAULT 'submitted' COMMENT 'submitted/handed_over/returned/cancelled',
+    created_by      BIGINT        NOT NULL COMMENT '经办管理员ID，同时作为预约 ownerId',
+    created_at      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY uk_rental_reservation (reservation_id),
+    UNIQUE KEY uk_rental_contract (contract_no),
+    UNIQUE KEY uk_rental_handover (handover_no),
+    UNIQUE KEY uk_rental_return (return_no),
+    UNIQUE KEY uk_rental_issue (issue_no),
+    INDEX idx_rental_status (status, created_at),
+    INDEX idx_rental_payment (payment_status, created_at),
+    INDEX idx_rental_org (external_org),
+    CONSTRAINT chk_rental_amount CHECK (amount >= 0),
+    CONSTRAINT chk_rental_payment CHECK (payment_status IN ('unpaid', 'paid', 'refunded')),
+    CONSTRAINT chk_rental_status CHECK (status IN ('submitted', 'handed_over', 'returned', 'cancelled'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='校外租借业务记录';

@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root123}
+
+jwt:
+  secret: ${JWT_SECRET:lab-reservation-dev-secret-key-must-be-at-least-256-bits-long-for-hs256}
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+
+logging:
+  level:
+    com.lab.reservation.mapper: WARN

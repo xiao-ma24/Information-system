@@ -14,7 +14,8 @@ const labTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript'
 const ROUTES = [
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
-  { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false }
+  { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
+  { prefix: '/m14', target: { host: '127.0.0.1', port: Number(process.env.M14_PORT || 18014) }, spa: false }
 ];
 
 if (process.env.ENABLE_MODULE07 === 'true') {
@@ -108,8 +109,8 @@ const server = http.createServer((req, res) => {
     if (url === route.prefix || url.startsWith(route.prefix + '/')) {
       const rest = url.slice(route.prefix.length) || '/';
       const pathname = rest.split('?')[0];
-      if (route.prefix === '/m07' && (req.method === 'GET' || req.method === 'HEAD')
-          && pathname !== '/api' && !pathname.startsWith('/api/') && !pathname.includes('.')) {
+      if (['/m07', '/m14'].includes(route.prefix) && (req.method === 'GET' || req.method === 'HEAD')
+          && !/^\/(api|assets|uploads|files)(\/|$)/.test(pathname) && !pathname.includes('.')) {
         return proxy(req, res, route.target, '/index.html');
       }
       return proxy(req, res, route.target, rest, route.spa && !rest.startsWith('/api/'));

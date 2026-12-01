@@ -1,0 +1,22 @@
+server:
+  address: ${M05_BIND_ADDRESS:127.0.0.1}
+  port: ${PORT:18005}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME:${DB_USER}}
+    password: ${DB_PASSWORD}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+  sql:
+    init:
+      mode: never
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /api/health
+      - /error

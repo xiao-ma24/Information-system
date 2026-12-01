@@ -11,6 +11,7 @@ const ROUTES = [
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
   { prefix: '/m05', target: { host: '127.0.0.1', port: Number(process.env.M05_PORT || 18005) }, indexForPages: true },
   { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
+  { prefix: '/m12', target: { host: '127.0.0.1', port: Number(process.env.M12_PORT || 18012) }, indexForPages: true },
   { prefix: '/m13', target: { host: '127.0.0.1', port: Number(process.env.M13_PORT || 18013) }, indexForPages: true },
   { prefix: '/m14', target: { host: '127.0.0.1', port: Number(process.env.M14_PORT || 18014) }, indexForPages: true }
 ];
@@ -36,7 +37,9 @@ function proxy(req, res, target, upstreamPath, retrySpa = false) {
     }
     const type = String(response.headers['content-type'] || '');
     const accepts = String(req.headers['accept-encoding'] || '').includes('gzip');
-    if (!accepts || !/text|javascript|json|css|html|svg/.test(type) || response.statusCode >= 300) {
+    const eventStream = type.startsWith('text/event-stream');
+    if (eventStream) res.once('close', () => upstream.destroy());
+    if (!accepts || eventStream || !/text|javascript|json|css|html|svg/.test(type) || response.statusCode >= 300) {
       res.writeHead(response.statusCode, response.headers);
       response.pipe(res);
       return;

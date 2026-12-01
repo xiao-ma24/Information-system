@@ -1,0 +1,1644 @@
+﻿/* 工作人员端：按角色重组导航、工作台和药房/审批/审计页面。 */
+.login-demo {
+  display: none !important;
+}
+
+.login-password input::-ms-reveal,
+.login-password input::-ms-clear {
+  display: none;
+}
+
+@media (min-width: 681px) {
+  .login-card {
+    min-height: 560px;
+  }
+
+  .login-bottom {
+    margin-top: 24px !important;
+  }
+}
+
+body.sp-active .portal-side {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #143246 0%, #0d2534 100%);
+}
+
+@media (min-width: 681px) {
+  body.sp-active .portal-side {
+    height: calc(100dvh - var(--top));
+  }
+
+  body.sp-active .portal-shell.staff {
+    --side: clamp(220px, 15.4vw, 280px);
+  }
+}
+
+body.sp-active .portal-side > nav {
+  display: none !important;
+}
+
+.sp-side-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 10px 12px;
+}
+
+.sp-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+}
+
+.portal-side .sp-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sp-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sp-nav::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sp-nav-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.sp-nav-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 12px 2px;
+  color: #7f9bb0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.sp-caption-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #5fb3ad;
+}
+
+.sp-nav-caption::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.075);
+}
+
+.sp-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #b2c6d4;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.sp-group-toggle:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sp-group-toggle.is-current {
+  color: #dff8ff;
+}
+
+.sp-group-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #61b9b1;
+}
+
+.sp-group-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sp-group-label {
+  flex: 1;
+}
+
+.sp-group-count {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.075);
+  color: #8faab9;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.sp-group-chevron {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  color: #8fb0c2;
+  transition: transform 0.18s ease;
+}
+
+.sp-group-toggle.is-open .sp-group-chevron {
+  transform: rotate(90deg);
+}
+
+.sp-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 2px 14px;
+  padding-left: 7px;
+  border-left: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+.sp-group-body[hidden] {
+  display: none;
+}
+
+.portal-side .sp-group-body .sp-nav-link {
+  min-height: 32px;
+  padding: 0 9px;
+  font-size: 12.5px;
+}
+
+.sp-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #c2d4e2;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.sp-nav-link svg {
+  flex-shrink: 0;
+  color: #61b9b1;
+}
+
+.sp-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sp-nav-link.is-active {
+  color: #fff;
+  background: linear-gradient(110deg, #0b74b9, #095b92);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
+
+.sp-nav-link.is-active svg {
+  color: #fff;
+}
+
+/* 覆盖旧版工作人员侧栏对 nav a 的默认样式 */
+.portal-side .sp-nav .sp-nav-link {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: #c2d4e2;
+  font-size: 13px;
+  gap: 10px;
+}
+
+.portal-side .sp-nav .sp-nav-link svg {
+  color: #61b9b1;
+}
+
+.portal-side .sp-nav .sp-nav-link:not(.is-active):hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.portal-side .sp-nav .sp-nav-link.is-active {
+  color: #fff;
+  background: linear-gradient(110deg, #0b74b9, #095b92);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
+
+body.sp-active .portal-side .sp-nav .sp-nav-link.is-active {
+  color: #fff;
+  background: linear-gradient(95deg, #0c73b6, #0a5d97);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.22),
+    inset 3px 0 0 #6fe0cf;
+}
+
+.portal-side .sp-nav .sp-nav-link.is-active svg {
+  color: #fff;
+}
+
+.sp-side-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid rgba(126, 196, 222, 0.14);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(33, 95, 122, 0.24), rgba(255, 255, 255, 0.035));
+}
+
+.sp-summary-label {
+  color: #8ba8b8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.sp-side-summary strong {
+  margin-top: 2px;
+  color: #f1fbff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sp-side-summary small {
+  color: #8faab9;
+  font-size: 10.5px;
+}
+
+.sp-summary-action {
+  margin-top: 7px;
+  color: #70d8cb;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.sp-side-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+  padding: 11px 10px;
+  border: 1px solid rgba(126, 196, 222, 0.16);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(47, 118, 151, 0.26), rgba(255, 255, 255, 0.045));
+}
+
+.sp-side-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2b93a4, #146475);
+  box-shadow: 0 0 0 3px rgba(97, 185, 177, 0.14);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sp-side-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.sp-side-meta strong {
+  overflow: hidden;
+  color: #f4fbff;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-side-meta small {
+  overflow: hidden;
+  color: #9bb7c6;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-switch {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border: 1px solid rgba(126, 196, 222, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #b9d1de;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.sp-switch:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* 顶栏角色标识 */
+.sp-top-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid #cfe4f3;
+  border-radius: 999px;
+  background: #eef8ff;
+  color: #0b6fb8;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.sp-top-role small {
+  color: #6c8ca1;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.sp-role-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0d9b8d;
+}
+
+/* 自定义主区域 */
+.sp-main {
+  grid-area: 2 / 2 / 3 / 3;
+  min-width: 0;
+  min-height: calc(100vh - var(--top));
+  padding: var(--space);
+  overflow: auto;
+  background:
+    radial-gradient(900px 500px at 0 0, #eef6ff, transparent 65%),
+    linear-gradient(135deg, #f0f5fb, #f4f7fb 60%, #eef5fd);
+}
+
+body.sp-custom .portal-main {
+  display: none !important;
+}
+
+.sp-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.sp-kicker {
+  display: inline-flex;
+  margin-bottom: 5px;
+  color: #0b6fb8;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sp-page-head h1 {
+  margin: 0;
+  color: #142433;
+  font-size: clamp(24px, 2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sp-page-head p {
+  margin: 6px 0 0;
+  color: #6b7f92;
+  font-size: 13px;
+}
+
+.sp-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.sp-btn-primary {
+  background: #0b6fb8;
+  color: #fff;
+}
+
+.sp-btn-primary:hover {
+  background: #095b98;
+}
+
+.sp-btn-light {
+  border-color: #dbe6f0;
+  background: #fff;
+  color: #385366;
+}
+
+.sp-btn-light:hover {
+  border-color: #bcd4e6;
+  background: #f8fbfe;
+}
+
+.sp-btn-danger {
+  background: #c0504d;
+  color: #fff;
+}
+
+.sp-banner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #fde3bc;
+  border-radius: 12px;
+  background: #fffaf0;
+  color: #8b5a16;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sp-banner a {
+  margin-left: auto;
+  color: #0b6fb8;
+  white-space: nowrap;
+}
+
+.sp-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sp-stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #e3ecf5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(53, 81, 107, 0.04);
+}
+
+a.sp-stat { color: inherit; text-decoration: none; }
+a.sp-stat:hover, a.sp-stat:focus-visible { border-color: #6292b9; }
+#sp-purchases { scroll-margin-top: 88px; }
+
+.sp-stat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: #0b6fb8;
+  background: #eaf4ff;
+}
+
+.sp-stat.is-teal .sp-stat-icon {
+  color: #0d7c74;
+  background: #e8f8f4;
+}
+
+.sp-stat.is-amber .sp-stat-icon {
+  color: #b97712;
+  background: #fff5e2;
+}
+
+.sp-stat.is-red .sp-stat-icon {
+  color: #b94a48;
+  background: #fdeeee;
+}
+
+.sp-stat > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.sp-stat span {
+  color: #6b7f92;
+  font-size: 11.5px;
+}
+
+.sp-stat strong {
+  color: #142433;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.sp-stat small {
+  overflow: hidden;
+  color: #91a3b3;
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 16px;
+}
+
+.sp-card {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid #e3ecf5;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(53, 81, 107, 0.04);
+}
+
+.sp-dash-grid > .sp-card:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.sp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sp-card-head h2 {
+  margin: 0;
+  color: #142433;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sp-card-head > span {
+  color: #899cad;
+  font-size: 11.5px;
+}
+
+.sp-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.sp-quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 6px;
+  border: 1px solid #edf2f7;
+  border-radius: 10px;
+  color: #385366;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sp-quick-item:hover {
+  border-color: #cfe4f3;
+  background: #f6fbff;
+}
+
+.sp-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #0d7c74;
+  background: #e9f8f4;
+}
+
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.sp-chip.is-perm {
+  color: #0b6fb8;
+  border-color: #d5e8f7;
+  background: #eef8ff;
+}
+
+.sp-chip.is-ok {
+  color: #0b7a52;
+  border-color: #b9ebd6;
+  background: #e9f9f0;
+}
+
+.sp-chip.is-warn {
+  color: #9a6210;
+  border-color: #f4dda9;
+  background: #fff8e9;
+}
+
+.sp-chip.is-danger {
+  color: #b0403e;
+  border-color: #f2c9c8;
+  background: #fdf0ef;
+}
+
+.sp-chip.is-muted {
+  color: #6b7f92;
+  border-color: #e0e8ef;
+  background: #f4f7fa;
+}
+
+.sp-role-card p {
+  margin: 0;
+  color: #52677a;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.sp-role-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  color: #6b7f92;
+  font-size: 11.5px;
+}
+
+.sp-role-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 卡片、表格与表单 */
+.sp-panel-actions {
+  justify-content: flex-end;
+  margin: -4px 0 14px;
+}
+
+.sp-card + .sp-card {
+  margin-top: 14px;
+}
+
+.sp-table-wrap {
+  overflow-x: auto;
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.sp-table th {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e8eff6;
+  background: #f7fafc;
+  color: #708699;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sp-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eef3f8;
+  color: #33495c;
+  vertical-align: middle;
+}
+
+.sp-table tr.is-pending td {
+  background: #fffdf7;
+}
+
+.sp-table tr.is-danger td {
+  background: #fffafa;
+}
+
+.sp-table td small {
+  display: block;
+  margin-top: 2px;
+  color: #91a3b3;
+  font-size: 10px;
+}
+
+.sp-table .sp-reason {
+  max-width: 260px;
+  white-space: normal;
+}
+
+.sp-table .sp-actions {
+  white-space: nowrap;
+}
+
+.sp-empty {
+  padding: 24px 10px !important;
+  color: #93a4b3 !important;
+  text-align: center;
+}
+
+.sp-role-label {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #edf6fd;
+  color: #0b6fb8;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sp-filters {
+  display: flex;
+  gap: 8px;
+}
+
+.sp-filters select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #dce7f0;
+  border-radius: 7px;
+  background: #fff;
+  color: #476174;
+  font-family: inherit;
+  font-size: 11.5px;
+}
+
+.sp-team-actions { display: flex; gap: 8px; white-space: nowrap; }
+.sp-team-table { min-width: 1100px; }
+.sp-team-table th:nth-child(-n+5), .sp-team-table td:nth-child(-n+5) { white-space: nowrap; }
+.sp-team-table td:nth-child(1) { min-width: 142px; }
+.sp-team-table td:nth-child(4), .sp-team-table td:nth-child(5) { min-width: 86px; }
+.sp-team-error { color: #b42318; margin: 0; }
+.sp-btn:disabled { opacity: .45; cursor: not-allowed; }
+.sp-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #52677a;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.sp-form-wide {
+  grid-column: 1 / -1;
+}
+
+.sp-form input,
+.sp-form select,
+.sp-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dce7f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #24384b;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.sp-form textarea {
+  resize: vertical;
+}
+
+.sp-form input:focus,
+.sp-form select:focus,
+.sp-form textarea:focus {
+  border-color: #7db8df;
+  outline: 2px solid #e1f1fc;
+}
+
+.sp-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sp-loading {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+}
+
+.sp-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #dbe9f6;
+  border-top-color: #0b6fb8;
+  border-radius: 50%;
+  animation: sp-spin 0.8s linear infinite;
+}
+
+@keyframes sp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 弹窗和提示 */
+.sp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 35, 51, 0.42);
+}
+
+.sp-modal-card {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(10, 30, 48, 0.3);
+}
+
+.sp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.sp-modal-head h3 {
+  margin: 0;
+  color: #142433;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.sp-modal-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: #f2f6fa;
+  color: #64748b;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sp-modal-body {
+  padding: 18px 20px 20px;
+}
+
+.sp-role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-role-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e3ecf5;
+  border-radius: 11px;
+  background: #fff;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-role-option:hover {
+  border-color: #bcd9ed;
+  background: #f8fcff;
+}
+
+.sp-role-option.is-current {
+  border-color: #9ec9e5;
+  background: #f2faff;
+}
+
+.sp-role-option-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #0b6fb8;
+  background: #eaf4ff;
+}
+
+.sp-role-option > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sp-role-option strong {
+  color: #24384b;
+  font-size: 13px;
+}
+
+.sp-role-option small {
+  color: #7b8fa3;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.sp-role-option em {
+  margin-left: auto;
+  color: #0d7c74;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.sp-supplier {
+  text-align: center;
+}
+
+.sp-supplier-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 8px;
+  border-radius: 15px;
+  background: #eaf4ff;
+  color: #0b6fb8;
+}
+
+.sp-supplier h4 {
+  margin: 0 0 4px;
+  color: #142433;
+  font-size: 16px;
+}
+
+.sp-supplier p {
+  margin: 3px 0;
+  color: #52677a;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.sp-supplier .sp-muted {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f7fafc;
+  color: #6b7f92;
+}
+
+.sp-supplier .sp-btn {
+  margin-top: 14px;
+}
+
+.sp-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #142433;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(10, 30, 48, 0.3);
+  transform: translateX(-50%);
+}
+
+.sp-toast.is-error {
+  background: #b0403e;
+}
+
+.sp-toast.is-warn {
+  background: #9a6210;
+}
+
+@media (max-width: 1500px) {
+  .sp-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-dash-grid > .sp-card:nth-child(3) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .sp-page-head {
+    flex-direction: column;
+  }
+
+  .sp-head-actions {
+    width: 100%;
+  }
+
+  .sp-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-form-wide,
+  .sp-form-actions {
+    grid-column: auto;
+  }
+}
+
+@media (max-height: 800px) and (min-width: 681px) {
+  .portal-side .sp-nav .sp-nav-link {
+    min-height: 31px;
+    font-size: 12.5px;
+  }
+
+  .sp-nav-caption {
+    margin: 6px 12px 2px;
+  }
+}
+
+@media (max-width: 680px) {
+  .sp-main {
+    grid-area: 2 / 1 / 3 / -1;
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .sp-side-inner {
+    padding: 8px 10px 16px;
+  }
+
+  body.sp-active .portal-side {
+    top: var(--top);
+    height: calc(100dvh - var(--top));
+    padding-top: 8px;
+  }
+
+  .portal-side .sp-nav .sp-nav-link {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .sp-nav {
+    overflow-y: visible;
+  }
+
+  .sp-page-head h1 {
+    font-size: 22px;
+  }
+
+  .sp-stat-grid {
+    gap: 8px;
+  }
+
+  .sp-stat {
+    padding: 13px;
+  }
+
+  .sp-card {
+    padding: 14px;
+  }
+
+  .sp-top-role small {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  body.sp-active .portal-top .notification,
+  body.sp-active .portal-top time,
+  body.sp-active .portal-top .staff-name {
+    display: none;
+  }
+
+  body.sp-active .portal-top .logout-button span {
+    display: none;
+  }
+
+  body.sp-active .portal-top .portal-brand {
+    font-size: 14px;
+  }
+
+  .sp-top-role {
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+}
+
+
+/* ---------- 北京科技大学视觉元素 ---------- */
+
+.portal-login .login-identity {
+  background:
+    linear-gradient(180deg, rgba(4, 33, 55, 0.36) 0%, rgba(4, 33, 55, 0.64) 48%, rgba(4, 33, 55, 0.9) 100%),
+    url('./ustb-main-building.jpg') center 42% / cover no-repeat;
+  color: #fff;
+}
+
+.portal-login .login-identity h1,
+.portal-login .login-identity p {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.36);
+}
+
+.portal-login .login-seal {
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.26);
+  mix-blend-mode: normal;
+}
+
+.portal-login .login-outline {
+  display: none;
+}
+
+.portal-login .login-identity::after {
+  content: '北京科技大学 · 鸿博园';
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(4, 33, 55, 0.38);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.portal-login .login-card {
+  border-top: 3px solid #c7a15a;
+}
+
+.portal-login .login-submit {
+  background: linear-gradient(110deg, #0b4f8a, #083b63);
+}
+
+body.sp-active .portal-top .portal-brand {
+  gap: 9px;
+  padding-left: clamp(13px, 1.6vw, 28px);
+  background: linear-gradient(135deg, #082f49, #0b3b5e);
+  border-bottom: 2px solid #c7a15a;
+}
+
+.sp-ustb-seal {
+  flex-shrink: 0;
+  width: clamp(26px, 1.85vw, 34px);
+  height: clamp(26px, 1.85vw, 34px);
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sp-ustb-brand-text {
+  overflow: hidden;
+  color: #f8fcff;
+  font-size: clamp(14px, 1.08vw, 21px);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.sp-active .portal-side {
+  position: relative;
+  overflow: hidden auto;
+  background: linear-gradient(180deg, #082f49 0%, #061f33 100%);
+}
+
+body.sp-active .portal-side::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 155px;
+  background: url('./ustb-main-building.jpg') center / cover no-repeat;
+  opacity: 0.055;
+  pointer-events: none;
+}
+
+body.sp-active .portal-side .sp-side-inner {
+  position: relative;
+  z-index: 1;
+}
+
+body.sp-active .portal-side .sp-nav .sp-nav-link.is-active {
+  background: linear-gradient(95deg, #0b4f8a, #083b63);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.24),
+    inset 3px 0 0 #d6b36a;
+}
+
+body.sp-active .portal-side .sp-nav .sp-nav-link.is-active svg {
+  color: #ffe2a6;
+}
+
+.sp-top-role {
+  border-color: #d9c18c;
+  background: #fcf8ee;
+  color: #0b4f8a;
+}
+
+.sp-role-dot {
+  background: #c7a15a;
+}
+
+.sp-side-summary {
+  border-color: rgba(214, 179, 106, 0.2);
+}
+
+.sp-side-user {
+  border-color: rgba(214, 179, 106, 0.22);
+}
+
+.sp-campus-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 166px;
+  margin-bottom: clamp(14px, 1.3vw, 20px);
+  padding: clamp(20px, 1.7vw, 28px);
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(95deg, rgba(4, 33, 55, 0.94) 0%, rgba(4, 33, 55, 0.74) 48%, rgba(4, 33, 55, 0.18) 100%),
+    url('./ustb-gym.jpg') center 58% / cover no-repeat;
+  box-shadow: 0 14px 32px rgba(4, 33, 55, 0.16);
+  color: #fff;
+}
+
+.sp-campus-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.sp-campus-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 7px;
+  color: #e8c985;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sp-campus-hero h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(23px, 1.9vw, 35px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.sp-campus-hero p {
+  margin: 8px 0 0;
+  color: rgba(239, 248, 255, 0.78);
+  font-size: clamp(12px, 0.96vw, 15px);
+}
+
+.sp-campus-hero-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(4, 33, 55, 0.32);
+  backdrop-filter: blur(5px);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sp-campus-hero-side img {
+  width: 30px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sp-campus-hero-side small {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .sp-campus-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .sp-ustb-brand-text {
+    font-size: 13px;
+  }
+
+  .sp-ustb-seal {
+    width: 26px;
+    height: 26px;
+  }
+
+  .portal-login .login-identity::after {
+    right: 16px;
+    bottom: 14px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 680px) {
+  body.sp-active .portal-top .portal-brand {
+    gap: 6px;
+    padding-left: 9px;
+  }
+
+  .sp-ustb-brand-text {
+    font-size: 0;
+  }
+
+  .sp-ustb-brand-text::after {
+    content: '北科大校医院';
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ---------- 整页校园背景与旧页面横幅 ---------- */
+
+.portal-login {
+  background:
+    linear-gradient(90deg, rgba(4, 33, 55, 0.9) 0%, rgba(4, 33, 55, 0.58) 34%, rgba(241, 247, 252, 0.9) 64%, #f4f8fc 100%),
+    url('./ustb-hongboyuan.jpg') center 44% / cover no-repeat;
+}
+
+.portal-login .login-identity {
+  background: transparent;
+}
+
+.portal-login .login-main {
+  background: transparent;
+}
+
+.portal-login .login-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 22px 55px rgba(4, 33, 55, 0.16);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+
+.sp-campus-hero {
+  background:
+    linear-gradient(95deg, rgba(4, 33, 55, 0.94) 0%, rgba(4, 33, 55, 0.72) 48%, rgba(4, 33, 55, 0.16) 100%),
+    url('./ustb-stadium.jpg') center 55% / cover no-repeat;
+}
+
+body.sp-active .portal-side::after {
+  background-image: url('./ustb-gym-close.jpg');
+  opacity: 0.06;
+}
+
+.sp-old-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 108px;
+  margin-bottom: 15px;
+  padding: 18px 22px;
+  overflow: hidden;
+  border-radius: 15px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 10px 24px rgba(4, 33, 55, 0.12);
+  color: #fff;
+}
+
+.sp-old-banner-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sp-old-banner-copy span {
+  color: #e5c37e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sp-old-banner-copy strong {
+  color: #fff;
+  font-size: clamp(19px, 1.5vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.sp-old-banner-copy small {
+  color: rgba(241, 248, 255, 0.75);
+  font-size: 11px;
+}
+
+.sp-old-banner > img {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+@media (max-width: 900px) {
+  .portal-login {
+    background:
+      linear-gradient(180deg, rgba(4, 33, 55, 0.82) 0%, rgba(4, 33, 55, 0.46) 30%, rgba(244, 248, 252, 0.94) 56%, #f4f8fc 100%),
+      url('./ustb-hongboyuan.jpg') center top / cover no-repeat;
+  }
+}
+
+@media (max-width: 680px) {
+  .sp-old-banner {
+    min-height: 92px;
+    padding: 14px 16px;
+  }
+
+  .sp-old-banner > img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+body.sp-active.sp-panel .sp-main::before {
+  content: '北京科技大学校医院 · 求实鼎新';
+  display: flex;
+  align-items: center;
+  height: 58px;
+  margin-bottom: 16px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background:
+    linear-gradient(95deg, rgba(4, 33, 55, 0.9), rgba(4, 33, 55, 0.22)),
+    url('./ustb-hongboyuan.jpg') center 42% / cover no-repeat;
+  box-shadow: 0 8px 20px rgba(4, 33, 55, 0.1);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 680px) {
+  body.sp-active.sp-panel .sp-main::before {
+    height: 48px;
+    margin-bottom: 12px;
+    padding: 0 14px;
+    font-size: 10px;
+  }
+}
+
+/* ---------- 登录输入框圆角 ---------- */
+
+.portal-login .login-card input {
+  border-radius: 20px;
+  background: #fbfdff;
+}
+
+.portal-login .login-card input:focus {
+  outline: none;
+  border-color: #79a9d3;
+  box-shadow: 0 0 0 4px rgba(11, 79, 138, 0.11);
+}
+
+.portal-login .login-password button {
+  top: 9px;
+  right: 1px;
+  bottom: 1px;
+  border-radius: 0 19px 19px 0;
+}
+
+/* 登录卡片更窄、更高 */
+@media (min-width: 681px) {
+  .portal-login .login-card {
+    justify-content: center;
+    width: min(100%, 540px);
+    min-height: clamp(620px, 72dvh, 700px);
+  }
+
+  .portal-login .login-bottom {
+    margin-top: clamp(28px, 4.5vh, 44px) !important;
+  }
+}

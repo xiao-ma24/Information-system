@@ -13,7 +13,7 @@ const MODULES = [
   { no: '12', name: '校医院管理', desc: '挂号、就诊与收费' },
   { no: '13', name: '研究生管理', desc: '培养、答辩与学位' },
   { no: '14', name: '后勤管理', desc: '服务请求与任务派工' },
-  { no: '15', name: '对外交流管理', desc: '交流项目与学生派出' }
+  { no: '15', name: '对外交流管理', desc: '交流项目与学生派出', url: '/modules/m15/' }
 ];
 
 const ROLE_LABELS = {

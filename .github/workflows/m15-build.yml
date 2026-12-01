@@ -1,0 +1,32 @@
+name: Build module 15
+
+on:
+  pull_request:
+    paths:
+      - 'modules/m15/**'
+      - '.github/workflows/m15-build.yml'
+  push:
+    branches:
+      - 'integrate/m15-exchange'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: modules/m15/backend/pom.xml
+      - run: mvn -B -f modules/m15/backend/pom.xml -DskipTests package
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: modules/m15/frontend/package-lock.json
+      - run: npm ci
+        working-directory: modules/m15/frontend
+      - run: npm run build
+        working-directory: modules/m15/frontend

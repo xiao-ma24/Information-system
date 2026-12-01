@@ -1,0 +1,15 @@
+-- 从仓库根目录用 MySQL 客户端运行，并将新建的空 logistics_mgmt 库指定为当前库。
+SOURCE module14/database/schema.sql
+SOURCE module14/database/seed_data.sql
+SOURCE module14/database/patch_20261125_department_names.sql
+SOURCE module14/database/patch_20261125_query_roles.sql
+SOURCE module14/database/patch_20261125_query_fields.sql
+SOURCE module14/database/patch_20261125_query_roles_extra.sql
+SOURCE module14/database/patch_20261125_dorm_queries.sql
+SOURCE module14/database/patch_20261125_staff_parking.sql
+SOURCE module14/database/patch_20261125_cross_department_shifts.sql
+SOURCE module14/database/patch_20261130_personnel_roles.sql
+SOURCE module14/database/patch_20261130_parking_rates_and_positions.sql
+SOURCE module14/database/patch_20261130_drivers.sql
+SOURCE module14/database/patch_20261130_demo_teacher_parking_cleanup.sql
+SOURCE module14/database/patch_20261130_demo_temporary_parking_cleanup.sql

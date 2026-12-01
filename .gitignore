@@ -10,6 +10,8 @@ dist/
 # 本地配置与密钥
 application-local.yml
 .env.local
+db.env
+uploads/
 
 # IDE 与系统文件
 .idea/

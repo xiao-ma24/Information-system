@@ -67,6 +67,10 @@ public class CampusSessionFilter extends OncePerRequestFilter {
             if (!MODULE_ROLES.contains(identity.path("role").asText())) {
                 res.sendError(403, "Module role required"); return;
             }
+            String requiredRole = writeRole(req.getMethod(), req.getRequestURI());
+            if (requiredRole != null && !requiredRole.equals(identity.path("role").asText())) {
+                res.sendError(403, "Operation role required"); return;
+            }
             req.setAttribute("campus.identity", identity);
             chain.doFilter(req, res);
         } catch (InterruptedException e) {
@@ -75,5 +79,41 @@ public class CampusSessionFilter extends OncePerRequestFilter {
         } catch (Exception e) {
             res.sendError(503, "Campus auth unavailable");
         }
+    }
+
+    private static String writeRole(String method, String path) {
+        if ("GET".equals(method) || "HEAD".equals(method)) return null;
+        if (path.startsWith("/api/v1/exchange/")) {
+            if (path.matches(".*/applications/[^/]+/approve")) return "M15_APPROVER";
+            if (path.startsWith("/api/v1/exchange/archives") || path.startsWith("/api/v1/exchange/dv-students")) return "M15_ARCHIVIST";
+            return "M15_JIAOWU";
+        }
+        if (path.startsWith("/api/v1/intl/")) {
+            if (path.matches(".*/hsk/[^/]+/approve") || path.matches(".*/annual-reviews/[^/]+/approve")
+                    || path.matches(".*/applications/[^/]+/approve")) return "M15_APPROVER";
+            if (path.equals("/api/v1/intl/hsk")) return "STUDENT";
+            if (path.contains("/archives")) return "M15_ARCHIVIST";
+            if (path.contains("/visas") || path.contains("/annual-reviews")) return "M15_INTL";
+            return "M15_JIAOWU";
+        }
+        if (path.startsWith("/api/v1/abroad/")) {
+            if (path.contains("/review")) return "M15_APPROVER";
+            if (path.contains("/archives") || path.contains("/return-filings") || path.contains("/warnings/")) return "M15_ARCHIVIST";
+            if (path.contains("/projects")) return "M15_JIAOWU";
+            return "STUDENT";
+        }
+        if (path.startsWith("/api/v1/domestic/")) {
+            if (path.contains("/approve")) return "M15_APPROVER";
+            if (path.contains("/archives") || path.contains("/warnings/")) return "M15_ARCHIVIST";
+            return "STUDENT";
+        }
+        if (path.startsWith("/api/v1/visit/")) {
+            if (path.contains("/approve")) return "M15_APPROVER";
+            if (path.contains("/filings") || path.contains("/archives") || path.contains("/warnings/")) return "M15_ARCHIVIST";
+            if (path.contains("/csc-projects")) return "M15_JIAOWU";
+            return "TEACHER";
+        }
+        if (path.startsWith("/api/v1/expert/")) return "M15_ARCHIVIST";
+        return null;
     }
 }

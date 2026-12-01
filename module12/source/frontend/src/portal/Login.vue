@@ -61,7 +61,7 @@ function submitAlternate() {
       <form class="login-card" @submit.prevent="signIn">
         <h2>用户登录</h2>
         <label>账号
-          <input v-model.trim="form.account" autocomplete="username" maxlength="18" placeholder="请输入身份证号" required>
+          <input v-model.trim="form.account" autocomplete="username" maxlength="64" placeholder="请输入学号、工号或身份证号" required>
         </label>
         <label for="login-password">密码</label>
         <div class="login-password">

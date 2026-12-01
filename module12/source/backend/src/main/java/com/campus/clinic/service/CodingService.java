@@ -2,10 +2,15 @@ package com.campus.clinic.service;
 
 import com.campus.clinic.common.ApiException;
 import com.campus.clinic.db.Db;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -22,11 +27,14 @@ public class CodingService {
 
     private static final Map<String, String> DEPARTMENT_ALIASES = Map.of(
         "收费处", "挂号收费室", "内科诊室", "内科", "全科门诊", "全科门诊室", "检验科", "检验室");
+    private static final List<String> ID_ENTITIES = List.of("prescription", "drug", "schedule", "receipt", "stock_receipt", "batch");
 
     private final Db db;
+    private final ObjectMapper mapper;
 
-    public CodingService(Db db) {
+    public CodingService(Db db, ObjectMapper mapper) {
         this.db = db;
+        this.mapper = mapper;
     }
 
     public static String checkDigit(String digits) {
@@ -105,12 +113,79 @@ public class CodingService {
         return java.time.Instant.ofEpochMilli(value).atZone(java.time.ZoneId.of("Asia/Shanghai")).toLocalDate().toString();
     }
 
-    @SuppressWarnings("unchecked")
     public Object decorate(Object value) {
+        Set<CodeKey> keys = new LinkedHashSet<>();
+        collectCodeKeys(value, keys);
+        return decorate(value, loadCodes(new ArrayList<>(keys)));
+    }
+
+    private void collectCodeKeys(Object value, Set<CodeKey> keys) {
+        if (value instanceof List<?> list) {
+            list.forEach(entry -> collectCodeKeys(entry, keys));
+        } else if (value instanceof Map<?, ?> row) {
+            row.values().forEach(entry -> collectCodeKeys(entry, keys));
+            Object id = row.get("id");
+            if (id != null) {
+                for (String entity : ID_ENTITIES) addCodeKey(keys, entity, id);
+                addCodeKey(keys, "dispense", id);
+            }
+            if ("staff".equals(String.valueOf(row.get("role")))) {
+                addCodeKey(keys, "staff", row.get("account"));
+            }
+            addCodeKey(keys, "drug", row.get("drug_id"));
+            addCodeKey(keys, "supplier", row.get("supplier"));
+            addCodeKey(keys, "exam", examKey(row));
+        }
+    }
+
+    private void addCodeKey(Set<CodeKey> keys, String entity, Object value) {
+        if (value != null) keys.add(new CodeKey(entity, String.valueOf(value)));
+    }
+
+    private Map<CodeKey, String> loadCodes(List<CodeKey> keys) {
+        Map<CodeKey, String> found = new HashMap<>();
+        final int batchSize = 500;
+        // Use the composite key and return the requested values under the column collation.
+        for (int start = 0; start < keys.size(); start += batchSize) {
+            List<List<String>> batch = keys.subList(start, Math.min(start + batchSize, keys.size())).stream()
+                .map(key -> List.of(key.entity(), key.objectKey())).toList();
+            String json;
+            try {
+                json = mapper.writeValueAsString(batch);
+            } catch (JsonProcessingException error) {
+                throw new IllegalStateException("Could not encode business code lookup keys", error);
+            }
+            for (Map<String, Object> row : db.all("""
+                SELECT wanted.lookup_entity, wanted.lookup_key, b.code
+                FROM hos_business_code b
+                JOIN JSON_TABLE(?, '$[*]' COLUMNS (
+                    lookup_entity VARCHAR(128) PATH '$[0]', lookup_key VARCHAR(512) PATH '$[1]'
+                )) AS wanted
+                  ON b.entity = CONVERT(wanted.lookup_entity USING utf8mb4) COLLATE utf8mb4_unicode_ci
+                 AND b.object_key = CONVERT(wanted.lookup_key USING utf8mb4) COLLATE utf8mb4_unicode_ci
+                """, json)) {
+                CodeKey key = new CodeKey((String) row.get("lookup_entity"), (String) row.get("lookup_key"));
+                found.put(key, (String) row.get("code"));
+            }
+        }
+        return found;
+    }
+
+    private String examKey(Map<?, ?> row) {
+        if (row.get("details") == null || row.get("patient_id") == null || row.get("day") == null) {
+            return null;
+        }
+        return row.get("patient_id") + ":" + row.get("day");
+    }
+
+    private record CodeKey(String entity, String objectKey) {}
+
+    @SuppressWarnings("unchecked")
+    private Object decorate(Object value, Map<CodeKey, String> codes) {
         if (value instanceof List<?> list) {
             List<Object> out = new java.util.ArrayList<>();
             for (Object item : list) {
-                out.add(decorate(item));
+                out.add(decorate(item, codes));
             }
             return out;
         }
@@ -120,11 +195,11 @@ public class CodingService {
         Map<String, Object> source = (Map<String, Object>) value;
         Map<String, Object> out = new LinkedHashMap<>();
         for (Map.Entry<String, Object> entry : source.entrySet()) {
-            out.put(entry.getKey(), decorate(entry.getValue()));
+            out.put(entry.getKey(), decorate(entry.getValue(), codes));
         }
         Object account = out.get("account");
         if (account != null && "staff".equals(String.valueOf(out.get("role")))) {
-            out.put("staff_code", code("staff", String.valueOf(account)));
+            out.put("staff_code", codes.get(new CodeKey("staff", String.valueOf(account))));
         }
         Object campusId = out.get("campus_id");
         if (campusId != null) {
@@ -148,28 +223,29 @@ public class CodingService {
         Object id = out.get("id");
         if (id != null) {
             String key = String.valueOf(id);
-            for (String entity : List.of("prescription", "drug", "schedule", "receipt", "stock_receipt", "batch")) {
-                String found = code(entity, key);
+            for (String entity : ID_ENTITIES) {
+                String found = codes.get(new CodeKey(entity, key));
                 if (found != null) {
                     out.put("code", found);
                     break;
                 }
             }
-            String dispense = code("dispense", key);
+            String dispense = codes.get(new CodeKey("dispense", key));
             if (dispense != null) {
                 out.put("dispense_code", dispense);
             }
         }
         Object drugId = out.get("drug_id");
         if (drugId != null) {
-            out.put("drug_code", code("drug", String.valueOf(drugId)));
+            out.put("drug_code", codes.get(new CodeKey("drug", String.valueOf(drugId))));
         }
         Object supplier = out.get("supplier");
         if (supplier != null) {
-            out.put("supplier_code", code("supplier", String.valueOf(supplier)));
+            out.put("supplier_code", codes.get(new CodeKey("supplier", String.valueOf(supplier))));
         }
-        if (out.get("details") != null && out.get("patient_id") != null && out.get("day") != null) {
-            out.put("code", code("exam", out.get("patient_id") + ":" + out.get("day")));
+        String exam = examKey(out);
+        if (exam != null) {
+            out.put("code", codes.get(new CodeKey("exam", exam)));
         }
         return out;
     }

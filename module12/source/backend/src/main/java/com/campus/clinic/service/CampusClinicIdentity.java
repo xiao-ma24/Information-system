@@ -69,6 +69,8 @@ public class CampusClinicIdentity {
         }
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("account", row.get("account"));
+        result.put("unified_login", campus.userId());
+        result.put("business_id", businessId);
         result.put("role", role);
         result.put("name", row.get("name"));
         result.put("patient_id", row.get("patient_id"));

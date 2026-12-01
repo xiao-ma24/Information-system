@@ -1,0 +1,2086 @@
+{
+  "projects": [
+    {
+      "id": "202601000001",
+      "name": "面向复杂工业场景的多模态知识图谱构建与推理",
+      "category": "01",
+      "leader": "李沐韩",
+      "leaderId": "20240101",
+      "college": "计算机与通信工程学院",
+      "dept": "计算机科学与技术系",
+      "status": 20,
+      "total": 1200000,
+      "approved": 1200000,
+      "start": "2026-03-01",
+      "end": "2029-02-28",
+      "progress": 38,
+      "stage": "项目执行中",
+      "platform": "多模态智能计算实验室",
+      "abstract": "面向钢铁冶金、高端装备等复杂工业场景，研究多模态知识表示、跨模态实体对齐与可解释推理方法，形成可复用的工业知识图谱构建工具链。",
+      "members": [
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "role": "负责人",
+          "contribution": "总体设计、知识图谱推理算法",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "role": "骨干",
+          "contribution": "多模态表征与模型训练",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "周琳",
+          "empId": "20240211",
+          "role": "参与人",
+          "contribution": "工业数据治理与评测",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "刘洋",
+          "empId": "20240105",
+          "role": "参与人",
+          "contribution": "知识图谱平台开发",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 96000
+        },
+        {
+          "code": "02",
+          "amount": 312000
+        },
+        {
+          "code": "03",
+          "amount": 144000
+        },
+        {
+          "code": "04",
+          "amount": 120000
+        },
+        {
+          "code": "05",
+          "amount": 96000
+        },
+        {
+          "code": "06",
+          "amount": 240000
+        },
+        {
+          "code": "07",
+          "amount": 72000
+        },
+        {
+          "code": "08",
+          "amount": 120000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-03-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202602000002",
+      "name": "高强韧稀土镁合金组织调控与服役性能研究",
+      "category": "02",
+      "leader": "王海",
+      "leaderId": "20240201",
+      "college": "材料科学与工程学院",
+      "dept": "材料加工与控制工程系",
+      "status": 20,
+      "total": 680000,
+      "approved": 650000,
+      "start": "2026-01-10",
+      "end": "2028-12-31",
+      "progress": 56,
+      "stage": "项目执行中",
+      "platform": "新金属材料国家重点实验室",
+      "abstract": "围绕稀土镁合金强韧化与服役可靠性，研究组织调控机制、析出相演化与疲劳损伤行为。",
+      "members": [
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "role": "负责人",
+          "contribution": "合金设计与组织调控",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "role": "骨干",
+          "contribution": "力学性能与服役评价",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "孙强",
+          "empId": "20240301",
+          "role": "参与人",
+          "contribution": "材料表征",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 52000
+        },
+        {
+          "code": "02",
+          "amount": 169000
+        },
+        {
+          "code": "03",
+          "amount": 78000
+        },
+        {
+          "code": "04",
+          "amount": 65000
+        },
+        {
+          "code": "05",
+          "amount": 52000
+        },
+        {
+          "code": "06",
+          "amount": 130000
+        },
+        {
+          "code": "07",
+          "amount": 39000
+        },
+        {
+          "code": "08",
+          "amount": 65000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-01-10",
+      "lastReview": ""
+    },
+    {
+      "id": "202603000003",
+      "name": "面向智能网联汽车的边缘计算协同关键技术",
+      "category": "03",
+      "leader": "张伟",
+      "leaderId": "20240303",
+      "college": "自动化学院",
+      "dept": "控制科学与工程系",
+      "status": 20,
+      "total": 1500000,
+      "approved": 1500000,
+      "start": "2026-04-01",
+      "end": "2028-03-31",
+      "progress": 22,
+      "stage": "项目执行中",
+      "platform": "智能无人系统联合实验室",
+      "abstract": "面向车路云一体化场景，研究边缘计算任务卸载、协同感知与确定性网络调度方法。",
+      "members": [
+        {
+          "name": "张伟",
+          "empId": "20240303",
+          "role": "负责人",
+          "contribution": "项目统筹、协同调度",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "郑凯",
+          "empId": "20240401",
+          "role": "骨干",
+          "contribution": "边缘计算平台",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "陈静",
+          "empId": "20240404",
+          "role": "参与人",
+          "contribution": "车路协同测试",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 120000
+        },
+        {
+          "code": "02",
+          "amount": 390000
+        },
+        {
+          "code": "03",
+          "amount": 180000
+        },
+        {
+          "code": "04",
+          "amount": 150000
+        },
+        {
+          "code": "05",
+          "amount": 120000
+        },
+        {
+          "code": "06",
+          "amount": 300000
+        },
+        {
+          "code": "07",
+          "amount": 90000
+        },
+        {
+          "code": "08",
+          "amount": 150000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-04-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202604000004",
+      "name": "校地协同创新网络中的知识流动机制研究",
+      "category": "04",
+      "leader": "陈静",
+      "leaderId": "20240404",
+      "college": "经济管理学院",
+      "dept": "管理科学与工程系",
+      "status": 20,
+      "total": 180000,
+      "approved": 180000,
+      "start": "2026-05-01",
+      "end": "2027-12-31",
+      "progress": 45,
+      "stage": "项目执行中",
+      "platform": "校地协同创新研究中心",
+      "abstract": "研究校地协同创新网络的知识流动路径、网络结构演化与绩效评价机制。",
+      "members": [
+        {
+          "name": "陈静",
+          "empId": "20240404",
+          "role": "负责人",
+          "contribution": "研究设计",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "林悦",
+          "empId": "20240501",
+          "role": "参与人",
+          "contribution": "案例调研",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 14400
+        },
+        {
+          "code": "02",
+          "amount": 46800
+        },
+        {
+          "code": "03",
+          "amount": 21600
+        },
+        {
+          "code": "04",
+          "amount": 18000
+        },
+        {
+          "code": "05",
+          "amount": 14400
+        },
+        {
+          "code": "06",
+          "amount": 36000
+        },
+        {
+          "code": "07",
+          "amount": 10800
+        },
+        {
+          "code": "08",
+          "amount": 18000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-05-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202601000005",
+      "name": "工业软件缺陷智能检测与可信修复方法",
+      "category": "01",
+      "leader": "刘洋",
+      "leaderId": "20240105",
+      "college": "计算机与通信工程学院",
+      "dept": "软件工程系",
+      "status": 10,
+      "total": 950000,
+      "approved": 0,
+      "start": "2026-09-01",
+      "end": "2029-08-31",
+      "progress": 0,
+      "stage": "学院初审",
+      "platform": "智能软件工程实验室",
+      "abstract": "研究工业软件缺陷的智能检测、根因定位与可信自动修复方法。",
+      "members": [
+        {
+          "name": "刘洋",
+          "empId": "20240105",
+          "role": "负责人",
+          "contribution": "项目设计",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "role": "骨干",
+          "contribution": "知识图谱辅助定位",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "role": "参与人",
+          "contribution": "实验评测",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 76000
+        },
+        {
+          "code": "02",
+          "amount": 247000
+        },
+        {
+          "code": "03",
+          "amount": 114000
+        },
+        {
+          "code": "04",
+          "amount": 95000
+        },
+        {
+          "code": "05",
+          "amount": 76000
+        },
+        {
+          "code": "06",
+          "amount": 190000
+        },
+        {
+          "code": "07",
+          "amount": 57000
+        },
+        {
+          "code": "08",
+          "amount": 95000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-09-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202602000006",
+      "name": "面向双碳的冶金流程低碳优化与智能决策",
+      "category": "02",
+      "leader": "赵敏",
+      "leaderId": "20240202",
+      "college": "能源与环境工程学院",
+      "dept": "环境工程系",
+      "status": 10,
+      "total": 720000,
+      "approved": 0,
+      "start": "2026-08-01",
+      "end": "2029-07-31",
+      "progress": 0,
+      "stage": "科研院复审",
+      "platform": "低碳冶金协同创新中心",
+      "abstract": "构建冶金全流程碳排放在线核算模型，研究多目标优化与智能决策方法。",
+      "members": [
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "role": "负责人",
+          "contribution": "项目统筹",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "role": "骨干",
+          "contribution": "冶金工艺",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 57600
+        },
+        {
+          "code": "02",
+          "amount": 187200
+        },
+        {
+          "code": "03",
+          "amount": 86400
+        },
+        {
+          "code": "04",
+          "amount": 72000
+        },
+        {
+          "code": "05",
+          "amount": 57600
+        },
+        {
+          "code": "06",
+          "amount": 144000
+        },
+        {
+          "code": "07",
+          "amount": 43200
+        },
+        {
+          "code": "08",
+          "amount": 72000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-08-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202603000007",
+      "name": "高端装备数字孪生系统开发与示范应用",
+      "category": "03",
+      "leader": "孙强",
+      "leaderId": "20240301",
+      "college": "机械工程学院",
+      "dept": "机械电子工程系",
+      "status": 20,
+      "total": 2100000,
+      "approved": 2100000,
+      "start": "2025-06-01",
+      "end": "2027-05-31",
+      "progress": 71,
+      "stage": "项目执行中",
+      "platform": "高端装备数字孪生实验室",
+      "abstract": "面向高端装备全生命周期，研发机理—数据融合的数字孪生建模与运行优化系统。",
+      "members": [
+        {
+          "name": "孙强",
+          "empId": "20240301",
+          "role": "负责人",
+          "contribution": "总体架构",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "张伟",
+          "empId": "20240303",
+          "role": "骨干",
+          "contribution": "边缘计算",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "郑凯",
+          "empId": "20240401",
+          "role": "参与人",
+          "contribution": "系统集成",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 168000
+        },
+        {
+          "code": "02",
+          "amount": 546000
+        },
+        {
+          "code": "03",
+          "amount": 252000
+        },
+        {
+          "code": "04",
+          "amount": 210000
+        },
+        {
+          "code": "05",
+          "amount": 168000
+        },
+        {
+          "code": "06",
+          "amount": 420000
+        },
+        {
+          "code": "07",
+          "amount": 126000
+        },
+        {
+          "code": "08",
+          "amount": 210000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2025-06-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202604000008",
+      "name": "新金属材料国家重点实验室开放课题管理研究",
+      "category": "04",
+      "leader": "周琳",
+      "leaderId": "20240211",
+      "college": "新金属材料国家重点实验室",
+      "dept": "开放运行办公室",
+      "status": 30,
+      "total": 120000,
+      "approved": 120000,
+      "start": "2026-02-01",
+      "end": "2027-01-31",
+      "progress": 100,
+      "stage": "已结题",
+      "closeStatus": 2,
+      "platform": "新金属材料国家重点实验室",
+      "abstract": "研究开放课题全过程管理规范、绩效评价与成果转化机制。",
+      "members": [
+        {
+          "name": "周琳",
+          "empId": "20240211",
+          "role": "负责人",
+          "contribution": "课题管理",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "role": "参与人",
+          "contribution": "材料领域咨询",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 9600
+        },
+        {
+          "code": "02",
+          "amount": 31200
+        },
+        {
+          "code": "03",
+          "amount": 14400
+        },
+        {
+          "code": "04",
+          "amount": 12000
+        },
+        {
+          "code": "05",
+          "amount": 9600
+        },
+        {
+          "code": "06",
+          "amount": 24000
+        },
+        {
+          "code": "07",
+          "amount": 7200
+        },
+        {
+          "code": "08",
+          "amount": 12000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-02-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202601000009",
+      "name": "面向医疗影像的可解释多任务学习框架",
+      "category": "01",
+      "leader": "何嘉",
+      "leaderId": "20240109",
+      "college": "计算机与通信工程学院",
+      "dept": "计算机科学与技术系",
+      "status": 20,
+      "total": 880000,
+      "approved": 880000,
+      "start": "2025-01-01",
+      "end": "2027-12-31",
+      "progress": 84,
+      "stage": "项目执行中",
+      "platform": "智慧医疗联合实验室",
+      "abstract": "研究医疗影像多任务学习的可解释建模方法，提升辅助诊断的可信度。",
+      "members": [
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "role": "负责人",
+          "contribution": "算法设计",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "role": "骨干",
+          "contribution": "知识推理",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 70400
+        },
+        {
+          "code": "02",
+          "amount": 228800
+        },
+        {
+          "code": "03",
+          "amount": 105600
+        },
+        {
+          "code": "04",
+          "amount": 88000
+        },
+        {
+          "code": "05",
+          "amount": 70400
+        },
+        {
+          "code": "06",
+          "amount": 176000
+        },
+        {
+          "code": "07",
+          "amount": 52800
+        },
+        {
+          "code": "08",
+          "amount": 88000
+        }
+      ],
+      "extensions": 1,
+      "createdAt": "2025-01-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202602000010",
+      "name": "古代钢铁技术遗产的数字化保护与知识图谱构建",
+      "category": "02",
+      "leader": "林悦",
+      "leaderId": "20240501",
+      "college": "科技史与文化遗产研究院",
+      "dept": "科技与社会研究系",
+      "status": 20,
+      "total": 300000,
+      "approved": 300000,
+      "start": "2026-03-01",
+      "end": "2028-02-29",
+      "progress": 18,
+      "stage": "项目执行中",
+      "platform": "科技文化遗产数字化实验室",
+      "abstract": "对古代钢铁技术遗产进行数字化采集、语义组织与知识图谱构建。",
+      "members": [
+        {
+          "name": "林悦",
+          "empId": "20240501",
+          "role": "负责人",
+          "contribution": "项目统筹",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "陈静",
+          "empId": "20240404",
+          "role": "参与人",
+          "contribution": "知识组织",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 24000
+        },
+        {
+          "code": "02",
+          "amount": 78000
+        },
+        {
+          "code": "03",
+          "amount": 36000
+        },
+        {
+          "code": "04",
+          "amount": 30000
+        },
+        {
+          "code": "05",
+          "amount": 24000
+        },
+        {
+          "code": "06",
+          "amount": 60000
+        },
+        {
+          "code": "07",
+          "amount": 18000
+        },
+        {
+          "code": "08",
+          "amount": 30000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-03-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202603000011",
+      "name": "智能仓储机器人集群调度算法与系统",
+      "category": "03",
+      "leader": "郑凯",
+      "leaderId": "20240401",
+      "college": "自动化学院",
+      "dept": "自动化系",
+      "status": 40,
+      "total": 600000,
+      "approved": 600000,
+      "start": "2026-06-01",
+      "end": "2028-05-31",
+      "progress": 35,
+      "stage": "已终止",
+      "platform": "智能机器人研究中心",
+      "abstract": "研究大规模仓储机器人集群的任务分配与路径协同调度。",
+      "members": [
+        {
+          "name": "郑凯",
+          "empId": "20240401",
+          "role": "负责人",
+          "contribution": "算法设计",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "张伟",
+          "empId": "20240303",
+          "role": "参与人",
+          "contribution": "系统验证",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 48000
+        },
+        {
+          "code": "02",
+          "amount": 156000
+        },
+        {
+          "code": "03",
+          "amount": 72000
+        },
+        {
+          "code": "04",
+          "amount": 60000
+        },
+        {
+          "code": "05",
+          "amount": 48000
+        },
+        {
+          "code": "06",
+          "amount": 120000
+        },
+        {
+          "code": "07",
+          "amount": 36000
+        },
+        {
+          "code": "08",
+          "amount": 60000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-06-01",
+      "lastReview": ""
+    },
+    {
+      "id": "202604000012",
+      "name": "本科科研训练与创新人才培养模式研究",
+      "category": "04",
+      "leader": "吴桐",
+      "leaderId": "20240512",
+      "college": "数理学院",
+      "dept": "物理系",
+      "status": 20,
+      "total": 80000,
+      "approved": 80000,
+      "start": "2026-09-01",
+      "end": "2027-08-31",
+      "progress": 12,
+      "stage": "项目执行中",
+      "platform": "基础学科拔尖人才培养基地",
+      "abstract": "研究本科生科研训练课程体系、项目制学习与创新能力评价机制。",
+      "members": [
+        {
+          "name": "吴桐",
+          "empId": "20240512",
+          "role": "负责人",
+          "contribution": "研究设计",
+          "organization": "北京科技大学"
+        },
+        {
+          "name": "林悦",
+          "empId": "20240501",
+          "role": "参与人",
+          "contribution": "案例分析",
+          "organization": "北京科技大学"
+        }
+      ],
+      "budget": [
+        {
+          "code": "01",
+          "amount": 6400
+        },
+        {
+          "code": "02",
+          "amount": 20800
+        },
+        {
+          "code": "03",
+          "amount": 9600
+        },
+        {
+          "code": "04",
+          "amount": 8000
+        },
+        {
+          "code": "05",
+          "amount": 6400
+        },
+        {
+          "code": "06",
+          "amount": 16000
+        },
+        {
+          "code": "07",
+          "amount": 4800
+        },
+        {
+          "code": "08",
+          "amount": 8000
+        }
+      ],
+      "extensions": 0,
+      "createdAt": "2026-09-01",
+      "lastReview": ""
+    }
+  ],
+  "achievements": [
+    {
+      "id": "20260100000001",
+      "title": "面向复杂工业系统的多模态知识图谱推理方法",
+      "type": "01",
+      "owner": "李沐韩",
+      "ownerId": "20240101",
+      "college": "计算机与通信工程学院",
+      "projectId": "202601000001",
+      "level": "A",
+      "status": 1,
+      "stage": "已入库",
+      "date": "2026-06-18",
+      "journal": "IEEE Transactions on Knowledge and Data Engineering",
+      "doi": "10.1109/TKDE.2026.10231",
+      "authors": [
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        },
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "organization": "北京科技大学",
+          "order": 3,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 3,
+      "inboundAt": "2026-09-12"
+    },
+    {
+      "id": "20260100000002",
+      "title": "一种面向多源异构数据的知识融合方法",
+      "type": "02",
+      "owner": "李沐韩",
+      "ownerId": "20240101",
+      "college": "计算机与通信工程学院",
+      "projectId": "202601000001",
+      "level": "B",
+      "status": 0,
+      "stage": "待入库",
+      "date": "2026-08-11",
+      "applicationNo": "CN202610123456.7",
+      "authors": [
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "刘洋",
+          "empId": "20240105",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 2
+    },
+    {
+      "id": "20260200000003",
+      "title": "高强韧稀土镁合金及其制备方法",
+      "type": "02",
+      "owner": "王海",
+      "ownerId": "20240201",
+      "college": "材料科学与工程学院",
+      "projectId": "202602000002",
+      "level": "B",
+      "status": 0,
+      "stage": "科研院复核",
+      "date": "2026-09-02",
+      "applicationNo": "CN202610223456.1",
+      "authors": [
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 1
+    },
+    {
+      "id": "20260200000004",
+      "title": "稀土镁合金强韧化机制与组织演化",
+      "type": "01",
+      "owner": "王海",
+      "ownerId": "20240201",
+      "college": "材料科学与工程学院",
+      "projectId": "202602000002",
+      "level": "A",
+      "status": 1,
+      "stage": "已入库",
+      "date": "2026-04-20",
+      "journal": "Acta Materialia",
+      "doi": "10.1016/j.actamat.2026.118520",
+      "authors": [
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 3,
+      "inboundAt": "2026-07-18"
+    },
+    {
+      "id": "20260300000005",
+      "title": "车路协同边缘计算任务卸载系统 V1.0",
+      "type": "03",
+      "owner": "张伟",
+      "ownerId": "20240303",
+      "college": "自动化学院",
+      "projectId": "202603000003",
+      "level": "B",
+      "status": 0,
+      "stage": "学院初审",
+      "date": "2026-10-16",
+      "registrationNo": "2026SR1023456",
+      "authors": [
+        {
+          "name": "张伟",
+          "empId": "20240303",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "郑凯",
+          "empId": "20240401",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 2
+    },
+    {
+      "id": "20260400000006",
+      "title": "校地协同创新网络的知识流动研究报告",
+      "type": "05",
+      "owner": "陈静",
+      "ownerId": "20240404",
+      "college": "经济管理学院",
+      "projectId": "202604000004",
+      "level": "C",
+      "status": 2,
+      "stage": "已退回",
+      "date": "2026-05-30",
+      "publisher": "科学技术文献出版社",
+      "isbn": "978-7-5023-8890-1",
+      "returnReason": "佐证材料缺少图书封面与版权页，请补齐后重新提交。",
+      "authors": [
+        {
+          "name": "陈静",
+          "empId": "20240404",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "林悦",
+          "empId": "20240501",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 1
+    },
+    {
+      "id": "20260100000007",
+      "title": "面向双碳目标的冶金流程低碳优化方法",
+      "type": "01",
+      "owner": "赵敏",
+      "ownerId": "20240202",
+      "college": "能源与环境工程学院",
+      "projectId": "202602000006",
+      "level": "A",
+      "status": 0,
+      "stage": "科研院复核",
+      "date": "2026-07-08",
+      "journal": "Journal of Cleaner Production",
+      "doi": "10.1016/j.jclepro.2026.142210",
+      "authors": [
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 3
+    },
+    {
+      "id": "20260300000008",
+      "title": "高端装备数字孪生系统",
+      "type": "03",
+      "owner": "孙强",
+      "ownerId": "20240301",
+      "college": "机械工程学院",
+      "projectId": "202603000007",
+      "level": "A",
+      "status": 1,
+      "stage": "已入库",
+      "date": "2026-03-12",
+      "registrationNo": "2026SR1011223",
+      "authors": [
+        {
+          "name": "孙强",
+          "empId": "20240301",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "张伟",
+          "empId": "20240303",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 2,
+      "inboundAt": "2026-06-03"
+    },
+    {
+      "id": "20260500000009",
+      "title": "智能仓储机器人集群调度方法",
+      "type": "01",
+      "owner": "郑凯",
+      "ownerId": "20240401",
+      "college": "自动化学院",
+      "projectId": "202603000011",
+      "level": "B",
+      "status": 3,
+      "stage": "已终止",
+      "date": "2026-02-18",
+      "journal": "IEEE Robotics and Automation Letters",
+      "doi": "10.1109/LRA.2026.335120",
+      "authors": [
+        {
+          "name": "郑凯",
+          "empId": "20240401",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        }
+      ],
+      "materialCount": 1
+    },
+    {
+      "id": "20260100000010",
+      "title": "可解释医疗影像多任务分析方法",
+      "type": "01",
+      "owner": "何嘉",
+      "ownerId": "20240109",
+      "college": "计算机与通信工程学院",
+      "projectId": "202601000009",
+      "level": "A",
+      "status": 1,
+      "stage": "已入库",
+      "date": "2026-01-22",
+      "journal": "Medical Image Analysis",
+      "doi": "10.1016/j.media.2026.103488",
+      "authors": [
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 3,
+      "inboundAt": "2026-05-09"
+    },
+    {
+      "id": "20260400000011",
+      "title": "古代钢铁技术遗产数字图谱",
+      "type": "05",
+      "owner": "林悦",
+      "ownerId": "20240501",
+      "college": "科技史与文化遗产研究院",
+      "projectId": "202602000010",
+      "level": "B",
+      "status": 0,
+      "stage": "成果认定",
+      "date": "2026-09-28",
+      "publisher": "科学出版社",
+      "isbn": "978-7-03-078901-2",
+      "authors": [
+        {
+          "name": "林悦",
+          "empId": "20240501",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "陈静",
+          "empId": "20240404",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 2
+    },
+    {
+      "id": "20260300000012",
+      "title": "智能制造装备故障预测系统",
+      "type": "03",
+      "owner": "孙强",
+      "ownerId": "20240301",
+      "college": "机械工程学院",
+      "projectId": "202603000007",
+      "level": "C",
+      "status": 2,
+      "stage": "已退回",
+      "date": "2026-08-09",
+      "registrationNo": "2026SR1045678",
+      "returnReason": "软件著作权登记证书与系统名称不一致，请核对后重新提交。",
+      "authors": [
+        {
+          "name": "孙强",
+          "empId": "20240301",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        }
+      ],
+      "materialCount": 1
+    },
+    {
+      "id": "20260100000013",
+      "title": "工业知识图谱数据质量评估方法",
+      "type": "01",
+      "owner": "李沐韩",
+      "ownerId": "20240101",
+      "college": "计算机与通信工程学院",
+      "projectId": "202601000001",
+      "level": "",
+      "status": 2,
+      "stage": "已退回",
+      "date": "2026-10-08",
+      "journal": "Knowledge-Based Systems",
+      "doi": "10.1016/j.knosys.2026.112998",
+      "returnReason": "缺少论文检索证明，请补充后重新提交。",
+      "authors": [
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "何嘉",
+          "empId": "20240109",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 1
+    },
+    {
+      "id": "20260300000015",
+      "title": "工业场景视觉缺陷检测软件 V1.0",
+      "type": "03",
+      "owner": "李沐韩",
+      "ownerId": "20240101",
+      "college": "计算机与通信工程学院",
+      "projectId": "202601000001",
+      "level": "B",
+      "status": 0,
+      "stage": "学院初审",
+      "date": "2026-11-20",
+      "registrationNo": "2026SR1088123",
+      "authors": [
+        {
+          "name": "李沐韩",
+          "empId": "20240101",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "唐宁",
+          "empId": "20240118",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 2
+    },
+    {
+      "id": "TMP-2026-0001",
+      "title": "面向高端装备的智能运维知识库构建方法",
+      "type": "01",
+      "owner": "王海",
+      "ownerId": "20240201",
+      "college": "材料科学与工程学院",
+      "projectId": "202602000002",
+      "level": "A",
+      "status": 1,
+      "stage": "待分配编号",
+      "date": "2026-10-25",
+      "journal": "Advanced Engineering Informatics",
+      "doi": "10.1016/j.aei.2026.103221",
+      "authors": [
+        {
+          "name": "王海",
+          "empId": "20240201",
+          "organization": "北京科技大学",
+          "order": 1,
+          "corresponding": true
+        },
+        {
+          "name": "赵敏",
+          "empId": "20240202",
+          "organization": "北京科技大学",
+          "order": 2,
+          "corresponding": false
+        }
+      ],
+      "materialCount": 3,
+      "numberAssigned": false
+    }
+  ],
+  "arrivals": [
+    {
+      "id": "DZ202603150000000001",
+      "projectId": "202601000001",
+      "amount": 600000,
+      "date": "2026-03-15",
+      "source": "国家自然科学基金委员会",
+      "voucher": "JZ2026-0315",
+      "batch": "P202603",
+      "status": 2,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 48000
+        },
+        {
+          "code": "02",
+          "amount": 156000
+        },
+        {
+          "code": "03",
+          "amount": 72000
+        },
+        {
+          "code": "04",
+          "amount": 60000
+        },
+        {
+          "code": "05",
+          "amount": 48000
+        },
+        {
+          "code": "06",
+          "amount": 120000
+        },
+        {
+          "code": "07",
+          "amount": 36000
+        },
+        {
+          "code": "08",
+          "amount": 60000
+        }
+      ],
+      "postedAt": "2026-03-18"
+    },
+    {
+      "id": "DZ202606200000000002",
+      "projectId": "202601000001",
+      "amount": 600000,
+      "date": "2026-06-20",
+      "source": "国家自然科学基金委员会",
+      "voucher": "JZ2026-0620",
+      "batch": "P202606",
+      "status": 1,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 48000
+        },
+        {
+          "code": "02",
+          "amount": 156000
+        },
+        {
+          "code": "03",
+          "amount": 72000
+        },
+        {
+          "code": "04",
+          "amount": 60000
+        },
+        {
+          "code": "05",
+          "amount": 48000
+        },
+        {
+          "code": "06",
+          "amount": 120000
+        },
+        {
+          "code": "07",
+          "amount": 36000
+        },
+        {
+          "code": "08",
+          "amount": 60000
+        }
+      ],
+      "postedAt": "2026-06-24"
+    },
+    {
+      "id": "DZ202601180000000003",
+      "projectId": "202602000002",
+      "amount": 400000,
+      "date": "2026-01-18",
+      "source": "北京市科学技术委员会",
+      "voucher": "JZ2026-0118",
+      "batch": "P202601",
+      "status": 2,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 32000
+        },
+        {
+          "code": "02",
+          "amount": 104000
+        },
+        {
+          "code": "03",
+          "amount": 48000
+        },
+        {
+          "code": "04",
+          "amount": 40000
+        },
+        {
+          "code": "05",
+          "amount": 32000
+        },
+        {
+          "code": "06",
+          "amount": 80000
+        },
+        {
+          "code": "07",
+          "amount": 24000
+        },
+        {
+          "code": "08",
+          "amount": 40000
+        }
+      ],
+      "postedAt": "2026-01-22"
+    },
+    {
+      "id": "DZ202604120000000004",
+      "projectId": "202603000003",
+      "amount": 800000,
+      "date": "2026-04-12",
+      "source": "合作企业 · 京智交通科技有限公司",
+      "voucher": "JZ2026-0412",
+      "batch": "P202604",
+      "status": 2,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 64000
+        },
+        {
+          "code": "02",
+          "amount": 208000
+        },
+        {
+          "code": "03",
+          "amount": 96000
+        },
+        {
+          "code": "04",
+          "amount": 80000
+        },
+        {
+          "code": "05",
+          "amount": 64000
+        },
+        {
+          "code": "06",
+          "amount": 160000
+        },
+        {
+          "code": "07",
+          "amount": 48000
+        },
+        {
+          "code": "08",
+          "amount": 80000
+        }
+      ],
+      "postedAt": "2026-04-16"
+    },
+    {
+      "id": "DZ202605180000000005",
+      "projectId": "202604000004",
+      "amount": 180000,
+      "date": "2026-05-18",
+      "source": "北京科技大学基本科研业务费",
+      "voucher": "JZ2026-0518",
+      "batch": "P202605",
+      "status": 0,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 14400
+        },
+        {
+          "code": "02",
+          "amount": 46800
+        },
+        {
+          "code": "03",
+          "amount": 21600
+        },
+        {
+          "code": "04",
+          "amount": 18000
+        },
+        {
+          "code": "05",
+          "amount": 14400
+        },
+        {
+          "code": "06",
+          "amount": 36000
+        },
+        {
+          "code": "07",
+          "amount": 10800
+        },
+        {
+          "code": "08",
+          "amount": 18000
+        }
+      ]
+    },
+    {
+      "id": "DZ202506080000000006",
+      "projectId": "202603000007",
+      "amount": 1100000,
+      "date": "2025-06-08",
+      "source": "合作企业 · 华重装备股份有限公司",
+      "voucher": "JZ2025-0608",
+      "batch": "P202506",
+      "status": 2,
+      "year": "2025",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 88000
+        },
+        {
+          "code": "02",
+          "amount": 286000
+        },
+        {
+          "code": "03",
+          "amount": 132000
+        },
+        {
+          "code": "04",
+          "amount": 110000
+        },
+        {
+          "code": "05",
+          "amount": 88000
+        },
+        {
+          "code": "06",
+          "amount": 220000
+        },
+        {
+          "code": "07",
+          "amount": 66000
+        },
+        {
+          "code": "08",
+          "amount": 110000
+        }
+      ],
+      "postedAt": "2025-06-12"
+    },
+    {
+      "id": "DZ202602220000000007",
+      "projectId": "202604000008",
+      "amount": 120000,
+      "date": "2026-02-22",
+      "source": "新金属材料国家重点实验室",
+      "voucher": "JZ2026-0222",
+      "batch": "P202602",
+      "status": 2,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 9600
+        },
+        {
+          "code": "02",
+          "amount": 31200
+        },
+        {
+          "code": "03",
+          "amount": 14400
+        },
+        {
+          "code": "04",
+          "amount": 12000
+        },
+        {
+          "code": "05",
+          "amount": 9600
+        },
+        {
+          "code": "06",
+          "amount": 24000
+        },
+        {
+          "code": "07",
+          "amount": 7200
+        },
+        {
+          "code": "08",
+          "amount": 12000
+        }
+      ],
+      "postedAt": "2026-02-25"
+    },
+    {
+      "id": "DZ202502260000000008",
+      "projectId": "202601000009",
+      "amount": 500000,
+      "date": "2025-02-26",
+      "source": "国家自然科学基金委员会",
+      "voucher": "JZ2025-0226",
+      "batch": "P202502",
+      "status": 2,
+      "year": "2025",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 40000
+        },
+        {
+          "code": "02",
+          "amount": 130000
+        },
+        {
+          "code": "03",
+          "amount": 60000
+        },
+        {
+          "code": "04",
+          "amount": 50000
+        },
+        {
+          "code": "05",
+          "amount": 40000
+        },
+        {
+          "code": "06",
+          "amount": 100000
+        },
+        {
+          "code": "07",
+          "amount": 30000
+        },
+        {
+          "code": "08",
+          "amount": 50000
+        }
+      ],
+      "postedAt": "2025-03-02"
+    },
+    {
+      "id": "DZ202603300000000009",
+      "projectId": "202602000010",
+      "amount": 150000,
+      "date": "2026-03-30",
+      "source": "北京市社会科学基金",
+      "voucher": "JZ2026-0330",
+      "batch": "P202603",
+      "status": 0,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 12000
+        },
+        {
+          "code": "02",
+          "amount": 39000
+        },
+        {
+          "code": "03",
+          "amount": 18000
+        },
+        {
+          "code": "04",
+          "amount": 15000
+        },
+        {
+          "code": "05",
+          "amount": 12000
+        },
+        {
+          "code": "06",
+          "amount": 30000
+        },
+        {
+          "code": "07",
+          "amount": 9000
+        },
+        {
+          "code": "08",
+          "amount": 15000
+        }
+      ]
+    },
+    {
+      "id": "DZ202609150000000010",
+      "projectId": "202604000012",
+      "amount": 80000,
+      "date": "2026-09-15",
+      "source": "北京科技大学本科教学改革专项",
+      "voucher": "JZ2026-0915",
+      "batch": "P202609",
+      "status": 1,
+      "year": "2026",
+      "budgets": [
+        {
+          "code": "01",
+          "amount": 6400
+        },
+        {
+          "code": "02",
+          "amount": 20800
+        },
+        {
+          "code": "03",
+          "amount": 9600
+        },
+        {
+          "code": "04",
+          "amount": 8000
+        },
+        {
+          "code": "05",
+          "amount": 6400
+        },
+        {
+          "code": "06",
+          "amount": 16000
+        },
+        {
+          "code": "07",
+          "amount": 4800
+        },
+        {
+          "code": "08",
+          "amount": 8000
+        }
+      ],
+      "postedAt": "2026-09-18"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "ZC202604080000000001",
+      "projectId": "202601000001",
+      "subject": "02",
+      "date": "2026-04-08",
+      "amount": 180000,
+      "purpose": "多模态工业数据集采购与标注服务",
+      "voucher": "FP2026-0408",
+      "status": 3,
+      "claimant": "李沐韩",
+      "file": "数据集采购发票.pdf"
+    },
+    {
+      "id": "ZC202605160000000002",
+      "projectId": "202601000001",
+      "subject": "03",
+      "date": "2026-05-16",
+      "amount": 120000,
+      "purpose": "知识图谱推理模型第三方性能测试",
+      "voucher": "FP2026-0516",
+      "status": 2,
+      "claimant": "李沐韩",
+      "file": "测试服务合同与发票.pdf"
+    },
+    {
+      "id": "ZC202607020000000003",
+      "projectId": "202601000001",
+      "subject": "06",
+      "date": "2026-07-02",
+      "amount": 60000,
+      "purpose": "研究生助研岗位劳务费第二季度发放",
+      "voucher": "FP2026-0702",
+      "status": 2,
+      "claimant": "李沐韩",
+      "file": "劳务发放明细.pdf"
+    },
+    {
+      "id": "ZC202608210000000004",
+      "projectId": "202602000002",
+      "subject": "01",
+      "date": "2026-08-21",
+      "amount": 50000,
+      "purpose": "真空熔炼炉配套测温模块采购",
+      "voucher": "FP2026-0821",
+      "status": 3,
+      "claimant": "王海",
+      "file": "设备采购发票.pdf"
+    },
+    {
+      "id": "ZC202609180000000005",
+      "projectId": "202602000002",
+      "subject": "02",
+      "date": "2026-09-18",
+      "amount": 130000,
+      "purpose": "稀土镁合金原材料及坩埚耗材采购",
+      "voucher": "FP2026-0918",
+      "status": 2,
+      "claimant": "王海",
+      "file": "材料采购清单与发票.pdf"
+    },
+    {
+      "id": "ZC202610120000000006",
+      "projectId": "202602000002",
+      "subject": "03",
+      "date": "2026-10-12",
+      "amount": 70000,
+      "purpose": "合金组织透射电镜表征与能谱分析",
+      "voucher": "FP2026-1012",
+      "status": 2,
+      "claimant": "王海",
+      "file": "测试分析报告.pdf"
+    },
+    {
+      "id": "ZC202605200000000007",
+      "projectId": "202603000003",
+      "subject": "02",
+      "date": "2026-05-20",
+      "amount": 390000,
+      "purpose": "车路协同边缘计算节点样机采购",
+      "voucher": "FP2026-0520",
+      "status": 3,
+      "claimant": "张伟",
+      "file": "节点样机采购合同.pdf"
+    },
+    {
+      "id": "ZC202607110000000008",
+      "projectId": "202603000003",
+      "subject": "01",
+      "date": "2026-07-11",
+      "amount": 120000,
+      "purpose": "边缘计算开发板与车载测试设备采购",
+      "voucher": "FP2026-0711",
+      "status": 2,
+      "claimant": "张伟",
+      "file": "设备清单及发票.pdf"
+    },
+    {
+      "id": "ZC202608050000000009",
+      "projectId": "202603000007",
+      "subject": "02",
+      "date": "2026-08-05",
+      "amount": 500000,
+      "purpose": "数字孪生系统传感器与计算单元采购",
+      "voucher": "FP2025-0805",
+      "status": 1,
+      "claimant": "孙强",
+      "file": "采购合同与发票.pdf"
+    },
+    {
+      "id": "ZC202609260000000010",
+      "projectId": "202603000007",
+      "subject": "06",
+      "date": "2026-09-26",
+      "amount": 250000,
+      "purpose": "数字孪生系统开发人员劳务费",
+      "voucher": "FP2026-0926",
+      "status": 2,
+      "claimant": "孙强",
+      "file": "劳务费发放表.pdf"
+    },
+    {
+      "id": "ZC202604100000000011",
+      "projectId": "202604000008",
+      "subject": "05",
+      "date": "2026-04-10",
+      "amount": 30000,
+      "purpose": "开放课题成果汇编出版与印刷",
+      "voucher": "FP2026-0410",
+      "status": 3,
+      "claimant": "周琳",
+      "file": "出版合同与发票.pdf"
+    },
+    {
+      "id": "ZC202606180000000012",
+      "projectId": "202601000009",
+      "subject": "03",
+      "date": "2026-06-18",
+      "amount": 60000,
+      "purpose": "医疗影像数据集脱敏与标注质检",
+      "voucher": "FP2026-0618",
+      "status": 3,
+      "claimant": "何嘉",
+      "file": "数据服务发票.pdf"
+    },
+    {
+      "id": "ZC202607250000000013",
+      "projectId": "202601000009",
+      "subject": "02",
+      "date": "2026-07-25",
+      "amount": 120000,
+      "purpose": "医学影像标注平台算力与存储扩容",
+      "voucher": "FP2026-0725",
+      "status": 1,
+      "claimant": "何嘉",
+      "file": "算力服务结算单.pdf"
+    },
+    {
+      "id": "ZC202610300000000014",
+      "projectId": "202602000010",
+      "subject": "04",
+      "date": "2026-10-30",
+      "amount": 20000,
+      "purpose": "古代钢铁遗址田野调查差旅费",
+      "voucher": "FP2026-1030",
+      "status": 4,
+      "claimant": "林悦",
+      "file": "差旅报销单.pdf"
+    },
+    {
+      "id": "ZC202609250000000015",
+      "projectId": "202602000002",
+      "subject": "06",
+      "date": "2026-09-25",
+      "amount": 100000,
+      "purpose": "合金组织表征研究生助研劳务费第三季度发放",
+      "voucher": "FP2026-0925",
+      "status": 2,
+      "claimant": "王海",
+      "file": "劳务费发放明细表.pdf"
+    },
+    {
+      "id": "ZC202610180000000016",
+      "projectId": "202602000002",
+      "subject": "04",
+      "date": "2026-10-18",
+      "amount": 20000,
+      "purpose": "稀土镁合金强韧化机制学术会议差旅与注册",
+      "voucher": "FP2026-1018",
+      "status": 3,
+      "claimant": "王海",
+      "file": "学术会议通知与差旅票据.pdf"
+    },
+    {
+      "id": "ZC202610220000000017",
+      "projectId": "202603000003",
+      "subject": "06",
+      "date": "2026-10-22",
+      "amount": 200000,
+      "purpose": "车路协同边缘计算系统开发人员劳务费",
+      "voucher": "FP2026-1022",
+      "status": 2,
+      "claimant": "张伟",
+      "file": "劳务费发放汇总表.pdf"
+    }
+  ],
+  "processRecords": [
+    {
+      "id": "PJ-P201",
+      "projectId": "202601000001",
+      "type": "01",
+      "content": "项目中期研究进展良好，已完成工业知识图谱本体设计。",
+      "report": "中期检查报告_工业知识图谱_2026Q3.pdf",
+      "outcomes": [
+        "20260100000001",
+        "20260100000002"
+      ],
+      "result": "0",
+      "date": "2026-09-12",
+      "applyEmpId": "20240101"
+    },
+    {
+      "id": "PJ-C202611",
+      "projectId": "202601000001",
+      "type": "03",
+      "changeType": "extension",
+      "content": "因工业现场多源数据接入与联合调试进度延后，申请将结题日期顺延 6 个月。",
+      "oldEndDate": "2029-02-28",
+      "newEndDate": "2029-08-31",
+      "attachment": "延期论证材料_工业知识图谱_2026.pdf",
+      "result": "0",
+      "date": "2026-11-10",
+      "applyEmpId": "20240101"
+    }
+  ],
+  "closeoutSubmissions": [
+    {
+      "projectId": "202601000009",
+      "materials": {
+        "report": "结题报告_可解释医疗影像_2026.pdf",
+        "outcomes": "成果附件汇编_可解释医疗影像.zip",
+        "final": "经费决算表_可解释医疗影像.pdf"
+      },
+      "submittedAt": "2026-11-18",
+      "applyEmpId": "20240109",
+      "status": "pending",
+      "conclusion": "",
+      "opinion": ""
+    }
+  ]
+}

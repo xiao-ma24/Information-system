@@ -1,0 +1,39 @@
+server:
+  port: ${PORT:18010}
+  address: ${M10_BIND_ADDRESS:127.0.0.1}
+  shutdown: graceful
+
+spring:
+  application:
+    name: m10-research-backend
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 10000
+      max-lifetime: 1800000
+  jackson:
+    time-zone: Asia/Shanghai
+  web:
+    resources:
+      static-locations: classpath:/static/
+
+logging:
+  level:
+    root: INFO
+    com.ustb.research: INFO
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /error
+
+m10:
+  seed-demo: ${M10_SEED_DEMO:false}

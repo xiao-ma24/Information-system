@@ -6,7 +6,7 @@
 
 1. 在 MySQL 8 中创建 `external_exchange_mgmt`，先检查现有表，再执行 `backend/src/main/resources/schema.sql`。演示数据需单独审查后才导入 `database/seed.sql`。
 2. 在统一认证的 `account` 库按需执行 `../../sql/demo-accounts-m15.sql`。这些只是演示身份，正式部署应更改口令。
-3. 构建后端：在 `backend/` 运行 `mvn package`，要求 JDK 17。将 `DB_URL`、`DB_USER`、`DB_PASSWORD`、`AUTH_INTERNAL_SECRET` 设置为环境变量；与统一认证服务使用同一个内部密钥。设置 `PORT=18015`，后端默认只监听 `127.0.0.1`。
+3. 构建后端：在 `backend/` 运行 `mvn package`，要求 JDK 17。将 `DB_URL`、`DB_USER`、`DB_PASSWORD`、`AUTH_INTERNAL_SECRET` 设置为环境变量；与统一认证服务使用同一个内部密钥。设置 `PORT=18015`，后端默认只监听 `127.0.0.1`。现有统一账号中的工作人员仍保留原有 `STAFF` 身份，通过 `M15_ROLE_MAP=E202600168=TEACHER,E202600189=M15_JIAOWU,E202600952=M15_ARCHIVIST` 在本模块内分配岗位；只配置角色表中有编号的账号。
 4. 在 `frontend/` 运行 `npm ci && npm run build`，将 `dist/` 放在 `/srv/campus/m15/`。把 `deploy/nginx.conf` 中的两个 location 加入统一入口的 HTTPS server 块。
 5. 先启动统一认证，再启动 15 组后端；门户卡片指向 `/modules/m15/`，业务请求走 `/api/m15/v1/**`。
 
@@ -17,5 +17,5 @@
 - 前端可构建且静态资源已改为 `/modules/m15/` 子路径。
 - 2026-12-01 已在新 ECS 上以独立的 `campus-m15.service` 启动后端，连接远程 MySQL；HTTPS 首页、深层路由、静态资源与公告接口返回 200，未登录访问受保护接口返回 401，03/14 组入口仍返回 200。
 - 服务器当前使用独立版本目录和 Nginx 路由；统一门户的 `portal.js` 暂由 Nginx 提供合并后的文件，待统一认证服务按最新仓库版本重新构建后可移除该临时覆盖。
-- 尚未用现有统一账号完成全角色业务验收。现有账号库未配置 15 组四类专用工作人员角色，需要先确定现有账号与教务、审批、归档、留学生管理的对应关系。
+- 统一账号库中已有的教师、学院教务员和归档人员都是 `STAFF`，模块内按上面的业务编号映射岗位，不修改统一账号。角色表中未给编号的审批和留学生管理岗位暂不配置，仍需使用现有账号逐角色验证业务操作。
 - 仍需逐角色验证所有业务菜单、写入归属与数据范围。服务端已覆盖学生、教师写入请求体中的身份编号，但读取接口和路径参数仍需逐项核验，不应把当前模块视为已经完成全功能验收。

@@ -5,6 +5,8 @@ import { stat } from 'node:fs/promises';
 import path from 'node:path';
 
 const PORT = Number(process.env.PORT || 8090);
+const publicOrigin = process.env.CAMPUS_PUBLIC_ORIGIN && new URL(process.env.CAMPUS_PUBLIC_ORIGIN).origin;
+const safeMethods = new Set(['GET', 'HEAD']);
 
 const AUTH = { host: '127.0.0.1', port: 18080 };
 const LAB = { host: '127.0.0.1', port: 18009 };
@@ -18,7 +20,9 @@ const m15Types = { ...labTypes, '.json': 'application/json', '.webp': 'image/web
 const ROUTES = [
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
+  { prefix: '/m06', target: { host: '127.0.0.1', port: 18006 }, spa: false },
   { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
+  { prefix: '/m10', target: { host: '127.0.0.1', port: Number(process.env.M10_PORT || 18010) }, spa: false },
   { prefix: '/m14', target: { host: '127.0.0.1', port: Number(process.env.M14_PORT || 18014) }, spa: false }
 ];
 
@@ -33,6 +37,8 @@ function json(res, status, body) {
 
 function proxy(req, res, target, upstreamPath, retrySpa = false) {
   const headers = { ...req.headers, host: `${target.host}:${target.port}` };
+  // The edge already validated this public origin. Internal HTTP hosts differ from HTTPS.
+  if (publicOrigin && headers.origin === publicOrigin && req.method !== 'OPTIONS') delete headers.origin;
   const upstream = http.request({
     hostname: target.host,
     port: target.port,
@@ -119,6 +125,11 @@ async function serveM15(req, res, pathname) {
 }
 
 const server = http.createServer((req, res) => {
+  const origin = req.headers.origin;
+  if (publicOrigin && !safeMethods.has(req.method) &&
+      ((origin !== undefined && origin !== publicOrigin) || req.headers['sec-fetch-site'] === 'cross-site')) {
+    return json(res, 403, { error: 'origin_not_allowed', message: '请从校园统一入口提交请求' });
+  }
   const url = req.url || '/';
   const pathname = url.split('?')[0];
   if (pathname.startsWith('/api/m15/')) {
@@ -145,7 +156,7 @@ const server = http.createServer((req, res) => {
     if (url === route.prefix || url.startsWith(route.prefix + '/')) {
       const rest = url.slice(route.prefix.length) || '/';
       const pathname = rest.split('?')[0];
-      if (['/m03', '/m07', '/m14'].includes(route.prefix) && (req.method === 'GET' || req.method === 'HEAD')
+      if (['/m03', '/m06', '/m07', '/m10', '/m14'].includes(route.prefix) && (req.method === 'GET' || req.method === 'HEAD')
           && !/^\/(api|assets|uploads|files)(\/|$)/.test(pathname) && !pathname.includes('.')) {
         return proxy(req, res, route.target, '/index.html');
       }
@@ -156,6 +167,9 @@ const server = http.createServer((req, res) => {
 });
 
 server.on('upgrade', (req, socket, head) => {
+  if (publicOrigin && req.headers.origin !== undefined && req.headers.origin !== publicOrigin) {
+    return socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n');
+  }
   if (!labSite || req.url?.split('?')[0] !== '/m09/api/notifications/ws') {
     return socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
   }

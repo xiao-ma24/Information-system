@@ -15,12 +15,14 @@ case "$module" in
     args+=(--spring.web.resources.static-locations="file:$base/module3/frontend/dist/")
     ;;
   m04) target="$base/module4/source/backend/target" ;;
+  m06) target="$base/module06/source/backend/target" ;;
   m07)
     target="$base/module7/第7组_交付包/backend/target"
     args+=(--spring.profiles.active=integrated --spring.sql.init.mode=never)
     args+=(--spring.web.resources.static-locations="file:$base/module7/第7组_交付包/frontend/dist/")
     ;;
   m09) target="$base/module9/backend/target" ;;
+  m10) target="$base/module10/source/backend/target" ;;
   m14) target="$base/module14/source/backend/target" ;;
   m15) target="$base/modules/m15/backend/target" ;;
   m08-0[0-5])

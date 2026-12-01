@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: postgraduate-backend
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  profiles:
+    group:
+      # 兼容已有启动命令；模块代码统一使用in-memory标识内存数据模式。
+      scaffold-example: in-memory
+      campus: auth-mysql, cloud-mysql
+  # auth-mysql与cloud-mysql分别显式配置数据源；普通启动不连接或初始化数据库。
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+server:
+  port: ${PORT:18080}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never

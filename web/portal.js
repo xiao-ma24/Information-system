@@ -11,7 +11,7 @@ const MODULES = [
   { no: '10', name: '科研管理', desc: '项目申报、立项与经费' },
   { no: '11', name: '图书馆管理', desc: '借阅、逾期与罚款' },
   { no: '12', name: '校医院管理', desc: '挂号、就诊与收费' },
-  { no: '13', name: '研究生管理', desc: '培养、答辩与学位' },
+  { no: '13', name: '研究生管理', desc: '培养、学位、奖助与招生', url: '/m13/' },
   { no: '14', name: '后勤管理', desc: '报修、住宿、通勤与后勤业务', url: '/m14/' },
   { no: '15', name: '对外交流管理', desc: '交流项目与学生派出' }
 ];
@@ -20,7 +20,8 @@ const ROLE_LABELS = {
   STUDENT: '学生',
   TEACHER: '教师',
   COUNSELOR: '辅导员',
-  STAFF: '教职工'
+  STAFF: '教职工',
+  M13_ADMIN: '研究生院管理员'
 };
 
 init();

@@ -9,6 +9,7 @@ const ROUTES = [
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
   { prefix: '/m06', target: { host: '127.0.0.1', port: Number(process.env.M06_PORT || 18006) }, indexForPages: true },
   { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
+  { prefix: '/m13', target: { host: '127.0.0.1', port: Number(process.env.M13_PORT || 18013) }, indexForPages: true },
   { prefix: '/m14', target: { host: '127.0.0.1', port: Number(process.env.M14_PORT || 18014) }, indexForPages: true }
 ];
 

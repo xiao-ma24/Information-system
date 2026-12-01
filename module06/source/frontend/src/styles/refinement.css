@@ -1,0 +1,634 @@
+/* Functional visual layer: restrained surfaces and clearer controls. */
+body {
+  background: #f5f7f6;
+}
+
+.sidebar {
+  background: #14251f;
+}
+
+.sidebar::after {
+  display: none;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.surface-card,
+.club-card,
+.record-card,
+.activity-market-card,
+.registration-card,
+.membership-card {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.metric-card {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.page-heading {
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-heading h1 {
+  font-size: clamp(26px, 2.2vw, 31px);
+}
+
+.page-description {
+  max-width: 820px;
+  margin-top: 8px;
+  color: #65756d;
+  font-size: 16px;
+}
+
+.page-heading-actions .el-button {
+  min-height: 40px;
+  padding: 0 17px;
+  font-size: 15px;
+}
+
+.el-button {
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.el-button--small {
+  min-height: 31px;
+  padding: 6px 11px;
+  font-size: 15px;
+}
+
+.text-button {
+  min-height: 31px;
+  padding: 0 9px;
+  border: 1px solid #dce5e0;
+  border-radius: 7px;
+  color: #165f44;
+  background: #fff;
+  font-size: 15px;
+}
+
+.text-button:hover {
+  border-color: #aacbbe;
+  color: #114b36;
+  background: #f3f8f5;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  min-height: 42px;
+}
+
+.el-form-item__label {
+  color: #40544a;
+  font-size: 15px;
+}
+
+.el-textarea__inner {
+  font-size: 15px;
+}
+
+.filter-bar {
+  box-shadow: none;
+}
+
+.filter-bar .el-input,
+.filter-bar .el-select {
+  width: 180px;
+}
+
+.filter-bar .filter-search {
+  width: min(390px, 42vw);
+}
+
+.detail-section-label,
+.card-heading > div > span,
+.section-title > div > p {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.club-card:hover {
+  border-color: #b8ccc2;
+  box-shadow: none;
+  transform: none;
+}
+
+.dashboard-hero {
+  min-height: 0;
+  padding: 24px 26px;
+  border: 1px solid #d8e3dd;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: none;
+}
+
+.dashboard-hero::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: var(--green);
+  content: '';
+}
+
+.hero-grid,
+.hero-art,
+.activity-hero-orbit,
+.story-grid,
+.story-orb,
+.story-feature,
+.story-caption,
+.registration-calendar-art {
+  display: none;
+}
+
+.hero-badge {
+  border-color: #d8e8df;
+  color: #176b4c;
+  background: #edf7f2;
+}
+
+.hero-content {
+  max-width: 920px;
+}
+
+.hero-content h2 {
+  margin: 12px 0 7px;
+  color: #17281f;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 700;
+}
+
+.hero-content > p {
+  margin-bottom: 18px;
+  color: #728179;
+  font-size: 15px;
+}
+
+.hero-button {
+  --el-button-bg-color: #176b4c;
+  --el-button-border-color: #176b4c;
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: #11563c;
+  --el-button-hover-border-color: #11563c;
+  --el-button-hover-text-color: #fff;
+  min-height: 36px;
+}
+
+.activity-type-hero,
+.activity-review-banner,
+.assessment-hero,
+.registration-hero,
+.club-manage-hero {
+  min-height: 0;
+  padding: 24px 26px;
+  border: 1px solid #d8e3dd;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: none;
+}
+
+.activity-type-hero.sports,
+.activity-type-hero.volunteer {
+  color: var(--ink);
+  background: #fff;
+}
+
+.activity-type-hero.sports h2,
+.activity-type-hero.volunteer h2 {
+  color: #17281f;
+}
+
+.activity-type-hero h2,
+.activity-review-banner h2,
+.assessment-title h2,
+.registration-hero h2,
+.manage-title h2 {
+  color: #17281f;
+}
+
+.activity-type-hero > div > span,
+.activity-review-banner > div > span,
+.assessment-title > span,
+.registration-hero > div > span,
+.manage-title > span {
+  color: #43725d;
+  letter-spacing: 0.1em;
+}
+
+.activity-type-hero p,
+.activity-review-banner p,
+.assessment-title p,
+.registration-hero p,
+.manage-title p {
+  color: #718078;
+}
+
+.activity-hero-number,
+.review-banner-stats div,
+.assessment-stats > div,
+.manage-stats div {
+  border-color: #dce5e0;
+  color: var(--ink);
+  background: #f6f9f7;
+}
+
+.activity-hero-number strong,
+.review-banner-stats strong,
+.assessment-stats strong,
+.manage-stats strong {
+  color: #176b4c;
+}
+
+.activity-hero-number span,
+.review-banner-stats span,
+.assessment-stats small,
+.manage-stats span {
+  color: #75857c;
+}
+
+.assessment-stats .strip-icon,
+.hours-side-stats .strip-icon {
+  color: #176b4c;
+  background: #e7f3ed;
+}
+
+.registration-hero {
+  min-height: 0;
+}
+
+.hours-hero {
+  border: 1px solid #d8e3dd;
+  border-radius: 14px;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: none;
+}
+
+.hours-hero-main {
+  border-color: #e2e9e5;
+}
+
+.hours-label,
+.hours-hero-main > p,
+.hours-value span {
+  color: #718078;
+}
+
+.hours-value strong {
+  color: #176b4c;
+}
+
+.hours-progress {
+  background: #e9efec;
+}
+
+.hours-side-stats > div {
+  border-color: #e2e9e5;
+}
+
+.hours-side-stats strong {
+  color: #1d3126;
+}
+
+.hours-side-stats small {
+  color: #75857c;
+}
+
+.club-manage-hero {
+  align-items: center;
+}
+
+.manage-emblem {
+  border-color: #d6e5dd;
+  color: #176b4c;
+  background: #eaf5ef;
+}
+
+.activity-card-pattern {
+  min-height: 76px;
+  border-bottom: 1px solid #e3ebe6;
+  color: var(--ink);
+  background: #f6f9f7 !important;
+}
+
+.activity-card-pattern::after {
+  display: none;
+}
+
+.activity-card-monogram {
+  width: 38px;
+  height: 38px;
+  border-color: #d7e4dd;
+  color: #176b4c;
+  background: #fff;
+}
+
+.notice,
+.process-hint,
+.summary-tip,
+.hours-help {
+  border: 1px solid #e3e9e5;
+}
+
+.login-story {
+  background: #17342a;
+}
+
+.story-content h1 {
+  max-width: 620px;
+  font-size: clamp(38px, 4vw, 54px);
+}
+
+.login-story {
+  padding-top: 32px;
+}
+
+.login-panel {
+  background: #f7f9f7;
+}
+
+.account-option,
+.login-account {
+  box-shadow: none;
+}
+
+.account-option:hover,
+.account-option.current,
+.login-account:hover {
+  box-shadow: none;
+}
+
+.membership-copy p,
+.record-card-body > p,
+.activity-card-content > p,
+.activity-audit-card > p,
+.club-card-title p {
+  font-size: 14px;
+}
+
+.activity-info-list,
+.record-info-row,
+.club-meta,
+.registration-meta {
+  font-size: 13px;
+}
+
+.activity-card-data small,
+.activity-card-data strong,
+.record-card-foot,
+.manager-badge {
+  font-size: 12px;
+}
+
+.audit-title-row h3,
+.assessment-club strong,
+.my-registration-copy strong,
+.signin-activity-copy strong,
+.summary-activity-copy strong {
+  font-size: 15px;
+}
+
+.audit-main > p,
+.audit-meta,
+.activity-audit-meta,
+.registration-progress,
+.hours-activity small {
+  font-size: 13px;
+}
+
+.status-tag {
+  height: auto;
+  min-height: 32px;
+  padding: 4px 13px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.count-badge {
+  height: auto;
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.nav-group-count {
+  height: auto;
+  min-height: 22px;
+  min-width: 22px;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.grade-pill,
+.record-type,
+.role-pill,
+.participant-role,
+.manager-badge,
+.biz-label,
+.hero-badge {
+  display: inline-flex;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+}
+
+.grade-pill {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 14px;
+}
+
+.record-type {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+.role-pill,
+.participant-role,
+.manager-badge,
+.biz-label {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.account-name-line em,
+.account-copy em {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  padding: 3px 9px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.todo-index {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  font-size: 13px;
+}
+
+.process-step > span,
+.signin-type,
+.registration-type-icon {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
+.hero-badge {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.upcoming-copy .status-tag {
+  height: auto;
+  min-height: 28px;
+  padding: 3px 9px;
+  font-size: 13px;
+}
+
+.audit-tabs button span,
+.manage-tabs button span,
+.registration-tabs button span {
+  height: auto;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0 5px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.scope-switch button,
+.registration-tabs button {
+  height: auto;
+  min-height: 38px;
+}
+
+.el-button {
+  height: auto;
+  min-height: 40px;
+}
+
+.el-button--small {
+  height: auto;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.el-input__inner,
+.el-select__selected-item,
+.el-textarea__inner {
+  font-size: 15px;
+}
+
+.application-only-note {
+  color: #687970;
+  font-size: 13px;
+}
+
+.activity-application-panel {
+  margin-bottom: 18px;
+  padding: 24px;
+}
+
+.activity-application-panel .el-alert {
+  margin-bottom: 20px;
+}
+
+.activity-application-panel .el-form {
+  margin-top: 18px;
+}
+
+.application-submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.application-submit-bar > span {
+  color: #718078;
+  font-size: 13px;
+}
+
+.application-submit-bar > div {
+  display: flex;
+  gap: 9px;
+}
+
+.application-permission-note {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid #ead6b7;
+  border-radius: 12px;
+  color: #7b5618;
+  background: #fff9ec;
+  font-size: 14px;
+}
+
+.application-record .application-review-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #596c61;
+  line-height: 1.5;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 720px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .dashboard-hero,
+  .activity-type-hero,
+  .activity-review-banner,
+  .assessment-hero,
+  .registration-hero,
+  .club-manage-hero {
+    padding: 20px;
+  }
+
+  .activity-type-hero {
+    min-height: 0;
+  }
+
+  .activity-application-panel {
+    padding: 18px;
+  }
+
+  .application-submit-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .application-submit-bar > div {
+    width: 100%;
+  }
+
+  .application-submit-bar .el-button {
+    flex: 1;
+  }
+}

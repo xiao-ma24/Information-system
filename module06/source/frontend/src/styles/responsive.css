@@ -1,0 +1,550 @@
+@media (max-width: 1260px) {
+  .metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .club-grid,
+  .activity-market-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .activity-audit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-columns,
+  .dashboard-lower,
+  .application-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .application-aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manage-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assessment-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .assessment-stats {
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .assessment-stats > div {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-story {
+    display: none;
+  }
+
+  .login-panel {
+    padding: 28px 20px;
+  }
+
+  .mobile-brand {
+    display: block;
+    margin-bottom: 40px;
+  }
+
+  .hero-art {
+    display: none;
+  }
+
+  .record-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-layout,
+  .summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-activity-list,
+  .summary-activity-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assessment-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .activity-review-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .review-banner-stats {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-hero {
+    min-height: 270px;
+    padding: 28px 24px;
+  }
+
+  .metric-grid,
+  .relation-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .club-grid,
+  .activity-market-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .club-card {
+    min-height: 325px;
+  }
+
+  .directory-summary {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .directory-summary > div {
+    min-width: 105px;
+    padding-right: 14px;
+    margin-right: 0;
+  }
+
+  .directory-summary p {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .application-aside,
+  .manage-side {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .membership-actions {
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .membership-status-row {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .membership-actions .text-button {
+    margin-left: auto;
+  }
+
+  .membership-history-note {
+    max-width: none;
+    margin-left: auto;
+    text-align: left;
+  }
+
+  .record-stat-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .record-stat-strip > div:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .record-stat-strip > div:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .hours-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-hero-main {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hours-side-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hours-side-stats > div {
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 8px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 0;
+  }
+
+  .hours-side-stats > div:last-child {
+    border-right: 0;
+  }
+
+  .audit-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .audit-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 0 14px;
+  }
+
+  .audit-tabs {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .audit-toolbar .el-select {
+    width: calc(100% - 32px);
+    margin-left: 16px;
+  }
+
+  .audit-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .audit-main {
+    width: calc(100% - 56px);
+    flex: none;
+  }
+
+  .audit-actions {
+    width: 100%;
+    min-width: 0;
+    padding-left: 56px;
+  }
+
+  .audit-list {
+    padding: 0 16px;
+  }
+
+  .activity-audit-grid {
+    padding: 14px;
+  }
+
+  .assessment-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assessment-table-card {
+    overflow-x: auto;
+  }
+
+  .activity-type-hero {
+    min-height: 240px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    padding: 26px 24px;
+  }
+
+  .activity-hero-number {
+    min-width: 105px;
+    align-items: flex-start;
+    padding: 11px 14px;
+  }
+
+  .activity-hero-number strong {
+    font-size: 30px;
+  }
+
+  .scope-switch {
+    width: 100%;
+  }
+
+  .scope-switch button {
+    flex: 1;
+  }
+
+  .registration-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .registration-action {
+    width: 100%;
+    flex: 1 1 100%;
+    align-items: center;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .my-registration-row {
+    flex-wrap: wrap;
+  }
+
+  .my-registration-copy {
+    width: calc(100% - 46px);
+  }
+
+  .my-registration-row > .el-button {
+    margin-left: auto;
+  }
+
+  .signin-stat-row,
+  .summary-stat-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .signin-activity-list,
+  .summary-activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .login-panel {
+    align-items: start;
+  }
+
+  .login-box {
+    padding-top: 10px;
+  }
+
+  .login-heading h2 {
+    font-size: 29px;
+  }
+
+  .login-account {
+    gap: 11px;
+    padding: 12px;
+  }
+
+  .login-account .account-avatar {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .login-account-copy > p {
+    display: none;
+  }
+
+  .login-legal {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .metric-grid,
+  .relation-summary,
+  .audit-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-columns,
+  .dashboard-lower {
+    gap: 13px;
+  }
+
+  .todo-panel,
+  .trend-panel,
+  .upcoming-panel,
+  .quick-panel {
+    padding: 18px;
+  }
+
+  .todo-action {
+    display: none;
+  }
+
+  .application-form-card,
+  .manage-profile,
+  .members-panel {
+    padding: 18px;
+  }
+
+  .form-submit-row {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .form-submit-row .el-button {
+    width: 100%;
+  }
+
+  .club-manage-hero {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .manage-stats {
+    width: 100%;
+  }
+
+  .manage-stats div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .manage-tabs {
+    padding: 0 18px;
+  }
+
+  .member-row {
+    flex-wrap: wrap;
+  }
+
+  .member-copy {
+    width: calc(100% - 50px);
+  }
+
+  .member-phone {
+    width: 100%;
+    padding-left: 49px;
+  }
+
+  .member-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .record-stat-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .record-stat-strip > div {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .record-stat-strip > div:first-child {
+    border-top: 0;
+  }
+
+  .hours-side-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hours-side-stats > div {
+    align-items: center;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .audit-tabs {
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .activity-audit-numbers {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-metric-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .assessment-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .registration-hero {
+    padding: 24px;
+  }
+
+  .registration-calendar-art {
+    display: none;
+  }
+
+  .registration-hero h2 {
+    font-size: 25px;
+  }
+
+  .registration-date {
+    width: 54px;
+    flex-basis: 54px;
+  }
+
+  .registration-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .registration-progress {
+    flex-wrap: wrap;
+  }
+
+  .my-registration-row > .status-tag,
+  .participant-role {
+    display: none;
+  }
+
+  .signin-main,
+  .summary-main {
+    padding: 18px;
+  }
+
+  .summary-hours-heading {
+    flex-direction: column;
+  }
+
+  .hour-review-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .assessment-record-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-header,
+  .summary-header {
+    flex-direction: column;
+  }
+
+  .signin-stat-row,
+  .summary-stat-row {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .summary-actions .el-button {
+    width: 100%;
+  }
+}

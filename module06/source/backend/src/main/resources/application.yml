@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: club-management
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME:${DB_USER}}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:never}
+      encoding: UTF-8
+      schema-locations:
+        - classpath:01-schema.sql
+        - classpath:03-campus-user-profile.sql
+      data-locations: classpath:02-data.sql
+  jackson:
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+server:
+  port: ${PORT:18006}
+  address: ${M06_BIND_ADDRESS:127.0.0.1}
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /api/health
+  club:
+    admin-login-name: ${M06_ADMIN_LOGIN_NAME:E202500155}
+
+logging:
+  level:
+    org.springframework.jdbc.core: INFO

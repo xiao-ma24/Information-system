@@ -57,8 +57,13 @@ const router = createRouter({
 router.beforeEach(async (to) => {
   const role = to.meta.role
   if (role === 'visitor') return true
-  const user = await loadUser()
-  if (!user) { location.assign('/'); return false }
+  let user
+  try {
+    user = await loadUser()
+  } catch {
+    return '/visitor'
+  }
+  if (!user) return '/visitor'
   if (!role) return to.path === '/login' ? `/${user.role}` : true
   if (user.role !== role) return `/${user.role}`
   return true

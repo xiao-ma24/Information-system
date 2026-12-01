@@ -35,7 +35,6 @@ case "$module" in
   m11) target="$base/module11/source/backend/target" ;;
   m12)
     target="$base/module12/source/backend/target"
-    args+=(--spring.profiles.active=campus)
     ;;
   m13)
     target="$base/module13/source/backend/target"

@@ -1,3 +1,112 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>校园信息系统 · 统一登录</title><link rel="stylesheet" href="./style.css"></head>
-<body><main class="layout"><section class="intro"><div class="brand"><span class="mark">U</span><span>校园信息系统<small>CAMPUS INFORMATION SYSTEM</small></span></div><div class="hero"><p class="eyebrow">信息系统开发实践 II</p><h1>一处登录，<br>连接校园<span>。</span></h1><p>教学、管理与校园服务，从这里开始。</p></div><p class="note">校园信息系统统一入口</p></section><section class="panel"><div class="form-wrap"><p class="eyebrow green">欢迎使用</p><h2>登录校园系统</h2><p class="sub">输入学号或工号与密码。</p><form id="login"><label class="field">账号<input name="login_name" autocomplete="username" required placeholder="请输入学号或工号"></label><label class="field">密码<input name="password" type="password" autocomplete="current-password" required placeholder="请输入密码"></label><p id="error" role="alert" aria-live="polite"></p><button type="submit">登录 <span>→</span></button></form><p class="foot">账号由系统管理员分配</p></div></section></main><script type="module" src="./main.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>北京科技大学校园信息系统 · 统一登录</title>
+  <link rel="stylesheet" href="./campus-theme.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="login-page">
+  <header class="campus-header">
+    <div class="container campus-header-inner">
+      <a class="campus-brand" href="./index.html">
+        <img src="./assets/school-overview/campus-seal.webp" width="95" height="95" alt="">
+        <span class="campus-brand-copy">
+          <strong class="campus-brand-name">北京科技大学</strong>
+          <small>校园信息系统<span class="campus-brand-english" lang="en"> · University of Science and Technology Beijing</span><span class="campus-brand-short" lang="en"> · USTB</span></small>
+        </span>
+      </a>
+      <nav class="campus-header-links" aria-label="校园导航">
+        <a href="./campus-news.html">北科新闻</a>
+        <a href="./campus-news.html#campus-topics">专题栏目</a>
+        <a class="campus-header-action" href="./school-overview.html">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M3 9.5 12 4l9 5.5M5 10h14M6 10v7m4-7v7m4-7v7m4-7v7M4 17h16M3 20h18"/>
+          </svg>
+          学校概况
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="login-main">
+    <div class="container login-layout">
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="form-wrap">
+          <div class="form-heading">
+            <p class="login-kicker">统一身份认证</p>
+            <h1 id="login-title">登录校园系统</h1>
+            <p id="login-help" class="form-help">请输入学号或工号与密码。</p>
+          </div>
+
+          <form id="login" method="post" aria-describedby="login-help">
+            <div class="field">
+              <label for="login-name">账号</label>
+              <div class="field-control">
+                <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="8" r="3.25"/>
+                  <path d="M5 20v-1.5A4.5 4.5 0 0 1 9.5 14h5a4.5 4.5 0 0 1 4.5 4.5V20"/>
+                </svg>
+                <input id="login-name" name="login_name" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="学号或工号">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">密码</label>
+              <div class="field-control">
+                <svg class="field-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="5" y="10.5" width="14" height="10" rx="2.2"/>
+                  <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 15v2"/>
+                </svg>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="请输入密码">
+                <button class="password-toggle" type="button" aria-label="显示密码" aria-pressed="false" aria-controls="password" hidden>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M2.5 12s3.3-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.3 5.5-9.5 5.5S2.5 12 2.5 12Z"/>
+                    <circle cx="12" cy="12" r="2.1"/>
+                    <path class="password-slash" d="m3 3 18 18"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-feedback">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5m0 3h.01"/>
+              </svg>
+              <p id="error" role="alert" aria-live="polite" aria-atomic="true"></p>
+            </div>
+
+            <button class="submit" type="submit">
+              <span class="submit-label">登录</span>
+              <svg class="submit-arrow" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+              </svg>
+              <svg class="submit-spinner" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8.5" opacity=".3"/>
+                <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/>
+              </svg>
+            </button>
+          </form>
+          <p class="form-foot">账号由系统管理员分配</p>
+        </div>
+      </section>
+
+      <figure class="login-photo">
+        <img src="./assets/school-overview/main-building.webp" width="1280" height="853" alt="北京科技大学主楼和楼前的毛主席像" fetchpriority="high">
+        <span class="login-photo-badge"><span lang="en">EST. 1952</span> · 满井校园</span>
+        <figcaption class="login-photo-caption">
+          <strong>求实鼎新</strong>
+          <span>北京科技大学主楼 · 统一身份认证入口</span>
+        </figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <footer class="login-footer">
+    <p class="container">北京市海淀区学院路 30 号 · 北京科技大学校园信息系统</p>
+  </footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

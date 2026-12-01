@@ -1,0 +1,13 @@
+<script setup>
+import ProcessSection from '../../components/ProcessSection.vue'
+</script>
+<template>
+  <el-tabs type="border-card">
+    <el-tab-pane label="国内交流生"><ProcessSection title="国内交流生" action-label="归档" pending-url="/api/v1/exchange/dv-students" pending-id-key="temp_student_id" pending-name-key="student_name" link-key="temp_student_id" post-url="/api/v1/exchange/archives" post-key="tempStudentId" post-value-key="temp_student_id" list-url="/api/v1/exchange/archives" list-id-key="archive_id" list-name-key="temp_student_id" list-detail-key="material_list" note="成绩单待学分与成绩管理提供" /></el-tab-pane>
+    <el-tab-pane label="因公外派"><ProcessSection title="因公外派" action-label="归档" pending-url="/api/v1/visit/filings" pending-id-key="filing_id" pending-name-key="apply_id" link-key="apply_id" post-url="/api/v1/visit/archives" post-key="filingId" post-value-key="filing_id" list-url="/api/v1/visit/archives" list-id-key="archive_id" list-name-key="apply_id" list-detail-key="material_list" /></el-tab-pane>
+    <el-tab-pane label="来华留学生"><ProcessSection title="来华留学生" action-label="归档" pending-url="/api/v1/intl/admissions" pending-id-key="admission_id" pending-name-key="student_name" post-url="/api/v1/intl/archives" post-key="studentId" post-value-key="student_name" list-url="/api/v1/intl/archives" list-id-key="archive_id" list-name-key="student_id" list-detail-key="material_list" /></el-tab-pane>
+    <el-tab-pane label="国际访学"><ProcessSection title="国际访学" action-label="归档" pending-url="/api/v1/abroad/applications" pending-id-key="apply_id" pending-name-key="student_id" pending-filter="apply_status" pending-filter-val="03" link-key="apply_id" post-url="/api/v1/abroad/archives" post-key="applyId" post-value-key="apply_id" list-url="/api/v1/abroad/archives" list-id-key="archive_id" list-name-key="student_id" list-detail-key="material_list" /></el-tab-pane>
+    <el-tab-pane label="国内访学"><ProcessSection title="国内访学" action-label="归档" pending-url="/api/v1/domestic/filings" pending-id-key="filing_id" pending-name-key="student_id" link-key="filing_id" post-url="/api/v1/domestic/archives" post-key="filingId" post-value-key="filing_id" list-url="/api/v1/domestic/archives" list-id-key="archive_id" list-name-key="student_id" list-detail-key="material_list" /></el-tab-pane>
+    <el-tab-pane label="外教"><ProcessSection title="外教" action-label="归档" pending-url="/api/v1/expert/filings" pending-id-key="filing_id" pending-name-key="emp_id" link-key="filing_id" post-url="/api/v1/expert/archives" post-key="filingId" post-value-key="filing_id" list-url="/api/v1/expert/archives" list-id-key="archive_id" list-name-key="emp_id" list-detail-key="material_list" /></el-tab-pane>
+  </el-tabs>
+</template>

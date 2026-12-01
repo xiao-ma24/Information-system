@@ -1,0 +1,2 @@
+deploy/campus-run.sh text eol=lf
+module10/source/backend/mvnw text eol=lf

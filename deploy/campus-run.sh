@@ -16,6 +16,10 @@ case "$module" in
     args+=(--spring.web.resources.static-locations="file:$base/module3/frontend/dist/")
     ;;
   m04) target="$base/module4/source/backend/target" ;;
+  m05)
+    target="$base/module05/source/backend/target"
+    args+=(--spring.profiles.active=campus)
+    ;;
   m06) target="$base/module06/source/backend/target" ;;
   m07)
     target="$base/module7/第7组_交付包/backend/target"

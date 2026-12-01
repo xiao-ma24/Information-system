@@ -20,6 +20,7 @@ const m15Types = { ...labTypes, '.json': 'application/json', '.webp': 'image/web
 const ROUTES = [
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
+  { prefix: '/m05', target: { host: '127.0.0.1', port: Number(process.env.M05_PORT || 18005) }, spa: false },
   { prefix: '/m06', target: { host: '127.0.0.1', port: 18006 }, spa: false },
   { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
   { prefix: '/m10', target: { host: '127.0.0.1', port: Number(process.env.M10_PORT || 18010) }, spa: false },
@@ -157,7 +158,7 @@ const server = http.createServer((req, res) => {
     if (pathname === route.prefix || pathname.startsWith(route.prefix + '/')) {
       const routePath = pathname.slice(route.prefix.length) || '/';
       const rest = routePath + url.slice(pathname.length);
-      if (['/m03', '/m06', '/m07', '/m10', '/m13', '/m14'].includes(route.prefix) && safeMethods.has(req.method)
+      if (['/m03', '/m05', '/m06', '/m07', '/m10', '/m13', '/m14'].includes(route.prefix) && safeMethods.has(req.method)
           && !/^\/(api|assets|uploads|files)(\/|$)/.test(routePath) && !routePath.includes('.')) {
         return proxy(req, res, route.target, '/index.html');
       }

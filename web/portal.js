@@ -3,7 +3,7 @@ const MODULES = [
   { no: '02', name: '专业设置及排课', desc: '专业、课程目录与教学班安排' },
   { no: '03', name: '选课及成绩管理', desc: '选课、退选与成绩发布', url: '/m03/' },
   { no: '04', name: '师资管理', desc: '教职工信息与岗位变动', url: '/m04/' },
-  { no: '05', name: '财务管理', desc: '应收款、缴费与经费收支' },
+  { no: '05', name: '财务管理', desc: '缴费、报销、预算与工资条', url: '/m05/', status: '检测中' },
   { no: '06', name: '社团管理', desc: '社团、活动与公益工时', url: '/m06/' },
   { no: '07', name: '固定资产管理', desc: '楼宇、房间与设备台账' },
   { no: '08', name: '物资管理', desc: '物资目录、出入库与库存', url: '/m08/' },
@@ -69,25 +69,26 @@ async function init() {
     // 09 尚未启动时继续显示门户。
   }
   render();
-  void checkResearchService();
+  void checkModuleService('05', health => health?.status === 'UP');
+  void checkModuleService('13', health => health?.code === 'OK' && health?.data?.status === 'UP');
 }
 
-async function checkResearchService() {
-  const module = MODULES.find(entry => entry.no === '13');
+async function checkModuleService(no, isUp) {
+  const module = MODULES.find(entry => entry.no === no);
   let ready = false;
   try {
-    const response = await fetch('/m13/api/health', {
+    const response = await fetch(`${module.url}api/health`, {
       credentials: 'same-origin',
       cache: 'no-store',
       signal: AbortSignal.timeout(3000),
     });
     const health = response.ok ? await response.json() : null;
-    ready = health?.code === 'OK' && health?.data?.status === 'UP';
+    ready = isUp(health);
   } catch {
     // The configured module can start independently of the portal.
   }
   module.status = ready ? '可用' : '服务待启动';
-  const card = document.querySelector('[data-module="13"]');
+  const card = document.querySelector(`[data-module="${no}"]`);
   card.classList.toggle('ready', ready);
   card.querySelector('.state').textContent = module.status;
 }

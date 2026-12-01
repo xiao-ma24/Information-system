@@ -101,15 +101,16 @@ public class StaffService {
 
     public List<Map<String, Object>> team(Map<String, Object> user) {
         auth.requirePermission(user, "team");
-        List<Map<String, Object>> rows = db.all("SELECT a.account, a.name, r.staff_role, r.department, r.title "
+        List<Map<String, Object>> rows = db.all("SELECT a.account, a.name, r.staff_role, r.department, r.title, c.code AS staff_code "
             + "FROM hos_portal_account a LEFT JOIN hos_staff_role r ON r.account=a.account "
+            + "LEFT JOIN hos_business_code c ON c.entity='staff' "
+            + "AND c.object_key = CONVERT(a.account USING utf8mb4) COLLATE utf8mb4_unicode_ci "
             + "WHERE a.role='staff' AND NOT EXISTS (SELECT 1 FROM hos_account_state s WHERE s.account=a.account AND s.deleted=1) "
             + "ORDER BY a.account");
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> row : rows) {
             String role = row.get("staff_role") == null ? "doctor" : String.valueOf(row.get("staff_role"));
             Map<String, Object> item = new LinkedHashMap<>(row);
-            item.put("staff_code", codes.code("staff", String.valueOf(row.get("account"))));
             item.put("staff_role", role);
             item.put("role_label", StaffRules.roleLabel(role));
             item.put("permissions", permissionsFor(String.valueOf(row.get("account")), role));

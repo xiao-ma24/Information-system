@@ -272,10 +272,22 @@ public class PortalService {
     }
 
     public Map<String, Object> login(Map<String, Object> body) {
-        String account = accountName(body.get("account"));
-        Map<String, Object> row = db.one("SELECT * FROM hos_portal_account WHERE account=?", account);
-        Map<String, Object> state = db.one("SELECT deleted FROM hos_account_state WHERE account=?", account);
-        if (row == null || (state != null && ClinicService.numItem(state.get("deleted")) == 1)
+        String login = loginName(body.get("account"));
+        List<Map<String, Object>> candidates = db.all("""
+            SELECT a.account, a.password, IF(a.account = ?, 1, 0) AS primary_match,
+                   COALESCE(s.deleted, 0) AS deleted
+            FROM hos_portal_account a
+            LEFT JOIN hos_account_state s ON s.account = a.account
+            WHERE a.account = ? OR a.unified_login = ?
+            ORDER BY primary_match DESC LIMIT 2
+            """, login, login, login);
+        if (candidates.isEmpty()) {
+            throw new ApiException(401, "LOGIN_FAILED", "账号或密码错误");
+        }
+        Map<String, Object> row = candidates.get(0);
+        String account = String.valueOf(row.get("account"));
+        if ((candidates.size() > 1 && ClinicService.numItem(row.get("primary_match")) == 0)
+            || ClinicService.numItem(row.get("deleted")) != 0
             || !passwords.matches(Objects.toString(body.get("password"), ""), String.valueOf(row.get("password")))) {
             throw new ApiException(401, "LOGIN_FAILED", "账号或密码错误");
         }
@@ -505,6 +517,14 @@ public class PortalService {
         } catch (Exception error) {
             return List.of();
         }
+    }
+
+    private String loginName(Object value) {
+        String text = value == null ? "" : String.valueOf(value).trim();
+        if (!text.matches("(?i)^[0-9A-Z]{4,64}$")) {
+            throw ApiException.badRequest("请输入正确的账号");
+        }
+        return text.toUpperCase(java.util.Locale.ROOT);
     }
 
     private String accountName(Object value) {

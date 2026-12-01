@@ -65,7 +65,8 @@ public class AuthService {
         if (token == null || !TOKEN.matcher(token).matches()) {
             throw new ApiException(401, "UNAUTHENTICATED", "请先登录");
         }
-        Map<String, Object> row = db.one("SELECT a.account, a.role, a.name, a.patient_id FROM hos_portal_session s "
+        Map<String, Object> row = db.one("SELECT a.account, a.unified_login, a.business_id, a.role, a.name, a.patient_id "
+            + "FROM hos_portal_session s "
             + "JOIN hos_portal_account a ON a.account=s.account "
             + "LEFT JOIN hos_account_state d ON d.account=a.account "
             + "WHERE s.token=? AND s.expires>? AND COALESCE(d.deleted, 0) = 0",

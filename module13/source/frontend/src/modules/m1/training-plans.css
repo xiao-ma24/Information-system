@@ -1,0 +1,19 @@
+.training-plans .plan-table-wrap { overflow-x:auto; margin:20px 0; }
+.training-plans .plan-table { border-collapse:collapse; width:100%; text-align:left; font-size:14px; }
+.training-plans .plan-table caption { text-align:left; font-weight:600; padding-bottom:12px; }
+.training-plans .plan-table th, .training-plans .plan-table td { padding:12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+.training-plans .plan-table th { color:var(--muted); font-weight:500; }
+.training-plans .plan-table small { display:block; margin-top:5px; color:var(--muted); }
+.training-plans .plan-table input[type=number] { width:88px; }
+.training-plans .plan-fieldset { border:0; padding:0; margin:0; display:grid; gap:20px; min-width:0; }
+.training-plans .plan-check { display:flex; flex-direction:row; align-items:center; gap:10px; }
+.training-plans input[type=checkbox] { accent-color:var(--blue); width:18px; height:18px; }
+.training-plans .plan-credits { display:flex; flex-wrap:wrap; gap:16px; padding:16px; background:var(--blue-soft); color:var(--blue-deep); }
+.training-plans .plan-milestone { border-top:1px solid var(--line); padding:20px 0; }
+.training-plans .plan-milestone .academic-form-grid { margin:16px 0; }
+.training-plans .plan-scheme-panel { border-block-end:1px solid var(--line); padding:20px 0; }
+.training-plans summary { cursor:pointer; line-height:1.7; }
+.training-plans .plan-scheme { padding:16px 0; line-height:1.8; }
+.training-plans .plan-context { display:grid; gap:18px; margin:24px 0; padding:20px; border:1px solid var(--line); }
+.training-plans .plan-issues { color:var(--rust); line-height:1.8; padding-left:24px; }
+.training-plans .academic-form > .academic-actions { margin-top:24px; }

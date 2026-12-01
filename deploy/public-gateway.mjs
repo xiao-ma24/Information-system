@@ -7,7 +7,8 @@ const AUTH = { host: '127.0.0.1', port: 18080 };
 const ROUTES = [
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },
-  { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false }
+  { prefix: '/m08', target: { host: '127.0.0.1', port: 5182 }, spa: false },
+  { prefix: '/m13', target: { host: '127.0.0.1', port: Number(process.env.M13_PORT || 18013) }, indexForPages: true }
 ];
 
 function json(res, status, body) {
@@ -61,9 +62,15 @@ function proxy(req, res, target, upstreamPath, retrySpa = false) {
 
 http.createServer((req, res) => {
   const url = req.url || '/';
+  const pathname = url.split('?')[0];
   for (const route of ROUTES) {
-    if (url === route.prefix || url.startsWith(route.prefix + '/')) {
-      const rest = url.slice(route.prefix.length) || '/';
+    if (pathname === route.prefix || pathname.startsWith(route.prefix + '/')) {
+      const routePath = pathname.slice(route.prefix.length) || '/';
+      if (route.indexForPages && (req.method === 'GET' || req.method === 'HEAD')
+          && !/^\/(api|assets|uploads|files)(\/|$)/.test(routePath) && !routePath.includes('.')) {
+        return proxy(req, res, route.target, '/index.html');
+      }
+      const rest = routePath + url.slice(pathname.length);
       return proxy(req, res, route.target, rest, route.spa);
     }
   }

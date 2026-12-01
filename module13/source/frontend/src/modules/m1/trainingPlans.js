@@ -1,0 +1,16 @@
+import { request } from '../../api/request.js';
+const base = '/api/m1/training-plans';
+export const planStatuses = { DRAFT: '草稿', WAIT_TEACHER: '待导师确认', WAIT_ADMIN: '待管理端备案', RETURNED: '已退回', CONFIRMED: '已备案 · 当前有效', SUPERSEDED: '历史版本', CANCELLED: '已取消' };
+export const planActions = { CREATE: '建立计划版本', SAVE: '保存计划', SUBMIT: '送导师确认', APPROVE: '导师确认通过', TEACHER_RETURN: '导师退回修改', ADMIN_RETURN: '管理端退回修改', CONFIRM: '管理端备案', SUPERSEDED: '替换为新版本', CANCEL: '取消计划' };
+export const degreeLevels = { MASTER: '硕士', DOCTOR: '博士' };
+export const degreeTypes = { ACADEMIC: '学术学位', PROFESSIONAL: '专业学位' };
+export const editablePlan = record => ['DRAFT', 'RETURNED'].includes(record.status);
+export const listPlans = (studentId = '', signal) => request(`${base}?studentId=${encodeURIComponent(studentId)}`, { signal });
+export const planStudents = signal => request(`${base}/students`, { signal });
+export const listSchemes = (studentId = '', signal) => request(`${base}/schemes?studentId=${encodeURIComponent(studentId)}`, { signal });
+export const registerScheme = json => request(`${base}/schemes`, { method: 'POST', json });
+export const savePlanContext = (id, json) => request(`${base}/students/${encodeURIComponent(id)}/context`, { method: 'PUT', json });
+export const getPlan = id => request(`${base}/${encodeURIComponent(id)}`);
+export const createPlan = json => request(base, { method: 'POST', json });
+export const savePlan = (id, json) => request(`${base}/${encodeURIComponent(id)}`, { method: 'PUT', json });
+export const actOnPlan = (id, action, json) => request(`${base}/${encodeURIComponent(id)}/${action}`, { method: 'POST', json });

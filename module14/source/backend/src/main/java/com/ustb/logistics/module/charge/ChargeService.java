@@ -83,14 +83,15 @@ public class ChargeService {
     /** 退费：登记负数流水并把账单置为「已退款(4)」 */
     @Transactional
     public Map<String, Object> refundBill(Long chargeId, Long operatorId) {
-        Map<String, Object> bill = repo.findById(chargeId);
+        Map<String, Object> bill = repo.findByIdForUpdate(chargeId);
         if (bill == null) throw new BizException(404, "账单不存在");
         int status = ((Number) bill.get("charge_status")).intValue();
         if (status == 3 || status == 4) return detail(chargeId);
-        BigDecimal paid = repo.paidSum(chargeId);
+        BigDecimal paid = repo.paidSumForUpdate(chargeId);
         if (paid.signum() > 0) {
-            repo.insertPayment(codeGenerator.next("TK"), chargeId,
-                    longOrNull(bill.get("person_id")), paid.negate(), 1, "REFUND", operatorId);
+            String paymentNo = codeGenerator.next("TK");
+            repo.insertPayment(paymentNo, chargeId,
+                    longOrNull(bill.get("person_id")), paid.negate(), 1, "REFUND-" + paymentNo, operatorId);
         }
         repo.updateChargeStatus(chargeId, 4);
         return detail(chargeId);
@@ -99,14 +100,18 @@ public class ChargeService {
     public Map<String, Object> latestBill(long personId, String item) { return repo.latestBill(personId, item); }
 
     /** 本人扫码支付（演示）：仅账单归属人、仅未缴清，金额取未缴余额 */
+    @Transactional
     public Map<String, Object> payOwnBill(Long chargeId, long personId, Integer payMethod) {
         if (!demoPayment) throw new BizException(403, "模拟支付未启用，请联系财务缴费");
-        Map<String, Object> bill = repo.findOwnedBill(chargeId, personId);
-        if (bill == null) throw new BizException(404, "账单不存在");
+        Map<String, Object> bill = repo.findByIdForUpdate(chargeId);
+        if (bill == null || !Long.valueOf(personId).equals(longOrNull(bill.get("person_id")))) {
+            throw new BizException(404, "账单不存在");
+        }
         int status = ((Number) bill.get("charge_status")).intValue();
         if (status == 3) throw new BizException("账单已作废");
+        if (status == 4) throw new BizException("账单已退款");
         if (status == 2) return detail(chargeId);
-        BigDecimal remain = dec(bill.get("amount")).subtract(repo.paidSum(chargeId));
+        BigDecimal remain = dec(bill.get("amount")).subtract(repo.paidSumForUpdate(chargeId));
         if (remain.signum() <= 0) return detail(chargeId);
         int method = payMethod == null ? 3 : payMethod;
         if (method != 3 && method != 4) throw new BizException("仅支持微信或支付宝");
@@ -278,7 +283,7 @@ public class ChargeService {
     @Transactional
     public Map<String, Object> registerPayment(Long chargeId, Long payerId, BigDecimal paidAmount,
                                                Integer payMethod, String transactionNo, Long operatorId) {
-        Map<String, Object> bill = repo.findById(chargeId);
+        Map<String, Object> bill = repo.findByIdForUpdate(chargeId);
         if (bill == null) {
             throw new BizException(404, "收费单不存在：" + chargeId);
         }
@@ -286,11 +291,14 @@ public class ChargeService {
         if (status == 3) {
             throw new BizException("该账单已作废，不能缴费");
         }
+        if (status == 4) {
+            throw new BizException("该账单已退款，不能缴费");
+        }
         if (paidAmount == null || paidAmount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new BizException("缴费金额必须大于 0");
         }
         BigDecimal receivable = dec(bill.get("amount"));
-        BigDecimal paid = repo.paidSum(chargeId);
+        BigDecimal paid = repo.paidSumForUpdate(chargeId);
         BigDecimal remain = receivable.subtract(paid);
         if (paidAmount.compareTo(remain) > 0) {
             throw new BizException("缴费金额超过未缴金额（未缴 " + remain.toPlainString() + " 元）");
@@ -320,11 +328,11 @@ public class ChargeService {
 
     @Transactional
     public Map<String, Object> voidBill(Long chargeId, String reason) {
-        Map<String, Object> bill = repo.findById(chargeId);
+        Map<String, Object> bill = repo.findByIdForUpdate(chargeId);
         if (bill == null) {
             throw new BizException(404, "收费单不存在：" + chargeId);
         }
-        if (repo.paidSum(chargeId).compareTo(BigDecimal.ZERO) > 0) {
+        if (repo.paidSumForUpdate(chargeId).compareTo(BigDecimal.ZERO) > 0) {
             throw new BizException("该账单已有缴费记录，不能作废");
         }
         repo.voidBill(chargeId);

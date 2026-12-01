@@ -114,11 +114,15 @@ async function pay(row) {
 async function onExit(row) {
   busy.value = true
   try {
-    await parkingApi.exit(row.parking_id)
-    ElMessage.success('已离校')
+    const done = await parkingApi.exit(row.parking_id)
+    const paid = Number(done?.paidAmount ?? 0)
+    ElMessage.success(paid > 0 ? `已离校，出口模拟缴费 ${money(paid)} 元` : '已离校')
+    await reload()
   } catch (e) {
     await reload()
-    const unpaid = data.value.bills.find(b => b.source_type === 'PARK_ENTRY' && [0, 1].includes(b.charge_status))
+    const unpaid = e.status === 409 && data.value.demoPaymentEnabled && data.value.bills.find(
+      b => b.source_type === 'PARK_ENTRY' && String(b.source_id) === String(row.parking_id) && [0, 1].includes(b.charge_status)
+    )
     if (unpaid) { payBill.value = unpaid; payVisible.value = true }
     else ElMessage.error(e.message)
   } finally { busy.value = false }

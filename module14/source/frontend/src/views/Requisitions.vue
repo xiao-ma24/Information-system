@@ -247,12 +247,10 @@ const total = ref(0)
 const departments = ref([])
 const persons = ref([])
 const staff = ref([])
-/** 可做"单位负责人审批"的人：计划管理科、人力资源中心，或岗位含主任/科长/处长 */
+/** 可做"单位负责人审批"的人：与后端 canApproveRequisition 完全一致 —— 岗位含 主任/科长/处长，且不是财务室 */
 const approverOptions = computed(() =>
   staff.value.filter(
-    (p) =>
-      ['计划管理科', '人力资源中心'].includes(p.department) ||
-      /主任|科长|处长/.test(p.position || '')
+    (p) => /主任|科长|处长/.test(p.position || '') && !(p.department || '').includes('财务室')
   )
 )
 /** 计划核对：计划管理科 */
@@ -476,7 +474,12 @@ onMounted(async () => {
     ])
     departments.value = ds || []
     persons.value = ps || []
-    staff.value = (ps || []).filter((p) => p.person_category === '后勤员工')
+    // 核对人 / 审批人候选必须包含「部门管理员」：
+    // 财务室只1个负责人（其余是会计）、计划管理科只1个科长，若只取后勤员工，
+    // 默认的当前用户（负责人/科长）不在选项里，下拉会显示成裸的 person_id
+    staff.value = (ps || []).filter(
+      (p) => p.person_category === '后勤员工' || p.person_category === '部门管理员'
+    )
     consumables.value = cs || []
   } catch (e) {
     ElMessage.error(e.message)

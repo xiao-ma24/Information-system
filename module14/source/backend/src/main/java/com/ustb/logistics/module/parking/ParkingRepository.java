@@ -19,7 +19,10 @@ public class ParkingRepository {
     }
 
     public List<Map<String, Object>> permits(Long owner) {
-        return jdbc.queryForList("SELECT * FROM lg_parking_permit WHERE owner_person_id = ? ORDER BY permit_id DESC", owner);
+        // status=2 是已作废（如临时车证过期后办了包年），老师端不再展示，避免同一车牌出现两行
+        return jdbc.queryForList(
+                "SELECT * FROM lg_parking_permit WHERE owner_person_id = ? AND status <> 2 ORDER BY permit_id DESC",
+                owner);
     }
 
     public Map<String, Object> permit(Long id) {
@@ -28,6 +31,16 @@ public class ParkingRepository {
 
     public List<Map<String, Object>> platePermits(String plate) {
         return jdbc.queryForList("SELECT * FROM lg_parking_permit WHERE plate_no = ?", plate);
+    }
+
+    /**
+     * 该车牌是否已是单位车辆（校车 / 公务车）。
+     * lg_vehicle 是车辆台账，lg_parking_permit 是教职工个人车证，两边车牌不允许重号。
+     */
+    public boolean isUnitVehicle(String plate) {
+        Integer n = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM lg_vehicle WHERE plate_no = ?", Integer.class, plate);
+        return n != null && n > 0;
     }
 
     /** 老师提交包年申请：生成一条待办理（status=0）的通行证 */

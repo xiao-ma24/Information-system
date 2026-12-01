@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Service
@@ -72,6 +73,8 @@ public class ParkingService {
         String plate = value == null ? "" : value.trim().toUpperCase(java.util.Locale.ROOT);
         if (!plate.matches("[\\p{IsHan}][A-Z][A-Z0-9]{5,6}")) throw new BizException("请输入有效的普通或新能源车牌号");
         repo.lockRegistry();
+        // 校车 / 公务车的车牌不能登记成教职工个人车辆，否则同一辆车有两个身份
+        if (repo.isUnitVehicle(plate)) throw new BizException(409, "该车牌是校车或公务车，不能登记为个人车辆");
         var existing = repo.platePermits(plate);
         for (var permit : existing) {
             if (permit.get("owner_person_id") == null || !me.equals(number(permit.get("owner_person_id"))))
@@ -116,7 +119,8 @@ public class ParkingService {
         return repo.record(recordId);
     }
 
-    @Transactional
+    /** 等待实际缴费时保留新账单，模拟结算失败则回滚全部写入。 */
+    @Transactional(noRollbackFor = PaymentRequiredException.class)
     public Map<String, Object> exit(Long me, Long id) {
         repo.lockRegistry();
         var record = repo.record(id);
@@ -147,8 +151,24 @@ public class ParkingService {
             repo.exit(id);
             return repo.record(id);
         }
-        bill(me, "校内停车计时", amount, "停车 " + hoursOf(record) + " 小时", "PARK_ENTRY", id, plate);
-        throw new BizException(409, "已生成停车费 " + amount.toPlainString() + " 元，请缴费后再点一次离场");
+        var created = bill(me, "校内停车计时", amount, "停车 " + hoursOf(record) + " 小时",
+                "PARK_ENTRY", id, plate);
+        if (!demoPayment) {
+            throw new PaymentRequiredException("已生成停车费 " + amount.toPlainString() + " 元，请缴费后再点一次离场");
+        }
+        Long billId = number(created.get("charge_id"));
+        chargeService.registerPayment(billId, me, amount, 5, "GATE-" + codes.next("PK"), me);
+        repo.release(id);
+        repo.exit(id);
+        var settled = new LinkedHashMap<>(repo.record(id));
+        settled.put("paidAmount", amount);
+        return settled;
+    }
+
+    private static final class PaymentRequiredException extends BizException {
+        private PaymentRequiredException(String message) {
+            super(409, message);
+        }
     }
 
     /** 按时计费：超过免费时长按小时向上取整，最少 1 小时，24 小时封顶 */
@@ -182,14 +202,15 @@ public class ParkingService {
     public Map<String, Object> pay(Long me, Long id) {
         if (!demoPayment) throw new BizException(403, "模拟缴费未启用，请联系财务登记缴费");
         repo.lockRegistry();
-        var bill = charges.findById(id);
+        var bill = charges.findByIdForUpdate(id);
         if (bill == null) throw new BizException(404, "账单不存在");
         if (!me.equals(number(bill.get("person_id"))) || !List.of("PARK_ANNUAL", "PARK_ENTRY").contains(bill.get("source_type")))
             throw new BizException(403, "只能缴纳本人的校内停车账单");
         int status = ((Number) bill.get("charge_status")).intValue();
         if (status == 3) throw new BizException("账单已作废");
+        if (status == 4) throw new BizException("账单已退款");
         if (status == 2) return chargeService.detail(id);
-        BigDecimal remain = new BigDecimal(bill.get("amount").toString()).subtract(charges.paidSum(id));
+        BigDecimal remain = new BigDecimal(bill.get("amount").toString()).subtract(charges.paidSumForUpdate(id));
         // Demo ledger entry only; never represents a real bank or wallet charge.
         var result = chargeService.registerPayment(id, me, remain, 5, "DEMO-" + codes.next("PK"), me);
         return result;

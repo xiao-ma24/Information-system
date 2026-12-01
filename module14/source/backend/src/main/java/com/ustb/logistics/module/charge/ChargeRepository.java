@@ -80,6 +80,12 @@ public class ChargeRepository {
         return list.isEmpty() ? null : list.get(0);
     }
 
+    public Map<String, Object> findByIdForUpdate(Long id) {
+        List<Map<String, Object>> rows = jdbc.queryForList(
+                "SELECT * FROM lg_charge_bill WHERE charge_id = ? FOR UPDATE", id);
+        return rows.isEmpty() ? null : rows.get(0);
+    }
+
     public Map<String, Object> findOwnedBill(Long id, long personId) {
         List<Map<String, Object>> rows = jdbc.queryForList(
                 BASE_SELECT + " WHERE b.charge_id = ? AND b.person_id = ?", id, personId);
@@ -293,6 +299,14 @@ public class ChargeRepository {
                  WHERE charge_id = ? AND payment_status = 1
                 """, BigDecimal.class, chargeId);
         return v == null ? BigDecimal.ZERO : v;
+    }
+
+    public BigDecimal paidSumForUpdate(Long chargeId) {
+        return jdbc.queryForList("""
+                SELECT paid_amount FROM lg_payment_bill
+                 WHERE charge_id = ? AND payment_status = 1
+                 FOR UPDATE
+                """, BigDecimal.class, chargeId).stream().reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     public void voidBill(Long chargeId) {

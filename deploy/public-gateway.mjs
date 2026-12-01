@@ -5,6 +5,7 @@ const PORT = Number(process.env.PORT || 8090);
 
 const AUTH = { host: '127.0.0.1', port: 18080 };
 const ROUTES = [
+  { prefix: '/m11', target: { host: '127.0.0.1', port: Number(process.env.M11_PORT || 18011) }, indexForPages: true },
   { prefix: '/m02', target: { host: '127.0.0.1', port: Number(process.env.M02_PORT || 18002) }, spa: true },
   { prefix: '/m03', target: { host: '127.0.0.1', port: 18003 }, spa: true },
   { prefix: '/m04', target: { host: '127.0.0.1', port: 18004 }, spa: false },

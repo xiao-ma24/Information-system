@@ -32,6 +32,7 @@ case "$module" in
     ;;
   m09) target="$base/module9/backend/target" ;;
   m10) target="$base/module10/source/backend/target" ;;
+  m11) target="$base/module11/source/backend/target" ;;
   m13)
     target="$base/module13/source/backend/target"
     java_bin=${M13_JAVA_BIN:-$java_bin}

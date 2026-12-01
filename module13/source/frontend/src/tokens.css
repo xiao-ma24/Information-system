@@ -1,0 +1,20 @@
+:root {
+  color-scheme: light;
+  --white: oklch(1 0 0);
+  --background: oklch(0.977 0.005 245);
+  --ink: oklch(0.28 0.035 245);
+  --muted: oklch(0.47 0.03 245);
+  --blue: oklch(0.44 0.115 245);
+  --blue-deep: oklch(0.34 0.085 245);
+  --blue-soft: oklch(0.945 0.022 245);
+  --blue-wash: oklch(0.973 0.01 245);
+  --blue-line: oklch(0.89 0.029 245);
+  --rust: oklch(0.49 0.13 35);
+  --rust-soft: oklch(0.977 0.009 35);
+  --rust-line: oklch(0.88 0.035 35);
+  --line: oklch(0.91 0.011 245);
+  --line-strong: oklch(0.83 0.018 245);
+  --focus: oklch(0.55 0.15 245);
+  --z-content: 1;
+  --z-skip: 10;
+}

@@ -1,0 +1,16 @@
+server:
+  port: ${PORT:18013}
+  address: ${M13_BIND_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      cookie:
+        name: M13_SESSION
+        path: /m13
+
+campus:
+  auth:
+    service-url: ${AUTH_SERVICE_URL:http://127.0.0.1:18080}
+    internal-secret: ${AUTH_INTERNAL_SECRET:}
+    cache-ttl: 0s
+    exclude-prefixes:
+      - /api/health

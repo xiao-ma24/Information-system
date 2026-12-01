@@ -11,7 +11,7 @@ const MODULES = [
   { no: '10', name: '科研管理', desc: '项目申报、立项与经费', url: '/m10/' },
   { no: '11', name: '图书馆管理', desc: '借阅、逾期与罚款' },
   { no: '12', name: '校医院管理', desc: '挂号、就诊与收费' },
-  { no: '13', name: '研究生管理', desc: '培养、答辩与学位' },
+  { no: '13', name: '研究生管理', desc: '培养、学位、奖助与招生', url: '/m13/', status: '检测中' },
   { no: '14', name: '后勤管理', desc: '报修、住宿、通勤与后勤业务', url: '/m14/' },
   { no: '15', name: '对外交流管理', desc: '交流项目与学生派出', url: '/modules/m15/' }
 ];
@@ -20,7 +20,8 @@ const ROLE_LABELS = {
   STUDENT: '学生',
   TEACHER: '教师',
   COUNSELOR: '辅导员',
-  STAFF: '教职工'
+  STAFF: '教职工',
+  M13_ADMIN: '研究生院管理员'
 };
 
 init();
@@ -68,18 +69,40 @@ async function init() {
     // 09 尚未启动时继续显示门户。
   }
   render();
+  void checkResearchService();
+}
+
+async function checkResearchService() {
+  const module = MODULES.find(entry => entry.no === '13');
+  let ready = false;
+  try {
+    const response = await fetch('/m13/api/health', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(3000),
+    });
+    const health = response.ok ? await response.json() : null;
+    ready = health?.code === 'OK' && health?.data?.status === 'UP';
+  } catch {
+    // The configured module can start independently of the portal.
+  }
+  module.status = ready ? '可用' : '服务待启动';
+  const card = document.querySelector('[data-module="13"]');
+  card.classList.toggle('ready', ready);
+  card.querySelector('.state').textContent = module.status;
 }
 
 function render() {
   const grid = document.querySelector('#modules');
   grid.innerHTML = '';
   for (const module of MODULES) {
-    const ready = Boolean(module.url);
+    const ready = module.status ? module.status === '可用' : Boolean(module.url);
     const card = document.createElement('button');
     card.type = 'button';
+    card.dataset.module = module.no;
     card.className = ready ? 'card ready' : 'card';
     card.innerHTML = `
-      <span class="state">${ready ? '可用' : '待接入'}</span>
+      <span class="state">${module.status || (ready ? '可用' : '待接入')}</span>
       <span class="no">${module.no}</span>
       <h2>${module.name}</h2>
       <p>${module.desc}</p>`;
@@ -89,6 +112,10 @@ function render() {
 }
 
 function openModule(module) {
+  if (module.status && module.status !== '可用') {
+    showToast(`${module.no} ${module.name} · ${module.status}`);
+    return;
+  }
   if (module.url) {
     location.assign(module.url);
     return;

@@ -3,6 +3,7 @@ set -euo pipefail
 
 base=${CAMPUS_SOURCE_ROOT:-/srv/campus/releases/167079a/source}
 node=/opt/campus-node/bin/node
+java_bin=/usr/bin/java
 module=$1
 cd "/srv/campus/data/$module"
 args=()
@@ -23,6 +24,11 @@ case "$module" in
     ;;
   m09) target="$base/module9/backend/target" ;;
   m10) target="$base/module10/source/backend/target" ;;
+  m13)
+    target="$base/module13/source/backend/target"
+    java_bin=${M13_JAVA_BIN:-$java_bin}
+    args+=(--spring.profiles.active=campus)
+    ;;
   m14) target="$base/module14/source/backend/target" ;;
   m15) target="$base/modules/m15/backend/target" ;;
   m08-0[0-5])
@@ -40,5 +46,5 @@ if (( ${#jars[@]} != 1 )); then
   printf 'Expected a single runnable JAR under %s\n' "$target" >&2
   exit 1
 fi
-exec /usr/bin/java -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xms48m -Xmx256m -Duser.timezone=Asia/Shanghai \
+exec "$java_bin" -XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xms48m -Xmx256m -Duser.timezone=Asia/Shanghai \
   -jar "${jars[0]}" --server.address=127.0.0.1 "${args[@]}"

@@ -88,7 +88,10 @@ public class AccountSessionRefreshFilter extends OncePerRequestFilter {
             case ADMIN -> "M13_ADMIN";
         };
         String businessId = campusUser.businessId();
-        return account.username().equals(campusUser.userId()) && roleCode.equals(campusUser.role())
+        // The central directory uses STAFF for employees; this module holds their specific role.
+        boolean roleMatches = roleCode.equals(campusUser.role())
+                || ("STAFF".equals(campusUser.role()) && !"STUDENT".equals(roleCode));
+        return account.username().equals(campusUser.userId()) && roleMatches
                 && (businessId == null || businessId.isBlank() || businessId.equals(account.user().businessId()));
     }
 

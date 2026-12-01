@@ -1,4 +1,4 @@
-// The campus authentication service is the only source of login state.
+// Resolve module permissions from the verified campus session.
 let user = null
 
 const STAFF_ROLES = {
@@ -26,7 +26,7 @@ function mapCampusUser(campus) {
 export function currentUser() { return user }
 
 export async function loadUser() {
-  const response = await fetch('/api/auth/me', { credentials: 'same-origin' })
+  const response = await fetch('/api/m15/v1/me', { credentials: 'same-origin' })
   if (!response.ok) { user = null; return null }
   user = mapCampusUser(await response.json())
   return user

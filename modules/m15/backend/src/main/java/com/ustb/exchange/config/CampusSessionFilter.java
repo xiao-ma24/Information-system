@@ -2,6 +2,7 @@ package com.ustb.exchange.config;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -17,6 +18,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Verify the campus session before a module API request reaches business code. */
 @Component
@@ -27,13 +30,16 @@ public class CampusSessionFilter extends OncePerRequestFilter {
     private final ObjectMapper json;
     private final URI verifyUrl;
     private final String secret;
+    private final Map<String, String> roleMap;
 
     public CampusSessionFilter(ObjectMapper json,
             @Value("${campus.auth.verify-url:http://127.0.0.1:18080/api/auth/internal/verify}") String url,
-            @Value("${campus.auth.internal-secret:}") String secret) {
+            @Value("${campus.auth.internal-secret:}") String secret,
+            @Value("${campus.auth.role-map:}") String roleMap) {
         this.json = json;
         this.verifyUrl = URI.create(url);
         this.secret = secret;
+        this.roleMap = parseRoleMap(roleMap);
     }
 
     @Override
@@ -64,14 +70,26 @@ public class CampusSessionFilter extends OncePerRequestFilter {
             HttpResponse<String> result = client.send(verify, HttpResponse.BodyHandlers.ofString());
             if (result.statusCode() != 200) { res.sendError(401, "Campus session invalid"); return; }
             JsonNode identity = json.readTree(result.body());
-            if (!MODULE_ROLES.contains(identity.path("role").asText())) {
+            if (!(identity instanceof ObjectNode original)) {
+                res.sendError(503, "Campus auth response invalid"); return;
+            }
+            ObjectNode moduleIdentity = original.deepCopy();
+            String campusRole = original.path("role").asText();
+            if ("STAFF".equals(campusRole)) {
+                String businessId = original.path("business_id").asText();
+                String assignedRole = roleMap.getOrDefault(businessId,
+                        roleMap.get(original.path("user_id").asText()));
+                if (assignedRole != null) moduleIdentity.put("role", assignedRole);
+            }
+            String role = moduleIdentity.path("role").asText();
+            if (!MODULE_ROLES.contains(role)) {
                 res.sendError(403, "Module role required"); return;
             }
             String requiredRole = writeRole(req.getMethod(), req.getRequestURI());
-            if (requiredRole != null && !requiredRole.equals(identity.path("role").asText())) {
+            if (requiredRole != null && !requiredRole.equals(role)) {
                 res.sendError(403, "Operation role required"); return;
             }
-            req.setAttribute("campus.identity", identity);
+            req.setAttribute("campus.identity", moduleIdentity);
             chain.doFilter(req, res);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -79,6 +97,24 @@ public class CampusSessionFilter extends OncePerRequestFilter {
         } catch (Exception e) {
             res.sendError(503, "Campus auth unavailable");
         }
+    }
+
+    private static Map<String, String> parseRoleMap(String raw) {
+        Map<String, String> map = new HashMap<>();
+        for (String entry : raw.split(",")) {
+            if (entry.isBlank()) continue;
+            int separator = entry.indexOf('=');
+            if (separator <= 0 || separator == entry.length() - 1) {
+                throw new IllegalArgumentException("Invalid M15 role assignment");
+            }
+            String account = entry.substring(0, separator).trim();
+            String role = entry.substring(separator + 1).trim();
+            if (account.isBlank() || !MODULE_ROLES.contains(role) || "STUDENT".equals(role)
+                    || map.putIfAbsent(account, role) != null) {
+                throw new IllegalArgumentException("Invalid M15 role assignment");
+            }
+        }
+        return Map.copyOf(map);
     }
 
     private static String writeRole(String method, String path) {

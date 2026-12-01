@@ -53,9 +53,15 @@ H2 模式会自动建表并写入三个演示账号（`stu01` / `teacher01` / `s
 
 ## 分组接入
 
+- [DBA 接入交接](docs/DBA接入交接.md)记录新版分支、实际验收结果、部署步骤和排查经验。
+
 - [分组接入手册](docs/分组接入手册.md)：接入套路、高发问题、验收标准
-- 已接入模块仓库：
-  - [module3](https://github.com/xiao-ma24/module3)：03 组选课及成绩
-  - [module4](https://github.com/xiao-ma24/module4)：04 组师资管理
-  - [module8](https://github.com/xiao-ma24/module8)：08 组物资管理
-  - `modules/m15/`：15 组对外交流管理（源码已导入，统一登录与部署联调中）
+- [身份验证接入设计](docs/身份验证接入设计.md)：认证/授权/数据范围怎么分、三种接入模式、故障排查
+- 仓库内的业务模块：
+  - [module3](module3/) 为 03 组选课及成绩
+  - [module4](module4/) 为 04 组师资管理
+  - [module7](module7/) 为 07 组固定资产管理
+  - [module8](module8/) 为 08 组物资管理，保留已提交的集成版
+  - [module9](module9/) 为 09 组实验室管理
+  - [module14](module14/) 为 14 组后勤管理
+  - [modules/m15](modules/m15/) 为 15 组对外交流管理（统一登录与部署联调中）

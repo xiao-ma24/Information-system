@@ -1,0 +1,19 @@
+{
+  "name": "faculty-management-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {"node": ">=22.12.0"},
+  "scripts": {"dev": "vite", "build": "vite build"},
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "lucide-vue-next": "0.468.0",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.3.8"
+  }
+}
+

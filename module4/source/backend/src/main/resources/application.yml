@@ -1,0 +1,44 @@
+server:
+  address: 127.0.0.1
+  port: ${FACULTY_PORT:${PORT:18080}}
+  forward-headers-strategy: native
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        name: FACULTY_SESSION
+        http-only: true
+        secure: ${FACULTY_SECURE_COOKIE:false}
+        same-site: lax
+  error:
+    include-message: never
+spring:
+  application:
+    name: faculty-management
+  datasource:
+    url: ${FACULTY_DB_URL:${DB_URL:}}
+    username: ${FACULTY_DB_USER:${DB_USER:}}
+    password: ${FACULTY_DB_PASSWORD:${DB_PASSWORD:}}
+    hikari:
+      maximum-pool-size: ${FACULTY_DB_POOL_SIZE:3}
+      minimum-idle: ${FACULTY_DB_MIN_IDLE:1}
+  flyway:
+    encoding: UTF-8
+  jackson:
+    time-zone: Asia/Shanghai
+    deserialization:
+      fail-on-unknown-properties: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+faculty:
+  storage: ${FACULTY_STORAGE:./attachments}
+  identity-key: ${FACULTY_IDENTITY_KEY}
+  lookup-key: ${FACULTY_LOOKUP_KEY}
+  demo-password: ${FACULTY_DEMO_PASSWORD:}
+  seed-enabled: ${FACULTY_SEED_ENABLED:true}
+  jobs-enabled: ${FACULTY_JOBS_ENABLED:true}
+  publication-minutes: ${FACULTY_PUBLICATION_MINUTES:0}
+

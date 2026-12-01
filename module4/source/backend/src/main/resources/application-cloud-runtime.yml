@@ -1,0 +1,28 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:${FACULTY_PORT:18080}}
+spring:
+  datasource:
+    url: ${FACULTY_RUNTIME_DB_URL}
+    username: ${FACULTY_RUNTIME_DB_USER}
+    password: ${FACULTY_RUNTIME_DB_PASSWORD}
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+faculty:
+  seed-enabled: false
+  course-data: false
+  verify-schema: true
+  expected-schema: faculty_runtime
+  storage: ${FACULTY_STORAGE}
+  jobs-enabled: ${FACULTY_JOBS_ENABLED:false}
+  finance-payroll:
+    enabled: ${FACULTY_FINANCE_PAYROLL_ENABLED:${FACULTY_CLOUD_SYNC_ENABLED:true}}
+  cloud:
+    enabled: ${FACULTY_CLOUD_SYNC_ENABLED:true}
+    url: ${FACULTY_SOURCE_DB_URL:}
+    username: ${FACULTY_SOURCE_DB_USER:}
+    password: ${FACULTY_SOURCE_DB_PASSWORD:}
+    interval-ms: ${FACULTY_CLOUD_SYNC_INTERVAL_MS:300000}

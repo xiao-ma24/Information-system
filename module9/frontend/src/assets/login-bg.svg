@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="saas-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#0D9488" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+    <radialGradient id="teal-glow-tl" cx="20%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#14B8A6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="sky-glow-br" cx="82%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#FAFAFA" />
+  <rect width="100%" height="100%" fill="url(#teal-glow-tl)" />
+  <rect width="100%" height="100%" fill="url(#sky-glow-br)" />
+  <rect width="100%" height="100%" fill="url(#saas-grid)" />
+
+  <g stroke="#0D9488" stroke-opacity="0.12" stroke-width="1.2" fill="none">
+    <circle cx="220" cy="210" r="110" />
+    <circle cx="220" cy="210" r="165" stroke-dasharray="4 6" />
+    <circle cx="1220" cy="690" r="130" />
+    <circle cx="1220" cy="690" r="190" stroke-dasharray="4 6" />
+    <path d="M 160 660 Q 320 560 480 640 T 800 600" stroke-opacity="0.08" />
+    <path d="M 880 220 Q 1040 140 1200 230 T 1380 190" stroke-opacity="0.08" />
+  </g>
+
+  <g fill="#0D9488" fill-opacity="0.22">
+    <circle cx="220" cy="210" r="4" />
+    <circle cx="480" cy="640" r="3.5" />
+    <circle cx="1040" cy="185" r="3.5" />
+    <circle cx="1220" cy="690" r="4" />
+  </g>
+</svg>

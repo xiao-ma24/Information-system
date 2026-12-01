@@ -1,0 +1,91 @@
+:root {
+  --lg-bg: #f5f7fa;
+  --lg-aside-bg: #1f2d3d;
+  --lg-aside-active: #409eff;
+  --lg-card-radius: 8px;
+  --lg-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--lg-bg);
+  color: #303133;
+  font-size: 14px;
+}
+
+/* 页面统一留白 */
+.page {
+  padding: 16px;
+}
+
+/* 卡片风格统一 */
+.panel {
+  background: #fff;
+  border-radius: var(--lg-card-radius);
+  box-shadow: var(--lg-shadow);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 筛选区 */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.filter-bar .el-input,
+.filter-bar .el-select {
+  width: 180px;
+}
+
+.filter-bar .spacer {
+  flex: 1;
+}
+
+/* 表格上方工具条 */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* 数字强调 */
+.num-strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: #909399;
+}
+
+/* 让表格里的状态标签不被挤压 */
+.el-table .cell {
+  line-height: 1.6;
+}

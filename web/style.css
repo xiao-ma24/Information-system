@@ -286,6 +286,32 @@
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guest-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 33.333%;
+  min-height: 50px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.guest-button:hover {
+  background: var(--accent);
+  color: var(--surface);
 }
 
 .login-footer {
@@ -335,6 +361,7 @@
   .login-feedback { margin-block: 6px; }
   .submit { min-height: 46px; }
   .form-foot { margin-top: 13px; padding-top: 9px; }
+  .guest-button { min-height: 46px; }
   .login-photo-caption { padding-inline: 18px; }
   .login-footer { font-size: 12px; }
 }

@@ -62,6 +62,12 @@ node deploy/public-gateway.mjs
 
 打开 `http://127.0.0.1:8090/`，统一登录后点击「后勤管理」。M14 通过 `CAMPUS_SESSION` 核验会话，退出时调用主站的退出接口。网关与各组的同源部署约定见 [统一入口部署](../docs/统一入口部署.md)。
 
+## 演示扫码支付
+
+在课程演示实例中，为 M14 服务设置 `PARKING_DEMO_PAYMENT=true` 后重启。也可以把 [演示支付配置](config/demo-payment.properties) 合入后端进程工作目录下的 `config/application.properties`，再重启服务。使用仓库的启动脚本时，M14 的工作目录为 `/srv/campus/data/m14`。
+
+通过校园门户进入「我的账单」，用演示账单验证模拟扫码支付。成功提交会更新对应账单的缴费状态，并登记模拟支付流水。恢复默认关闭时，移除启用配置并重启 M14。
+
 ## 单独开发
 
 后端使用 `standalone` Spring profile 和同一套 M14 数据库配置，默认监听端口 `8081`。前端通过 Vite 开发代理调用后端。

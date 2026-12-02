@@ -1,19 +1,21 @@
+import { bindTabSession, forgetTabSession, tabSessionHeaders } from './campus-session.js';
+
 const MODULES = [
-  { no: '01', name: '学籍管理', desc: '学生学籍、行政班与学籍异动' },
+  { no: '01', name: '学籍管理', desc: '学生学籍、行政班与学籍异动', url: '/m01/' },
   { no: '02', name: '专业设置及排课', desc: '专业、课程目录与教学班安排', url: '/m02/' },
-  { no: '03', name: '选课及成绩管理', desc: '选课、退选与成绩发布', url: 'http://127.0.0.1:18003/' },
-  { no: '04', name: '师资管理', desc: '教职工信息与岗位变动' },
-  { no: '05', name: '财务管理', desc: '缴费、报销、预算与工资条', url: '/m05/', status: '检测中' },
-  { no: '06', name: '社团管理', desc: '社团、活动与公益工时' },
-  { no: '07', name: '固定资产管理', desc: '楼宇、房间与设备台账' },
-  { no: '08', name: '物资管理', desc: '物资目录、出入库与库存' },
-  { no: '09', name: '实验室管理', desc: '实验室状态、容量与预约' },
-  { no: '10', name: '科研管理', desc: '项目申报、立项与经费' },
+  { no: '03', name: '选课及成绩管理', desc: '选课、退选与成绩发布', url: '/m03/' },
+  { no: '04', name: '师资管理', desc: '教职工信息与岗位变动', url: '/m04/' },
+  { no: '05', name: '财务管理', desc: '缴费、报销、预算与工资条', url: '/m05/' },
+  { no: '06', name: '社团管理', desc: '社团、活动与公益工时', url: '/m06/' },
+  { no: '07', name: '固定资产管理', desc: '楼宇、房间与设备台账', url: '/m07/' },
+  { no: '08', name: '物资管理', desc: '物资目录、出入库与库存', url: '/m08/' },
+  { no: '09', name: '实验室管理', desc: '实验室状态、容量与预约', url: '/m09/' },
+  { no: '10', name: '科研管理', desc: '项目申报、立项与经费', url: '/m10/' },
   { no: '11', name: '图书馆管理', desc: '借阅、逾期与罚款', url: '/m11/' },
-  { no: '12', name: '校医院管理', desc: '挂号、就诊与收费', url: '/m12/', status: '检测中' },
-  { no: '13', name: '研究生管理', desc: '培养、学位、奖助与招生', url: '/m13/', status: '检测中' },
+  { no: '12', name: '校医院管理', desc: '挂号、就诊与收费', url: '/m12/' },
+  { no: '13', name: '研究生管理', desc: '培养、学位、奖助与招生', url: '/m13/' },
   { no: '14', name: '后勤管理', desc: '报修、住宿、通勤与后勤业务', url: '/m14/' },
-  { no: '15', name: '对外交流管理', desc: '交流项目与学生派出' }
+  { no: '15', name: '对外交流管理', desc: '交流项目与学生派出', url: '/modules/m15/' }
 ];
 
 const ROLE_LABELS = {
@@ -29,8 +31,12 @@ init();
 async function init() {
   let user;
   try {
-    const response = await fetch('/api/auth/me', { credentials: 'same-origin' });
+    await bindTabSession();
+    const response = await fetch('/api/auth/me', {
+      credentials: 'same-origin', headers: tabSessionHeaders(), cache: 'no-store',
+    });
     if (response.status === 401) {
+      forgetTabSession();
       location.assign('/');
       return;
     }
@@ -48,47 +54,32 @@ async function init() {
   document.querySelector('#user-id').textContent = user.business_id || user.user_id;
 
   document.querySelector('#logout').addEventListener('click', async () => {
-    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
-    location.assign('/');
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST', credentials: 'same-origin', headers: tabSessionHeaders(),
+      });
+      if (!response.ok && response.status !== 401) throw new Error('logout failed');
+      forgetTabSession();
+      location.assign('/');
+    } catch {
+      showToast('退出失败，请重试。');
+    }
   });
 
   render();
-  void checkModuleService('05', health => health?.status === 'UP');
-  void checkModuleService('12', health => health?.status === 'UP');
-  void checkModuleService('13', health => health?.code === 'OK' && health?.data?.status === 'UP');
-}
-
-async function checkModuleService(no, isUp) {
-  const module = MODULES.find(entry => entry.no === no);
-  let ready = false;
-  try {
-    const response = await fetch(`${module.url}api/health`, {
-      credentials: 'same-origin',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(3000),
-    });
-    const health = response.ok ? await response.json() : null;
-    ready = isUp(health);
-  } catch {
-    // The configured module can start independently of the portal.
-  }
-  module.status = ready ? '可用' : '服务待启动';
-  const card = document.querySelector(`[data-module="${no}"]`);
-  card.classList.toggle('ready', ready);
-  card.querySelector('.state').textContent = module.status;
 }
 
 function render() {
   const grid = document.querySelector('#modules');
   grid.innerHTML = '';
   for (const module of MODULES) {
-    const ready = module.status ? module.status === '可用' : Boolean(module.url);
+    const ready = Boolean(module.url);
     const card = document.createElement('button');
     card.type = 'button';
     card.dataset.module = module.no;
     card.className = ready ? 'card ready' : 'card';
     card.innerHTML = `
-      <span class="state">${module.status || (ready ? '可用' : '待接入')}</span>
+      <span class="state">${ready ? '已接入' : '待接入'}</span>
       <span class="no">${module.no}</span>
       <h2>${module.name}</h2>
       <p>${module.desc}</p>`;
@@ -98,15 +89,11 @@ function render() {
 }
 
 function openModule(module) {
-  if (module.status && module.status !== '可用') {
-    showToast(`${module.no} ${module.name} · ${module.status}`);
+  if (!module.url) {
+    showToast(`${module.no} ${module.name} 尚未接入，联调后开放`);
     return;
   }
-  if (module.url) {
-    location.assign(module.url);
-    return;
-  }
-  showToast(`${module.no} ${module.name} 尚未接入，联调后开放`);
+  location.assign(module.url);
 }
 
 let toastTimer;

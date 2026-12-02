@@ -68,7 +68,7 @@
     </div>
 
     <!-- 正文预览 -->
-    <el-dialog v-model="detailVisible" :title="current?.title" width="760px" top="6vh">
+    <el-dialog v-model="detailVisible" :title="current?.title" width="760px" top="6vh" @closed="clearPreview">
       <el-descriptions v-if="current" :column="2" border size="small" class="meta">
         <el-descriptions-item label="类型">{{ current.notice_type }}</el-descriptions-item>
         <el-descriptions-item label="状态">
@@ -82,16 +82,17 @@
 
       <div class="viewer">
         <template v-if="current?.file_path">
-          <el-alert v-if="textError" :title="textError" type="error" show-icon :closable="false" />
+          <el-alert v-if="textError || previewError" :title="textError || previewError" type="error" show-icon :closable="false" />
           <template v-else-if="isText(current.file_type)">
             <pre v-if="textBody !== null" class="notice-text">{{ textBody }}</pre>
             <div v-else class="notice-text muted">正文加载中…</div>
           </template>
-          <img v-else-if="isImage(current.file_type)" :src="attachmentUrl(current.file_path)" class="evidence" alt="正文" />
-          <iframe v-else-if="isInlineAttachment(current.file_type)" :src="attachmentUrl(current.file_path)" class="frame" title="正文" />
+          <img v-else-if="isImage(current.file_type) && previewUrl" :src="previewUrl" class="evidence" alt="正文" />
+          <iframe v-else-if="isInlineAttachment(current.file_type) && previewUrl" :src="previewUrl" class="frame" title="正文" />
+          <div v-else-if="previewLoading" class="notice-text muted">正文加载中…</div>
           <div class="file-tip">
             正文文件：<code>{{ current.file_name }}</code>
-            <el-link v-if="!isInlineAttachment(current.file_type)" :href="attachmentUrl(current.file_path)" type="primary" target="_blank" rel="noopener">下载附件</el-link>
+            <el-link v-if="!isInlineAttachment(current.file_type)" type="primary" @click="onDownload(current)">下载附件</el-link>
           </div>
         </template>
         <el-empty v-else description="该公告还没有绑定正文文件" :image-size="70" />
@@ -153,6 +154,7 @@ import { Plus, Search } from '@element-plus/icons-vue'
 import StatusTag from '../components/StatusTag.vue'
 import { fileApi, noticeApi } from '../api'
 import { attachmentUrl, isInlineAttachment, redirectToLogin } from '../utils/deployment'
+import { useAttachmentPreview } from '../utils/attachmentPreview'
 import { INTERNAL_ROLES, NOTICE_STATUS, NOTICE_TYPES } from '../utils/dict'
 import { formatDateTime } from '../utils/format'
 import { session } from '../utils/session'
@@ -199,6 +201,15 @@ function isText(type) {
 /** 纯文本正文直接读进来渲染，不再用 iframe（iframe 会加载成另一个页面） */
 const textBody = ref(null)
 const textError = ref('')
+const { previewUrl, previewError, previewLoading, clearPreview, loadPreview, downloadAttachment } = useAttachmentPreview()
+
+async function onDownload(file) {
+  try {
+    await downloadAttachment(file.file_path, file.file_name)
+  } catch (e) {
+    ElMessage.error(`下载失败：${e.message}`)
+  }
+}
 
 async function loadText(path) {
   textBody.value = null
@@ -244,12 +255,14 @@ const current = ref(null)
 
 async function openDetail(row) {
   try {
+    clearPreview()
     current.value = await noticeApi.detail(row.notice_id)
     detailVisible.value = true
     if (isText(current.value?.file_type)) loadText(current.value.file_path)
     else {
       textBody.value = null
       textError.value = ''
+      if (isInlineAttachment(current.value?.file_type)) loadPreview(current.value.file_path)
     }
   } catch (e) {
     ElMessage.error(e.message)

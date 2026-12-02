@@ -61,7 +61,7 @@
     </div>
 
     <!-- 详情 -->
-    <el-dialog v-model="detailVisible" title="投诉详情" width="760px" top="6vh">
+    <el-dialog v-model="detailVisible" title="投诉详情" width="760px" top="6vh" @closed="clearPreview">
       <el-descriptions v-if="current" :column="2" border size="small">
         <el-descriptions-item label="投诉单号">{{ current.complaint_no }}</el-descriptions-item>
         <el-descriptions-item label="状态">
@@ -79,12 +79,14 @@
 
       <div v-if="current?.file_path" class="evidence-box">
         <div class="evidence-title">投诉证据</div>
-        <img v-if="isImage(current.file_type)" :src="attachmentUrl(current.file_path)" class="evidence" alt="证据" />
-        <iframe v-else-if="isInlineAttachment(current.file_type)" :src="attachmentUrl(current.file_path)" class="frame" title="证据" />
+        <el-alert v-if="previewError" :title="previewError" type="error" show-icon :closable="false" />
+        <img v-else-if="isImage(current.file_type) && previewUrl" :src="previewUrl" class="evidence" alt="证据" />
+        <iframe v-else-if="isInlineAttachment(current.file_type) && previewUrl" :src="previewUrl" class="frame" title="证据" />
+        <div v-else-if="previewLoading" class="muted">证据加载中…</div>
         <div class="file-tip">
           <code>{{ current.file_name }}</code>
-          <el-link type="primary" :href="attachmentUrl(current.file_path)" target="_blank" rel="noopener">
-            {{ isInlineAttachment(current.file_type) ? '新窗口打开' : '下载附件' }}
+          <el-link type="primary" @click="onDownload(current)">
+            下载附件
           </el-link>
         </div>
       </div>
@@ -170,12 +172,22 @@ import { ElMessage } from 'element-plus'
 import { Plus, Search } from '@element-plus/icons-vue'
 import StatusTag from '../components/StatusTag.vue'
 import { complaintApi, metaApi, noticeApi } from '../api'
-import { attachmentUrl, isInlineAttachment } from '../utils/deployment'
+import { isInlineAttachment } from '../utils/deployment'
+import { useAttachmentPreview } from '../utils/attachmentPreview'
 import { COMPLAINT_STATUS, COMPLAINT_TYPES } from '../utils/dict'
 import { formatDateTime } from '../utils/format'
 import { session } from '../utils/session'
 
 const DEPTS = ['物业服务中心', '饮食中心', '运行保障中心', '车辆管理中心', '住宿服务中心']
+const { previewUrl, previewError, previewLoading, clearPreview, loadPreview, downloadAttachment } = useAttachmentPreview()
+
+async function onDownload(file) {
+  try {
+    await downloadAttachment(file.file_path, file.file_name)
+  } catch (e) {
+    ElMessage.error(`下载失败：${e.message}`)
+  }
+}
 
 const user = computed(() => session.user)
 const isSelfOnly = computed(() => ['学生', '教职工'].includes(user.value?.role))
@@ -250,8 +262,10 @@ const current = ref(null)
 
 async function openDetail(row) {
   try {
+    clearPreview()
     current.value = await complaintApi.detail(row.complaint_id)
     detailVisible.value = true
+    if (isInlineAttachment(current.value?.file_type)) loadPreview(current.value.file_path)
   } catch (e) {
     ElMessage.error(e.message)
   }

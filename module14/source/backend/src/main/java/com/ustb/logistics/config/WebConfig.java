@@ -32,6 +32,8 @@ public class WebConfig implements WebMvcConfigurer {
         if (!standalone) {
             return;
         }
+        // 附件预览与原来的静态附件一样通过同源入口访问。
+        registry.addMapping("/api/files/content").allowedOrigins();
         registry.addMapping("/api/**")
                 .allowedOriginPatterns("*")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")

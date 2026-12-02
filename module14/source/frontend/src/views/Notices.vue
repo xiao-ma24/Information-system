@@ -88,9 +88,10 @@
             <div v-else class="notice-text muted">正文加载中…</div>
           </template>
           <img v-else-if="isImage(current.file_type)" :src="attachmentUrl(current.file_path)" class="evidence" alt="正文" />
-          <iframe v-else :src="attachmentUrl(current.file_path)" class="frame" title="正文" />
+          <iframe v-else-if="isInlineAttachment(current.file_type)" :src="attachmentUrl(current.file_path)" class="frame" title="正文" />
           <div class="file-tip">
             正文文件：<code>{{ current.file_name }}</code>
+            <el-link v-if="!isInlineAttachment(current.file_type)" :href="attachmentUrl(current.file_path)" type="primary" target="_blank" rel="noopener">下载附件</el-link>
           </div>
         </template>
         <el-empty v-else description="该公告还没有绑定正文文件" :image-size="70" />
@@ -151,7 +152,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Search } from '@element-plus/icons-vue'
 import StatusTag from '../components/StatusTag.vue'
 import { fileApi, noticeApi } from '../api'
-import { attachmentUrl, redirectToLogin } from '../utils/deployment'
+import { attachmentUrl, isInlineAttachment, redirectToLogin } from '../utils/deployment'
 import { INTERNAL_ROLES, NOTICE_STATUS, NOTICE_TYPES } from '../utils/dict'
 import { formatDateTime } from '../utils/format'
 import { session } from '../utils/session'

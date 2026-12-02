@@ -80,10 +80,12 @@
       <div v-if="current?.file_path" class="evidence-box">
         <div class="evidence-title">投诉证据</div>
         <img v-if="isImage(current.file_type)" :src="attachmentUrl(current.file_path)" class="evidence" alt="证据" />
-        <iframe v-else :src="attachmentUrl(current.file_path)" class="frame" title="证据" />
+        <iframe v-else-if="isInlineAttachment(current.file_type)" :src="attachmentUrl(current.file_path)" class="frame" title="证据" />
         <div class="file-tip">
           <code>{{ current.file_name }}</code>
-          <el-link type="primary" :href="attachmentUrl(current.file_path)" target="_blank">新窗口打开</el-link>
+          <el-link type="primary" :href="attachmentUrl(current.file_path)" target="_blank" rel="noopener">
+            {{ isInlineAttachment(current.file_type) ? '新窗口打开' : '下载附件' }}
+          </el-link>
         </div>
       </div>
 
@@ -168,7 +170,7 @@ import { ElMessage } from 'element-plus'
 import { Plus, Search } from '@element-plus/icons-vue'
 import StatusTag from '../components/StatusTag.vue'
 import { complaintApi, metaApi, noticeApi } from '../api'
-import { attachmentUrl } from '../utils/deployment'
+import { attachmentUrl, isInlineAttachment } from '../utils/deployment'
 import { COMPLAINT_STATUS, COMPLAINT_TYPES } from '../utils/dict'
 import { formatDateTime } from '../utils/format'
 import { session } from '../utils/session'

@@ -16,6 +16,13 @@ export function redirectToLogin() {
 
 export function attachmentUrl(path) {
   if (!path) return ''
-  const relative = path.replace(/^\//, '')
-  return /^(uploads|files)\//.test(relative) ? moduleBase + relative : path
+  const relative = (path.startsWith(moduleBase) ? path.slice(moduleBase.length) : path).replace(/^\/+/, '')
+  return /^(uploads|files)\//.test(relative)
+    ? `${moduleBase}api/files/content?path=${encodeURIComponent('/' + relative)}`
+    : path
+}
+
+export function isInlineAttachment(fileType) {
+  const type = String(fileType || '').toLowerCase()
+  return ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'txt', 'md', 'text', 'log'].includes(type)
 }
